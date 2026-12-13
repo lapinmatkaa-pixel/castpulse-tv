@@ -25,6 +25,15 @@
     .ambient-meta { background:rgba(0,0,0,.62); color:#e6edf3; font-size:.66rem; padding:2px 7px; border-radius:6px; }
     .osd-overlay { position:absolute; top:8px; left:8px; background:rgba(13,17,23,.84); border:1px solid rgba(255,255,255,.15); color:#fff; padding:5px 9px; border-radius:8px; font-size:.73rem; pointer-events:none; opacity:0; transition:opacity .25s; z-index:5; }
     .osd-overlay.show { opacity:1; }
+        .rds-card { position:absolute; inset:0; z-index:3; display:none; flex-direction:column; align-items:center; justify-content:center; gap:6px; background:rgba(13,17,23,.55); backdrop-filter:blur(3px); pointer-events:none; text-align:center; padding:12px; }
+    .rds-card.show { display:flex; }
+    .rds-logo { width:52px; height:52px; object-fit:contain; border-radius:12px; background:#fff; padding:4px; box-shadow:0 4px 16px rgba(0,0,0,.45); }
+    .rds-title { font-size:1.05rem; font-weight:800; color:#fff; letter-spacing:.3px; text-shadow:0 2px 8px rgba(0,0,0,.7); }
+    .rds-sub { font-size:.74rem; color:#58a6ff; max-width:85%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .eq-bars { display:flex; gap:3px; align-items:flex-end; height:16px; margin-top:2px; }
+    .eq-bars span { width:3px; background:var(--ok); border-radius:2px; animation:eqPulse .8s infinite ease-in-out alternate; }
+    .eq-bars span:nth-child(2) { animation-delay:.2s; } .eq-bars span:nth-child(3) { animation-delay:.4s; } .eq-bars span:nth-child(4) { animation-delay:.15s; } .eq-bars span:nth-child(5) { animation-delay:.35s; }
+    @keyframes eqPulse { 0% { height:4px; } 100% { height:16px; } }
     .telemetry-badge { position:absolute; top:8px; right:8px; background:rgba(0,0,0,.68); color:#8b949e; font-size:.65rem; padding:2px 6px; border-radius:5px; pointer-events:none; z-index:5; display:none; }
     .scroll-pane { flex:1; overflow-y:auto; overflow-x:hidden; -webkit-overflow-scrolling:touch; display:flex; flex-direction:column; }
     .cast-drawer { display:none; background:var(--surface); border-bottom:1px solid var(--border); padding:8px 10px; gap:8px; flex-direction:column; font-size:.73rem; }
@@ -91,6 +100,7 @@
     <div class="ambient-layer show" id="ambientLayer"><span class="ambient-meta" id="ambientInfo">CastPulse TV • Hazır</span><span class="ambient-meta" id="ambientClock"></span></div>
     <div class="osd-overlay" id="osdOverlay"></div>
     <div class="telemetry-badge" id="telemetryBadge"></div>
+        <div class="rds-card" id="rdsCard"><img class="rds-logo" id="rdsLogo" src="" alt="" /><div class="rds-title" id="rdsTitle"></div><div class="rds-sub" id="rdsSub"></div><div class="eq-bars"><span></span><span></span><span></span><span></span><span></span></div></div>
     <video id="video" controls playsinline></video>
   </div>
   <div class="scroll-pane" id="scrollPane">
@@ -212,6 +222,18 @@
       document.getElementById('epgFill').style.width = `${info.pct}%`;
       document.getElementById('epgNextTitle').textContent = info.next ? `Sonraki (${fmtTime(info.next.s)}): ${info.next.t}` : '';
     }
+        function updateRdsCard() {
+      const card = document.getElementById('rdsCard');
+      if (!card) return;
+      const isAudio = currentChannel && (currentChannel.group === 'Radyo' || /\.(mp3|aac|ogg)$/i.test(currentChannel.streams[streamIndex]?.url || ''));
+      if (!isAudio) { card.classList.remove('show'); return; }
+      card.classList.add('show');
+      const lg = document.getElementById('rdsLogo');
+      if (currentChannel.logo) { lg.src = currentChannel.logo; lg.style.display = 'block'; } else lg.style.display = 'none';
+      document.getElementById('rdsTitle').textContent = `📻 ${currentChannel.name}`;
+      const epg = getChannelEpg(currentChannel.tvg_id);
+      document.getElementById('rdsSub').textContent = epg ? `▶ ${epg.now.t}` : `${currentChannel.country} • Canlı Radyo Yayını`;
+    }
     function showOsd() {
       if (!currentChannel) return;
       const osd = document.getElementById('osdOverlay'), info = getChannelEpg(currentChannel.tvg_id);
@@ -255,19 +277,19 @@
       extPlayerBtn.href = `intent:${st.url}#Intent;type=video/*;end`;
       if (ch.streams.length > 1) { streamSelect.style.display = 'inline-block'; streamSelect.innerHTML = ch.streams.map((s, i) => `<option value="${i}" ${i === idx ? 'selected' : ''}>Yedek ${i + 1} (${s.source})</option>`).join(''); } else streamSelect.style.display = 'none';
       if (hls) { hls.destroy(); hls = null; }
-      failoverTimer = setTimeout(() => { if (video.readyState < 2 && tryNextBackup()) statusText.textContent += ' (Oto-geçiş)'; }, 8000);
+      failoverTimer = setTimeout(() => { if (video.readyState < 2) { if (tryNextBackup()) statusText.textContent += ' [ERR_TIMEOUT → Oto-geçiş]'; else statusText.textContent = `❌ ${ch.name} [ERR_TIMEOUT] — Yanıt vermedi.`; } }, 8000);
       if (Hls.isSupported() && (st.url.includes('.m3u8') || !st.url.match(/\.(mp4|mp3|aac)$/i))) {
         hls = new Hls({ maxBufferLength: 20, enableWorker: true }); hls.loadSource(st.url); hls.attachMedia(video);
         const updTel = () => { if (!hls) return; const lvl = hls.levels?.[hls.currentLevel]; const buf = video.buffered.length ? Math.max(0, Math.round(video.buffered.end(video.buffered.length - 1) - video.currentTime)) : 0; telemetryBadge.textContent = `${lvl?.height ? lvl.height + 'p' : 'HLS'} • Buf ${buf}s`; telemetryBadge.style.display = 'block'; };
         hls.on(Hls.Events.LEVEL_SWITCHED, updTel); hls.on(Hls.Events.FRAG_BUFFERED, updTel);
         hls.on(Hls.Events.MANIFEST_PARSED, () => { clearTimeout(failoverTimer); video.play().catch(() => {}); });
-        hls.on(Hls.Events.ERROR, (_, d) => { if (d.fatal) { clearTimeout(failoverTimer); if (!tryNextBackup()) statusText.textContent = `❌ ${ch.name} açılamadı — Harici deneyin.`; } });
+        hls.on(Hls.Events.ERROR, (_, d) => { if (d.fatal) { clearTimeout(failoverTimer); const errCode = d.type === Hls.ErrorTypes.NETWORK_ERROR ? 'ERR_NETWORK' : (d.type === Hls.ErrorTypes.MEDIA_ERROR ? 'ERR_CODEC' : 'ERR_STREAM'); if (!tryNextBackup()) statusText.textContent = `❌ ${ch.name} [${errCode}] — Harici deneyin.`; } });
       } else { video.src = st.url; video.onloadeddata = () => clearTimeout(failoverTimer); video.play().catch(() => {}); }
     }
     function playChannel(ch) {
       currentChannel = ch; streamIndex = 0; try { history.replaceState(null, '', `?ch=${ch.chno}`); } catch (e) {}
       recents = [ch.name, ...recents.filter(x => x !== ch.name)].slice(0, 6); localStorage.setItem('cp_recents', JSON.stringify(recents));
-      renderRecents(); loadStream(ch, 0); updatePlayerEpg(); refreshCastDrawer(); cycleAmbient(); showOsd(); renderGrid(true);
+      renderRecents(); loadStream(ch, 0); updatePlayerEpg(); updateRdsCard(); refreshCastDrawer(); cycleAmbient(); showOsd(); renderGrid(true);
     }
     function zapChannel(d) { if (!filteredList.length) return; const i = currentChannel ? filteredList.findIndex(c => c.name === currentChannel.name) : -1; playChannel(filteredList[i === -1 ? 0 : (i + d + filteredList.length) % filteredList.length]); }
     prevChBtn.onclick = () => zapChannel(-1); nextChBtn.onclick = () => zapChannel(1);
