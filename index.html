@@ -75,6 +75,14 @@
     .ch-epg { font-size:.72rem; color:var(--accent); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .ch-meta { font-size:.7rem; color:var(--muted); display:flex; justify-content:space-between; }
     .sentinel { height:20px; width:100%; }
+    .grid.view-list { grid-template-columns:1fr; gap:5px; }
+    .grid.view-list .card { flex-direction:row; align-items:center; padding:7px 11px; gap:10px; }
+    .grid.view-list .ch-name { flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .grid.view-list .ch-epg { max-width:34%; }
+    .grid.view-tile { grid-template-columns:repeat(auto-fill,minmax(115px,1fr)); gap:6px; }
+    .grid.view-tile .card { padding:8px; gap:4px; }
+    .grid.view-tile .logo, .grid.view-tile .ch-epg { display:none; }
+    .hist-pills { display:flex; gap:5px; flex-wrap:wrap; align-items:center; }
   </style>
 </head>
 <body>
@@ -82,6 +90,8 @@
     <div class="brand">CastPulse TV <span class="badge" id="countBadge">0</span></div>
     <div style="display:flex; gap:5px; align-items:center;">
       <span id="updateTime" style="font-size:.7rem; color:var(--muted);"></span>
+      <button class="btn" id="pinLockBtn" title="Ebeveyn Kilidi">🔓 PIN</button>
+      <button class="btn" id="autoResumeBtn" title="Açılışta Son Kanalı Başlat">Oto-Başlat</button>
       <button class="btn" id="editPanelBtn">Düzenle</button>
       <button class="btn" id="toggleCustomBtn">+ M3U</button>
       <button class="btn" id="themeBtn">Tema</button>
@@ -141,11 +151,13 @@
   <div class="controls">
     <div class="custom-box" id="customBox">
       <div class="cat-list" id="catalogList"></div>
-      <div style="display:flex; gap:6px;"><input type="url" id="customUrlInput" placeholder="Harici .m3u / .m3u8 URL..." /><button class="btn" id="loadUrlBtn">Ekle</button></div>
-      <div style="display:flex; justify-content:space-between; align-items:center; font-size:.75rem; color:var(--muted);"><span>Dosya: <input type="file" id="m3uFileInput" accept=".m3u,.m3u8,.txt" style="font-size:.72rem;" /></span><button class="btn" id="restoreHiddenBtn">Gizlileri Sıfırla</button></div>
+      <div style="display:flex; gap:6px;"><input type="url" id="customUrlInput" placeholder="Harici .m3u / .m3u8 / .xspf URL..." /><button class="btn" id="loadUrlBtn">Ekle</button></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; font-size:.75rem; color:var(--muted);"><span>Dosya: <input type="file" id="m3uFileInput" accept=".m3u,.m3u8,.xspf,.xml,.txt" style="font-size:.72rem;" /></span><button class="btn" id="restoreHiddenBtn">Gizlileri Sıfırla</button></div>
+      <div style="display:flex; gap:6px; align-items:center;"><input type="url" id="udpxyInput" placeholder="udpxy Proxy (ör. http://192.168.1.1:4022)" /><button class="btn" id="saveUdpxyBtn">Proxy Kaydet</button></div>
+      <div class="hist-pills" id="urlHistBar"></div>
     </div>
     <div class="recent-bar" id="recentBar"></div>
-    <div style="display:flex; gap:6px;"><input type="search" id="searchInput" placeholder="Kanal no (#12), ad, program veya kategori ara..." /></div>
+    <div style="display:flex; gap:6px;"><input type="search" id="searchInput" placeholder="Kanal no (#12), ad, program veya kategori ara..." /><button class="btn" id="viewModeBtn" title="Görünüm Değiştir">⊞ Izgara</button></div>
     <div class="pills" id="countryPills"></div>
     <div class="pills" id="groupPills"></div>
     <div class="pills" id="modePills">
@@ -310,6 +322,86 @@
     }
     setInterval(updatePlayerEpg, 30000);
 
+        let viewMode = localStorage.getItem('cp_view') || 'grid';
+    let udpxyBase = localStorage.getItem('cp_udpxy') || '';
+    let autoResume = localStorage.getItem('cp_autoresume') === '1';
+    let parentalPin = localStorage.getItem('cp_pin') || '';
+    let pinUnlocked = !parentalPin;
+    let urlHistory = JSON.parse(localStorage.getItem('cp_url_hist') || '[]');
+
+    const gridEl = document.getElementById('channelGrid'), viewBtn = document.getElementById('viewModeBtn');
+    function applyViewMode() {
+      gridEl.classList.remove('view-list', 'view-tile');
+      if (viewMode === 'list') { gridEl.classList.add('view-list'); viewBtn.textContent = '☰ Liste'; }
+      else if (viewMode === 'tile') { gridEl.classList.add('view-tile'); viewBtn.textContent = '▦ Döşeme'; }
+      else { viewBtn.textContent = '⊞ Izgara'; }
+    }
+    applyViewMode();
+    viewBtn.onclick = () => { viewMode = viewMode === 'grid' ? 'list' : (viewMode === 'list' ? 'tile' : 'grid'); localStorage.setItem('cp_view', viewMode); applyViewMode(); };
+
+    const udpxyInput = document.getElementById('udpxyInput');
+    udpxyInput.value = udpxyBase;
+    document.getElementById('saveUdpxyBtn').onclick = () => { udpxyBase = udpxyInput.value.trim().replace(/\/$/, ''); localStorage.setItem('cp_udpxy', udpxyBase); statusText.textContent = udpxyBase ? `🔌 udpxy ayarlandı: ${udpxyBase}` : '🔌 udpxy temizlendi.'; };
+
+    function resolveStreamUrl(raw) {
+      if (udpxyBase && /^(udp|rtp):\/\/@?/i.test(raw)) {
+        const addr = raw.replace(/^(udp|rtp):\/\/@?/i, '');
+        const proto = raw.toLowerCase().startsWith('rtp') ? 'rtp' : 'udp';
+        return `${udpxyBase}/${proto}/${addr}`;
+      }
+      return raw;
+    }
+
+    const arBtn = document.getElementById('autoResumeBtn');
+    arBtn.classList.toggle('active-on', autoResume);
+    arBtn.onclick = () => { autoResume = !autoResume; localStorage.setItem('cp_autoresume', autoResume ? '1' : '0'); arBtn.classList.toggle('active-on', autoResume); };
+
+    const pinBtn = document.getElementById('pinLockBtn');
+    function updatePinBtn() { pinBtn.textContent = parentalPin ? (pinUnlocked ? '🔓 Kilit Açık' : '🔒 Kilitli') : '🔓 PIN'; }
+    updatePinBtn();
+    pinBtn.onclick = () => {
+      if (!parentalPin) {
+        const p = prompt('Gizli kanallar için 4 haneli yeni Ebeveyn PIN kodu belirleyin:');
+        if (p && p.trim().length >= 4) { parentalPin = p.trim(); pinUnlocked = false; localStorage.setItem('cp_pin', parentalPin); updatePinBtn(); renderGrid(true); }
+      } else if (!pinUnlocked) {
+        const p = prompt('Kilidi açmak için PIN kodunu girin:');
+        if (p === parentalPin) { pinUnlocked = true; updatePinBtn(); renderGrid(true); } else alert('Hatalı PIN!');
+      } else {
+        if (confirm('Kilidi tekrar kapatmak için Tamam, PIN kodunu tamamen silmek için İptal basın.')) { pinUnlocked = false; }
+        else { parentalPin = ''; localStorage.removeItem('cp_pin'); }
+        updatePinBtn(); renderGrid(true);
+      }
+    };
+
+    function renderUrlHistory() {
+      const bar = document.getElementById('urlHistBar');
+      if (!urlHistory.length) { bar.innerHTML = ''; return; }
+      bar.innerHTML = '<span style="font-size:.7rem;color:var(--muted);">Geçmiş:</span>' + urlHistory.map(u => `<button class="pill" style="font-size:.68rem;" onclick="loadExternalPlaylist('${u}')">${u.split('/').pop().slice(0,22)}</button>`).join('');
+    }
+    renderUrlHistory();
+
+    function parseClientXSPF(xmlText, label = 'XSPF') {
+      const doc = new DOMParser().parseFromString(xmlText, 'text/xml'), added = [];
+      let baseNo = allChannels.length + 1;
+      doc.querySelectorAll('track').forEach(tr => {
+        const loc = tr.querySelector('location')?.textContent?.trim();
+        const title = tr.querySelector('title')?.textContent?.trim() || 'XSPF Kanal';
+        const img = tr.querySelector('image')?.textContent?.trim() || '';
+        if (loc) added.push({ chno: baseNo++, name: title, country: label, group: 'XSPF Liste', logo: img, tvg_id: '', direct_web: true, streams: [{ url: resolveStreamUrl(loc), direct_web: true, source: label }] });
+      });
+      if (added.length) { allChannels = [...added, ...allChannels]; rebuildPills(); renderGrid(true); statusText.textContent = `${added.length} XSPF kanalı eklendi.`; }
+    }
+
+    async function loadExternalPlaylist(url) {
+      if (!url) return;
+      urlHistory = [url, ...urlHistory.filter(x => x !== url)].slice(0, 5);
+      localStorage.setItem('cp_url_hist', JSON.stringify(urlHistory)); renderUrlHistory();
+      try {
+        const res = await fetch(url), body = await res.text();
+        if (body.trim().startsWith('<') && body.includes('<playlist')) parseClientXSPF(body, 'XSPF');
+        else parseClientM3U(body, 'URL');
+      } catch (e) { parseClientM3U(`#EXTINF:-1,Doğrudan Akış\n${resolveStreamUrl(url)}`, 'URL'); }
+    }
     function parseClientM3U(text, label = 'Özel') {
       let meta = null, added = [], baseNo = allChannels.length + 1;
       for (let line of text.split(/\r?\n/)) {
@@ -317,12 +409,12 @@
         if (line.startsWith('#EXTINF:')) {
           const logo = (line.match(/tvg-logo="([^"]*)"/) || [])[1] || '', grp = (line.match(/group-title="([^"]*)"/) || [])[1] || 'Özel Liste', name = line.includes(',') ? line.split(',').pop().trim() : 'Özel Kanal';
           meta = { chno: baseNo++, name, country: label, group: grp, logo, tvg_id: '', direct_web: true, streams: [] };
-        } else if (line.startsWith('http') && meta) { meta.streams.push({ url: line, direct_web: true, source: label }); added.push(meta); meta = null; }
+        } else if (/^(http|udp|rtp):/i.test(line) && meta) { meta.streams.push({ url: resolveStreamUrl(line), direct_web: true, source: label }); added.push(meta); meta = null; }
       }
       if (added.length) { allChannels = [...added, ...allChannels]; rebuildPills(); renderGrid(true); statusText.textContent = `${added.length} özel kanal eklendi.`; }
     }
-    document.getElementById('loadUrlBtn').onclick = async () => { const url = document.getElementById('customUrlInput').value.trim(); if (!url) return; try { const res = await fetch(url); parseClientM3U(await res.text(), 'URL'); } catch (e) { parseClientM3U(`#EXTINF:-1,Doğrudan Akış\n${url}`, 'URL'); } };
-    document.getElementById('m3uFileInput').onchange = (e) => { const file = e.target.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = (ev) => parseClientM3U(ev.target.result, 'Dosya'); reader.readAsText(file); };
+    document.getElementById('loadUrlBtn').onclick = () => loadExternalPlaylist(document.getElementById('customUrlInput').value.trim());
+    document.getElementById('m3uFileInput').onchange = (e) => { const file = e.target.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = (ev) => { const b = ev.target.result; if (b.trim().startsWith('<') && b.includes('<playlist')) parseClientXSPF(b, 'XSPF'); else parseClientM3U(b, 'Dosya'); }; reader.readAsText(file); };
 
     function addRecent(name) { recents = [name, ...recents.filter(x => x !== name)].slice(0, 6); localStorage.setItem('cp_recent', JSON.stringify(recents)); renderRecents(); }
     function renderRecents() {
@@ -386,7 +478,7 @@
       if (reset) {
         const q = document.getElementById('searchInput').value.toLowerCase().trim();
         filteredList = allChannels.filter(ch => {
-          if (!editMode && hiddenSet.has(ch.name)) return false;
+          if ((!editMode || (parentalPin && !pinUnlocked)) && hiddenSet.has(ch.name)) return false;
           const epg = getChannelEpg(ch.tvg_id), progTitle = epg?.now?.t?.toLowerCase() || '';
           if (activeCountry !== 'ALL' && ch.country !== activeCountry) return false;
           if (activeGroup !== 'ALL' && ch.group !== activeGroup) return false;
@@ -406,7 +498,7 @@
       if (!data?.channels) return;
       allChannels = data.channels; epgData = epg || {};
       if (data.updated_at) document.getElementById('updateTime').textContent = new Date(data.updated_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-      rebuildPills(); renderRecents(); renderGrid(true); const qCh = new URLSearchParams(location.search).get('ch'); if (qCh && !currentChannel) { const found = allChannels.find(c => String(c.chno) === qCh || c.name.toLowerCase() === qCh.toLowerCase()); if (found) playChannel(found); }
+      rebuildPills(); renderRecents(); renderGrid(true); const qCh = new URLSearchParams(location.search).get('ch'); if (qCh && !currentChannel) { const found = allChannels.find(c => String(c.chno) === qCh || c.name.toLowerCase() === qCh.toLowerCase()); if (found) playChannel(found); } else if (autoResume && !currentChannel && recents.length) { const lastCh = allChannels.find(c => c.name === recents[0]); if (lastCh) playChannel(lastCh); }
     }
     try { applyData(JSON.parse(localStorage.getItem('cp_cache_ch')), JSON.parse(localStorage.getItem('cp_cache_epg'))); } catch (e) {}
 
