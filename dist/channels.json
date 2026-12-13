@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-13T02:01:57.281777+00:00",
-  "total_channels": 429,
-  "total_streams": 436,
+  "updated_at": "2026-12-13T02:03:35.763441+00:00",
+  "total_channels": 431,
+  "total_streams": 438,
   "epg_sources": [
     "https://raw.githubusercontent.com/Tundrak/IPTV-Italia/main/epg.xml.gz",
     "https://iptv-org.github.io/epg/guides/tr/digiturk.com.tr.xml",
@@ -297,6 +297,22 @@
       "streams": [
         {
           "url": "https://fastly.live.brightcove.com/1846756479408303045/eu-central-1/6057955885001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoiZWFxNWh4LmVncmVzcy53YzQ3bTEiLCJhY2NvdW50X2lkIjoiNjA1Nzk1NTg4NTAwMSIsImVobiI6ImZhc3RseS5saXZlLmJyaWdodGNvdmUuY29tIiwiaXNzIjoiYmxpdmUtcGxheWJhY2stc291cmNlLWFwaSIsInN1YiI6InBhdGhtYXB0b2tlbiIsImF1ZCI6WyI2MDU3OTU1ODg1MDAxIl0sImp0aSI6IjE4NDY3NTY0Nzk0MDgzMDMwNDUifQ.o6wb_VA-TVxl3ERgr7FKLlaTjY7smErmsf73QAydySE/playlist-hls-dvr.m3u8",
+          "direct_web": true,
+          "source": "IPTV-Org ES",
+          "headers": {}
+        }
+      ],
+      "direct_web": true
+    },
+    {
+      "name": "AXN White",
+      "country": "ES",
+      "group": "Ulusal / Genel",
+      "logo": "https://i.imgur.com/47IKxmt.png",
+      "tvg_id": "AXNWhite.us@SD",
+      "streams": [
+        {
+          "url": "https://rundle.tv/proxy5.php?src=https://onyx1.mofta001.cfd/axwhite/usergenx23rnd.m3u8",
           "direct_web": true,
           "source": "IPTV-Org ES",
           "headers": {}
@@ -3361,24 +3377,6 @@
       "direct_web": false
     },
     {
-      "name": "TV L'Hospitalet",
-      "country": "ES",
-      "group": "Ulusal / Genel",
-      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Logotip_TV_L%27H.svg/960px-Logotip_TV_L%27H.svg.png",
-      "tvg_id": "TVLHospitalet.es@SD",
-      "streams": [
-        {
-          "url": "https://liveingesta318.cdnmedia.tv/tvhospitaletlive/smil:tvhospitalet.smil/playlist.m3u8?DVR=",
-          "direct_web": false,
-          "source": "IPTV-Org ES",
-          "headers": {
-            "http-user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/83.0.4103.97 Safari/537.36 CrKey/1.44.191160"
-          }
-        }
-      ],
-      "direct_web": false
-    },
-    {
       "name": "TV Sabadell-Valles",
       "country": "ES",
       "group": "Ulusal / Genel",
@@ -5813,6 +5811,22 @@
       "direct_web": true
     },
     {
+      "name": "Med Muzik",
+      "country": "TR",
+      "group": "Müzik",
+      "logo": "https://i.imgur.com/gtUFmCD.png",
+      "tvg_id": "MedMuzik.tr@SD",
+      "streams": [
+        {
+          "url": "http://54.36.110.140/live3/live3.m3u8",
+          "direct_web": true,
+          "source": "IPTV-Org TR",
+          "headers": {}
+        }
+      ],
+      "direct_web": true
+    },
+    {
       "name": "Mekameleen TV",
       "country": "TR",
       "group": "Haber",
@@ -6179,6 +6193,24 @@
         }
       ],
       "direct_web": true
+    },
+    {
+      "name": "Saban TV",
+      "country": "TR",
+      "group": "Sinema",
+      "logo": "https://www.sabantv.net/images/genel/logo_20260607_151024_1962.png",
+      "tvg_id": "SabanTV.tr@SD",
+      "streams": [
+        {
+          "url": "https://radyotelekomtv.com/player/m3u8/f602c115ad39b05b388785cd07bb0027/f602c115ad39b05b388785cd07bb0027.m3u8",
+          "direct_web": false,
+          "source": "IPTV-Org TR",
+          "headers": {
+            "http-referrer": "https://www.sabantv.net/"
+          }
+        }
+      ],
+      "direct_web": false
     },
     {
       "name": "Sat 7 Turk",

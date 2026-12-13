@@ -1,0 +1,549 @@
+{
+  "updatedAt": 1797119808949,
+  "devices": {
+    "Termux-Host": {
+      "lastSeen": 1797022400000,
+      "type": "Server"
+    },
+    "Mobil / TV": {
+      "lastSeen": 1797024742798
+    }
+  },
+  "playlists": [
+    {
+      "id": "pl_ext_tecno1",
+      "name": "📺 TecnoTV Genel Liste (608 İçerik)",
+      "type": "m3u",
+      "url": "http://127.0.0.1:8095/ext_tecno1.m3u",
+      "count": 608
+    },
+    {
+      "id": "pl_ext_srv205",
+      "name": "📡 Özel Sunucu #1 (205.235) (73 İçerik)",
+      "type": "m3u",
+      "url": "http://127.0.0.1:8095/ext_srv205.m3u",
+      "count": 73
+    },
+    {
+      "id": "pl_ext_restream",
+      "name": "🔄 Restream Sunucu Paketi (21413 İçerik)",
+      "type": "m3u",
+      "url": "http://127.0.0.1:8095/ext_restream.m3u",
+      "count": 21413
+    },
+    {
+      "id": "pl_ext_nubex",
+      "name": "☁️ Nube-X Xtream Paketi (113558 İçerik)",
+      "type": "m3u",
+      "url": "http://127.0.0.1:8095/ext_nubex.m3u",
+      "count": 113558
+    },
+    {
+      "id": "pl_ext_kingtv",
+      "name": "👑 KingTV Xtream Paketi (119104 İçerik)",
+      "type": "m3u",
+      "url": "http://127.0.0.1:8095/ext_kingtv.m3u",
+      "count": 119104
+    },
+    {
+      "id": "pl_vbsky_gh",
+      "name": "📡 VBSkyCN GitHub Yedek Havuz (331 Kanal)",
+      "type": "m3u",
+      "url": "http://127.0.0.1:8095/vbsky_gh.m3u",
+      "count": 331
+    },
+    {
+      "id": "pl_verified_fast",
+      "name": "⚡ Hız Testli & Yedekli (234 Kanal)",
+      "type": "m3u",
+      "url": "http://127.0.0.1:8095/verified_fast.m3u",
+      "count": 234
+    },
+    {
+      "id": "pl_guovin_full",
+      "name": "🌏 Guovin IPTV-API (Tam Havuz) (1616 Kanal)",
+      "type": "m3u",
+      "url": "http://127.0.0.1:8095/guovin_full.m3u",
+      "count": 1616
+    },
+    {
+      "id": "pl_guovin_ipv4",
+      "name": "⚡ Guovin IPTV-API (Hızlı IPv4) (473 Kanal)",
+      "type": "m3u",
+      "url": "http://127.0.0.1:8095/guovin_ipv4.m3u",
+      "count": 473
+    },
+    {
+      "id": "pl_ftv_es",
+      "name": "🇪🇸 Free-TV İspanya (Kürasyon) (48 Kanal)",
+      "type": "m3u",
+      "url": "http://127.0.0.1:8095/ftv_spain.m3u",
+      "count": 48
+    },
+    {
+      "id": "pl_ftv_it",
+      "name": "🇮🇹 Free-TV İtalya (Kürasyon) (440 Kanal)",
+      "type": "m3u",
+      "url": "http://127.0.0.1:8095/ftv_italy.m3u",
+      "count": 440
+    },
+    {
+      "id": "pl_ftv_fr",
+      "name": "🇫🇷 Free-TV Fransa (Kürasyon) (33 Kanal)",
+      "type": "m3u",
+      "url": "http://127.0.0.1:8095/ftv_france.m3u",
+      "count": 33
+    },
+    {
+      "id": "pl_ftv_nl",
+      "name": "🇳🇱 Free-TV Hollanda (Kürasyon) (13 Kanal)",
+      "type": "m3u",
+      "url": "http://127.0.0.1:8095/ftv_netherlands.m3u",
+      "count": 13
+    },
+    {
+      "id": "pl_ftv_no",
+      "name": "🇳🇴 Free-TV Norveç (Kürasyon) (6 Kanal)",
+      "type": "m3u",
+      "url": "http://127.0.0.1:8095/ftv_norway.m3u",
+      "count": 6
+    },
+    {
+      "id": "pl_ftv_se",
+      "name": "🇸🇪 Free-TV İsveç (Kürasyon) (14 Kanal)",
+      "type": "m3u",
+      "url": "http://127.0.0.1:8095/ftv_sweden.m3u",
+      "count": 14
+    },
+    {
+      "id": "pl_ftv_us",
+      "name": "🇺🇸 Free-TV ABD (Kürasyon) (28 Kanal)",
+      "type": "m3u",
+      "url": "http://127.0.0.1:8095/ftv_usa.m3u",
+      "count": 28
+    },
+    {
+      "id": "pl_ftv_uk",
+      "name": "🇬🇧 Free-TV İngiltere (Kürasyon) (55 Kanal)",
+      "type": "m3u",
+      "url": "http://127.0.0.1:8095/ftv_uk.m3u",
+      "count": 55
+    },
+    {
+      "id": "pl_ftv_de",
+      "name": "🇩🇪 Free-TV Almanya (Kürasyon) (35 Kanal)",
+      "type": "m3u",
+      "url": "http://127.0.0.1:8095/ftv_germany.m3u",
+      "count": 35
+    },
+    {
+      "id": "pl_ftv_fi",
+      "name": "🇫🇮 Free-TV Finlandiya (Kürasyon) (29 Kanal)",
+      "type": "m3u",
+      "url": "http://127.0.0.1:8095/ftv_finland.m3u",
+      "count": 29
+    },
+    {
+      "id": "pl_ftv_tr",
+      "name": "🇹🇷 Free-TV Türkiye (Kürasyon) (16 Kanal)",
+      "type": "m3u",
+      "url": "http://127.0.0.1:8095/ftv_turkey.m3u",
+      "count": 16
+    },
+    {
+      "id": "pl_idx_category",
+      "name": "🗂️ Kategorilere Göre Tüm Kanallar (12080 Kanal)",
+      "type": "m3u",
+      "url": "http://127.0.0.1:8095/cache_by_category.m3u",
+      "count": 12080
+    },
+    {
+      "id": "pl_idx_country",
+      "name": "🗺️ Ülkelere Göre Tüm Kanallar (13002 Kanal)",
+      "type": "m3u",
+      "url": "http://127.0.0.1:8095/cache_by_country.m3u",
+      "count": 13002
+    },
+    {
+      "id": "pl_reg_eur",
+      "name": "🇪🇺 Avrupa (Europe) Bölgesi (4329 Kanal)",
+      "type": "m3u",
+      "url": "http://127.0.0.1:8095/cache_europe.m3u",
+      "count": 4329
+    },
+    {
+      "id": "pl_ct_fi",
+      "name": "🇫🇮 Finlandiya (FI) TV (19 Kanal)",
+      "type": "m3u",
+      "url": "http://127.0.0.1:8095/cache_fi.m3u",
+      "count": 19
+    },
+    {
+      "id": "pl_cache_general",
+      "name": "📺 IPTV-Org Genel (Yerel) (2838 Kanal)",
+      "type": "m3u",
+      "url": "http://127.0.0.1:8095/cache_general.m3u",
+      "count": 2838
+    },
+    {
+      "id": "pl_cache_tr_org",
+      "name": "🇹🇷 Türkiye IPTV-Org (Yerel) (188 Kanal)",
+      "type": "m3u",
+      "url": "http://127.0.0.1:8095/cache_tr_org.m3u",
+      "count": 188
+    },
+    {
+      "id": "pl_cache_lang",
+      "name": "🗣️ IPTV-Org Diller İndeksi (Yerel) (12686 Kanal)",
+      "type": "m3u",
+      "url": "http://127.0.0.1:8095/cache_language.m3u",
+      "count": 12686
+    },
+    {
+      "id": "pl_cache_freetv",
+      "name": "🌟 Free-TV Global (Yerel Önbellek) (2181 Kanal)",
+      "type": "m3u",
+      "url": "http://127.0.0.1:8095/cache_freetv.m3u",
+      "count": 2181
+    },
+    {
+      "id": "pl_iptv_org_master",
+      "name": "🌐 IPTV-Org Ana Havuz (11417 Kanal)",
+      "type": "m3u",
+      "url": "http://127.0.0.1:8095/iptv_org_global.m3u",
+      "count": 11417
+    },
+    {
+      "id": "pl_tr_aktif",
+      "name": "Türkiye Aktif (29 Kanal)",
+      "type": "m3u",
+      "url": "http://127.0.0.1:8095/turkiye_aktif.m3u",
+      "count": 29
+    },
+    {
+      "id": "pl_tr_tum",
+      "name": "Türkiye Tam Liste (48 Kanal)",
+      "type": "m3u",
+      "url": "http://127.0.0.1:8095/turkiye_tum.m3u",
+      "count": 48
+    },
+    {
+      "id": "pl_cat_sports",
+      "name": "🌍 Global Spor (IPTV-Org) (506)",
+      "type": "m3u",
+      "url": "https://iptv-org.github.io/iptv/categories/sports.m3u",
+      "count": 0
+    },
+    {
+      "id": "pl_cat_movies",
+      "name": "🎬 Global Sinema & Film (738)",
+      "type": "m3u",
+      "url": "https://iptv-org.github.io/iptv/categories/movies.m3u",
+      "count": 0
+    },
+    {
+      "id": "pl_cat_news",
+      "name": "📰 Global Haber Kanalları (1076)",
+      "type": "m3u",
+      "url": "https://iptv-org.github.io/iptv/categories/news.m3u",
+      "count": 0
+    },
+    {
+      "id": "pl_cat_music",
+      "name": "🎵 Global Müzik Kanalları (780)",
+      "type": "m3u",
+      "url": "https://iptv-org.github.io/iptv/categories/music.m3u",
+      "count": 0
+    },
+    {
+      "id": "pl_cat_kids",
+      "name": "🧸 Global Çocuk Kanalları (447)",
+      "type": "m3u",
+      "url": "https://iptv-org.github.io/iptv/categories/kids.m3u",
+      "count": 0
+    },
+    {
+      "id": "pl_cat_doc",
+      "name": "🦁 Global Belgesel (237)",
+      "type": "m3u",
+      "url": "https://iptv-org.github.io/iptv/categories/documentary.m3u",
+      "count": 0
+    },
+    {
+      "id": "pl_cat_ent",
+      "name": "🎭 Global Eğlence (892)",
+      "type": "m3u",
+      "url": "https://iptv-org.github.io/iptv/categories/entertainment.m3u",
+      "count": 0
+    },
+    {
+      "id": "pl_cat_gen",
+      "name": "📺 Global Genel Kanallar (2841)",
+      "type": "m3u",
+      "url": "https://iptv-org.github.io/iptv/categories/general.m3u",
+      "count": 0
+    },
+    {
+      "id": "pl_lang_eng",
+      "name": "🗣️ İngilizce Kanallar (ENG) (2948)",
+      "type": "m3u",
+      "url": "https://iptv-org.github.io/iptv/languages/eng.m3u",
+      "count": 0
+    },
+    {
+      "id": "pl_lang_deu",
+      "name": "🗣️ Almanca Kanallar (DEU) (326)",
+      "type": "m3u",
+      "url": "https://iptv-org.github.io/iptv/languages/deu.m3u",
+      "count": 0
+    },
+    {
+      "id": "pl_lang_fra",
+      "name": "🗣️ Fransızca Kanallar (FRA) (492)",
+      "type": "m3u",
+      "url": "https://iptv-org.github.io/iptv/languages/fra.m3u",
+      "count": 0
+    },
+    {
+      "id": "pl_lang_spa",
+      "name": "🗣️ İspanyolca Kanallar (SPA) (2479)",
+      "type": "m3u",
+      "url": "https://iptv-org.github.io/iptv/languages/spa.m3u",
+      "count": 0
+    },
+    {
+      "id": "pl_lang_ara",
+      "name": "🗣️ Arapça Kanallar (ARA) (363)",
+      "type": "m3u",
+      "url": "https://iptv-org.github.io/iptv/languages/ara.m3u",
+      "count": 0
+    },
+    {
+      "id": "pl_lang_por",
+      "name": "🗣️ Portekizce Kanallar (POR) (468)",
+      "type": "m3u",
+      "url": "https://iptv-org.github.io/iptv/languages/por.m3u",
+      "count": 0
+    },
+    {
+      "id": "pl_lang_zho",
+      "name": "🗣️ Çince Kanallar (ZHO) (238)",
+      "type": "m3u",
+      "url": "https://iptv-org.github.io/iptv/languages/zho.m3u",
+      "count": 0
+    },
+    {
+      "id": "pl_ct_us",
+      "name": "🇺🇸 ABD (USA) TV (1537)",
+      "type": "m3u",
+      "url": "https://iptv-org.github.io/iptv/countries/us.m3u",
+      "count": 0
+    },
+    {
+      "id": "pl_ct_uk",
+      "name": "🇬🇧 İngiltere (UK) TV (269)",
+      "type": "m3u",
+      "url": "https://iptv-org.github.io/iptv/countries/uk.m3u",
+      "count": 0
+    },
+    {
+      "id": "pl_ct_de",
+      "name": "🇩🇪 Almanya (DE) TV (284)",
+      "type": "m3u",
+      "url": "https://iptv-org.github.io/iptv/countries/de.m3u",
+      "count": 0
+    },
+    {
+      "id": "pl_ct_fr",
+      "name": "🇫🇷 Fransa (FR) TV (230)",
+      "type": "m3u",
+      "url": "https://iptv-org.github.io/iptv/countries/fr.m3u",
+      "count": 0
+    },
+    {
+      "id": "pl_ct_ca",
+      "name": "🇨🇦 Kanada (CA) TV (259)",
+      "type": "m3u",
+      "url": "https://iptv-org.github.io/iptv/countries/ca.m3u",
+      "count": 0
+    },
+    {
+      "id": "pl_ct_au",
+      "name": "🇦🇺 Avustralya (AU) TV (79)",
+      "type": "m3u",
+      "url": "https://iptv-org.github.io/iptv/countries/au.m3u",
+      "count": 0
+    },
+    {
+      "id": "pl_ct_jp",
+      "name": "🇯🇵 Japonya (JP) TV (18)",
+      "type": "m3u",
+      "url": "https://iptv-org.github.io/iptv/countries/jp.m3u",
+      "count": 0
+    },
+    {
+      "id": "pl_ct_kr",
+      "name": "🇰🇷 Güney Kore (KR) TV (73)",
+      "type": "m3u",
+      "url": "https://iptv-org.github.io/iptv/countries/kr.m3u",
+      "count": 0
+    },
+    {
+      "id": "pl_ct_br",
+      "name": "🇧🇷 Brezilya (BR) TV (382)",
+      "type": "m3u",
+      "url": "https://iptv-org.github.io/iptv/countries/br.m3u",
+      "count": 0
+    },
+    {
+      "id": "pl_freetv_all",
+      "name": "🌟 Free-TV Global Kürasyon (2190)",
+      "type": "m3u",
+      "url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",
+      "count": 2190
+    },
+    {
+      "id": "pl_ct_tr_org",
+      "name": "🇹🇷 Türkiye (IPTV-Org TR) (188)",
+      "type": "m3u",
+      "url": "https://iptv-org.github.io/iptv/countries/tr.m3u",
+      "count": 188
+    },
+    {
+      "id": "pl_ct_in",
+      "name": "🇮🇳 Hindistan (IN) (828)",
+      "type": "m3u",
+      "url": "https://iptv-org.github.io/iptv/countries/in.m3u",
+      "count": 828
+    },
+    {
+      "id": "pl_ct_pk",
+      "name": "🇵🇰 Pakistan (PK) (105)",
+      "type": "m3u",
+      "url": "https://iptv-org.github.io/iptv/countries/pk.m3u",
+      "count": 105
+    },
+    {
+      "id": "pl_ct_mx",
+      "name": "🇲🇽 Meksika (MX) (179)",
+      "type": "m3u",
+      "url": "https://iptv-org.github.io/iptv/countries/mx.m3u",
+      "count": 179
+    },
+    {
+      "id": "pl_ct_it",
+      "name": "🇮🇹 İtalya (IT) (350)",
+      "type": "m3u",
+      "url": "https://iptv-org.github.io/iptv/countries/it.m3u",
+      "count": 350
+    },
+    {
+      "id": "pl_ct_es",
+      "name": "🇪🇸 İspanya (ES) (319)",
+      "type": "m3u",
+      "url": "https://iptv-org.github.io/iptv/countries/es.m3u",
+      "count": 319
+    },
+    {
+      "id": "pl_ct_ru",
+      "name": "🇷🇺 Rusya (RU) (452)",
+      "type": "m3u",
+      "url": "https://iptv-org.github.io/iptv/countries/ru.m3u",
+      "count": 452
+    },
+    {
+      "id": "pl_ct_sa",
+      "name": "🇸🇦 Suudi Arabistan (SA) (56)",
+      "type": "m3u",
+      "url": "https://iptv-org.github.io/iptv/countries/sa.m3u",
+      "count": 56
+    },
+    {
+      "id": "pl_ct_ae",
+      "name": "🇦🇪 BAE / Dubai (AE) (24)",
+      "type": "m3u",
+      "url": "https://iptv-org.github.io/iptv/countries/ae.m3u",
+      "count": 24
+    },
+    {
+      "id": "pl_ct_nl",
+      "name": "🇳🇱 Hollanda (NL) (155)",
+      "type": "m3u",
+      "url": "https://iptv-org.github.io/iptv/countries/nl.m3u",
+      "count": 155
+    },
+    {
+      "id": "pl_ct_se",
+      "name": "🇸🇪 İsveç (SE) (104)",
+      "type": "m3u",
+      "url": "https://iptv-org.github.io/iptv/countries/se.m3u",
+      "count": 104
+    },
+    {
+      "id": "pl_ct_id",
+      "name": "🇮🇩 Endonezya (ID) (177)",
+      "type": "m3u",
+      "url": "https://iptv-org.github.io/iptv/countries/id.m3u",
+      "count": 177
+    },
+    {
+      "id": "pl_ct_ph",
+      "name": "🇵🇭 Filipinler (PH) (17)",
+      "type": "m3u",
+      "url": "https://iptv-org.github.io/iptv/countries/ph.m3u",
+      "count": 17
+    },
+    {
+      "id": "pl_ct_ar",
+      "name": "🇦🇷 Arjantin (AR) (226)",
+      "type": "m3u",
+      "url": "https://iptv-org.github.io/iptv/countries/ar.m3u",
+      "count": 226
+    },
+    {
+      "id": "pl_ct_eg",
+      "name": "🇪🇬 Mısır (EG) (22)",
+      "type": "m3u",
+      "url": "https://iptv-org.github.io/iptv/countries/eg.m3u",
+      "count": 22
+    },
+    {
+      "id": "pl_cat_comedy",
+      "name": "😂 Global Komedi (186)",
+      "type": "m3u",
+      "url": "https://iptv-org.github.io/iptv/categories/comedy.m3u",
+      "count": 186
+    },
+    {
+      "id": "pl_cat_family",
+      "name": "👨‍👩‍👧 Global Aile (62)",
+      "type": "m3u",
+      "url": "https://iptv-org.github.io/iptv/categories/family.m3u",
+      "count": 62
+    },
+    {
+      "id": "pl_cat_edu",
+      "name": "🎓 Global Eğitim (212)",
+      "type": "m3u",
+      "url": "https://iptv-org.github.io/iptv/categories/education.m3u",
+      "count": 212
+    },
+    {
+      "id": "pl_cat_rel",
+      "name": "🕌 Global İnanç & Kültür (835)",
+      "type": "m3u",
+      "url": "https://iptv-org.github.io/iptv/categories/religious.m3u",
+      "count": 835
+    }
+  ],
+  "activeCast": {
+    "id": "aHR0cHM6Ly9ybnR0d21qY2",
+    "sid": "pl_verified_fast",
+    "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/apara/apara.m3u8",
+    "type": "live",
+    "name": "A Para (1080p) [1160ms]",
+    "logo": "https://i.imgur.com/GjHnq0c.png",
+    "group": "News",
+    "backups": []
+  }
+}

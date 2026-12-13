@@ -183,6 +183,8 @@ def main():
                     wf.write(entry)
 
     build_epg_json(final_channels)
+    with open("dist/channels.json", "w", encoding="utf-8") as jf:
+        json.dump({"updated_at": datetime.now(timezone.utc).isoformat(), "total_channels": len(final_channels), "total_streams": len(valid_streams), "epg_sources": EPG_URLS, "channels": final_channels}, jf, ensure_ascii=False, indent=2)
     print(f"✅ Tamamlandı! {len(final_channels)} kanal ({len(valid_streams)} akış) -> channels.json, playlist.m3u8 ve web_only.m3u8 üretildi.")
 
 
@@ -205,9 +207,17 @@ def parse_xmltv_time(ts):
     return dt.replace(tzinfo=timezone.utc).timestamp()
 
 def build_epg_json(channels):
-    valid_ids = {ch["tvg_id"].lower(): ch["tvg_id"] for ch in channels if ch.get("tvg_id")}
-    if not valid_ids:
-        return
+    id_map = {}
+    name_map = {}
+    for ch in channels:
+        if ch.get("tvg_id"):
+            id_map[ch["tvg_id"].lower()] = ch["tvg_id"]
+        norm = normalize_name(ch["name"]).lower()
+        if norm:
+            name_map[norm] = ch.get("tvg_id") or ch["name"]
+            if not ch.get("tvg_id"):
+                ch["tvg_id"] = ch["name"]
+
     now_ts = datetime.now(timezone.utc).timestamp()
     min_ts = now_ts - 3 * 3600
     max_ts = now_ts + 12 * 3600
@@ -219,11 +229,25 @@ def build_epg_json(channels):
             r = requests.get(url, headers=HEADERS, timeout=20)
             if r.status_code != 200:
                 continue
-            raw = gzip.decompress(r.content) if url.endswith(".gz") or r.content[:2] == b'\x1f\x8b' else r.content
+            raw = gzip.decompress(r.content) if url.endswith(".gz") or r.content[:2] == b"\x1f\x8b" else r.content
             root = ET.fromstring(raw)
+            xml_ch_to_target = {}
+            for ch_el in root.findall("channel"):
+                cid = ch_el.attrib.get("id", "")
+                if cid.lower() in id_map:
+                    xml_ch_to_target[cid] = id_map[cid.lower()]
+                    continue
+                for dn in ch_el.findall("display-name"):
+                    if dn.text:
+                        dn_norm = normalize_name(dn.text).lower()
+                        if dn_norm in name_map:
+                            xml_ch_to_target[cid] = name_map[dn_norm]
+                            break
+
             for prog in root.findall("programme"):
-                ch_id = (prog.attrib.get("channel") or "").lower()
-                if ch_id not in valid_ids:
+                cid = prog.attrib.get("channel", "")
+                target_id = xml_ch_to_target.get(cid) or id_map.get(cid.lower())
+                if not target_id:
                     continue
                 start = parse_xmltv_time(prog.attrib.get("start", ""))
                 stop = parse_xmltv_time(prog.attrib.get("stop", ""))
@@ -231,14 +255,8 @@ def build_epg_json(channels):
                     continue
                 title_el = prog.find("title")
                 title = title_el.text.strip() if title_el is not None and title_el.text else ""
-                if not title:
-                    continue
-                orig_id = valid_ids[ch_id]
-                epg_map.setdefault(orig_id, []).append({
-                    "s": int(start),
-                    "e": int(stop),
-                    "t": title
-                })
+                if title:
+                    epg_map.setdefault(target_id, []).append({"s": int(start), "e": int(stop), "t": title})
         except Exception as e:
             print(f"⚠️ EPG hatası ({url}): {e}")
 
@@ -247,8 +265,7 @@ def build_epg_json(channels):
 
     with open("dist/epg.json", "w", encoding="utf-8") as ef:
         json.dump(epg_map, ef, ensure_ascii=False, separators=(",", ":"))
-    print(f"📺 EPG tamamlandı: {len(epg_map)} kanal için program rehberi 'dist/epg.json' dosyasına yazıldı.")
-
+    print(f"📺 EPG tamamlandı: {len(epg_map)} kanal için program rehberi yazıldı.")
 
 if __name__ == "__main__":
     main()
