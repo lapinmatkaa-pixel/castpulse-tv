@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-13T12:03:29.566332+00:00",
-  "total_channels": 408,
-  "total_streams": 418,
+  "updated_at": "2026-12-13T12:14:02.958679+00:00",
+  "total_channels": 404,
+  "total_streams": 414,
   "stats": {
     "countries": {
-      "ES": 243,
+      "ES": 241,
       "FI": 28,
-      "TR": 137
+      "TR": 135
     },
     "groups": {
-      "Ulusal / Genel": 299,
+      "Ulusal / Genel": 296,
       "Haber": 35,
       "Müzik": 23,
-      "Belgesel": 7,
-      "Çocuk": 15,
+      "Belgesel": 6,
+      "Çocuk": 14,
       "Sinema": 17,
-      "Spor": 12
+      "Spor": 13
     }
   },
   "epg_sources": [
@@ -340,23 +340,6 @@
       "chno": 18
     },
     {
-      "name": "AXN White",
-      "country": "ES",
-      "group": "Ulusal / Genel",
-      "logo": "https://i.imgur.com/47IKxmt.png",
-      "tvg_id": "AXNWhite.us@SD",
-      "streams": [
-        {
-          "url": "https://rundle.tv/proxy5.php?src=https://onyx1.mofta001.cfd/axwhite/usergenx23rnd.m3u8",
-          "direct_web": true,
-          "source": "IPTV-Org ES",
-          "headers": {}
-        }
-      ],
-      "direct_web": true,
-      "chno": 19
-    },
-    {
       "name": "Activa TV",
       "country": "ES",
       "group": "Müzik",
@@ -371,7 +354,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 20
+      "chno": 19
     },
     {
       "name": "Actualidad 360",
@@ -388,7 +371,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 21
+      "chno": 20
     },
     {
       "name": "Ahora TV Tenerife",
@@ -405,7 +388,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 22
+      "chno": 21
     },
     {
       "name": "Alacanti TV",
@@ -422,7 +405,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 23
+      "chno": 22
     },
     {
       "name": "Alcarria TV",
@@ -439,7 +422,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 24
+      "chno": 23
     },
     {
       "name": "Almeria 24h TV",
@@ -456,7 +439,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 25
+      "chno": 24
     },
     {
       "name": "Ana y los 7",
@@ -473,7 +456,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 26
+      "chno": 25
     },
     {
       "name": "Angel TV Spanish",
@@ -490,7 +473,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 27
+      "chno": 26
     },
     {
       "name": "Antena 3 Internacional",
@@ -507,7 +490,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 28
+      "chno": 27
     },
     {
       "name": "Arabi TV Yecla",
@@ -524,7 +507,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 29
+      "chno": 28
     },
     {
       "name": "Archivos Forenses",
@@ -541,7 +524,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 30
+      "chno": 29
     },
     {
       "name": "Atlantico Television",
@@ -558,7 +541,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 31
+      "chno": 30
     },
     {
       "name": "Az Corazon",
@@ -575,7 +558,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 32
+      "chno": 31
     },
     {
       "name": "BBC Drama",
@@ -592,7 +575,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 33
+      "chno": 32
     },
     {
       "name": "BCN Gospel TV",
@@ -609,7 +592,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 34
+      "chno": 33
     },
     {
       "name": "BDN Badalona",
@@ -628,7 +611,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 35
+      "chno": 34
     },
     {
       "name": "BTL TV",
@@ -645,7 +628,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 36
+      "chno": 35
     },
     {
       "name": "Beteve",
@@ -662,7 +645,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 37
+      "chno": 36
     },
     {
       "name": "Bob Esponja",
@@ -679,7 +662,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 38
+      "chno": 37
     },
     {
       "name": "Bom Cine",
@@ -696,7 +679,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 39
+      "chno": 38
     },
     {
       "name": "Bon Dia TV",
@@ -713,7 +696,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 40
+      "chno": 39
     },
     {
       "name": "BurrianaTeVe",
@@ -730,7 +713,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 41
+      "chno": 40
     },
     {
       "name": "Canal 10 Emporda",
@@ -747,7 +730,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 42
+      "chno": 41
     },
     {
       "name": "Canal 3 TV Biar",
@@ -764,7 +747,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 43
+      "chno": 42
     },
     {
       "name": "Canal 33 Madrid",
@@ -781,7 +764,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 44
+      "chno": 43
     },
     {
       "name": "Canal 4 Catalunya",
@@ -798,7 +781,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 45
+      "chno": 44
     },
     {
       "name": "Canal 4 Mallorca",
@@ -815,7 +798,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 46
+      "chno": 45
     },
     {
       "name": "Canal 4 Mancha Centro",
@@ -832,7 +815,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 47
+      "chno": 46
     },
     {
       "name": "Canal 4 Tenerife",
@@ -849,7 +832,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 48
+      "chno": 47
     },
     {
       "name": "Canal 45 Andujar",
@@ -866,7 +849,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 49
+      "chno": 48
     },
     {
       "name": "Canal 56 Castellon",
@@ -883,7 +866,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 50
+      "chno": 49
     },
     {
       "name": "Canal 7 TeleValencia",
@@ -900,7 +883,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 51
+      "chno": 50
     },
     {
       "name": "Canal Coin TV",
@@ -917,7 +900,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 52
+      "chno": 51
     },
     {
       "name": "Canal Diocesano",
@@ -934,7 +917,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 53
+      "chno": 52
     },
     {
       "name": "Canal Donana",
@@ -951,7 +934,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 54
+      "chno": 53
     },
     {
       "name": "Canal Extremadura",
@@ -968,7 +951,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 55
+      "chno": 54
     },
     {
       "name": "Canal Malaga RTV",
@@ -985,7 +968,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 56
+      "chno": 55
     },
     {
       "name": "Canal Parlamento",
@@ -1002,7 +985,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 57
+      "chno": 56
     },
     {
       "name": "Canal San Roque",
@@ -1019,7 +1002,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 58
+      "chno": 57
     },
     {
       "name": "Canal Sierra de Cadiz",
@@ -1036,7 +1019,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 59
+      "chno": 58
     },
     {
       "name": "Canal Sur 2",
@@ -1053,7 +1036,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 60
+      "chno": 59
     },
     {
       "name": "Canal Sur Andalucia",
@@ -1070,7 +1053,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 61
+      "chno": 60
     },
     {
       "name": "Canal Sur Noticias",
@@ -1087,7 +1070,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 62
+      "chno": 61
     },
     {
       "name": "Canal Taronja Anoia",
@@ -1104,7 +1087,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 63
+      "chno": 62
     },
     {
       "name": "Canal Taronja Comarques Centrals",
@@ -1123,7 +1106,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 64
+      "chno": 63
     },
     {
       "name": "Canal Taronja Osona i Moianes",
@@ -1142,7 +1125,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 65
+      "chno": 64
     },
     {
       "name": "Canal Terrassa",
@@ -1161,7 +1144,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 66
+      "chno": 65
     },
     {
       "name": "Cetelmon TV",
@@ -1178,7 +1161,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 67
+      "chno": 66
     },
     {
       "name": "Cine Friki",
@@ -1195,7 +1178,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 68
+      "chno": 67
     },
     {
       "name": "Cine Western",
@@ -1212,7 +1195,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 69
+      "chno": 68
     },
     {
       "name": "Clan",
@@ -1229,7 +1212,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 70
+      "chno": 69
     },
     {
       "name": "Comedia a lo bestia de Pluto TV",
@@ -1246,7 +1229,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 71
+      "chno": 70
     },
     {
       "name": "Costa Noroeste TV Sanlucar de Barrameda",
@@ -1263,7 +1246,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 72
+      "chno": 71
     },
     {
       "name": "Crimen & Historia",
@@ -1280,7 +1263,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 73
+      "chno": 72
     },
     {
       "name": "Curro Jimenez",
@@ -1297,7 +1280,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 74
+      "chno": 73
     },
     {
       "name": "DMAX",
@@ -1316,7 +1299,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 75
+      "chno": 74
     },
     {
       "name": "Dejate de Historias TV",
@@ -1333,7 +1316,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 76
+      "chno": 75
     },
     {
       "name": "Detective Conan",
@@ -1350,7 +1333,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 77
+      "chno": 76
     },
     {
       "name": "Diez TV Las Villas",
@@ -1367,7 +1350,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 78
+      "chno": 77
     },
     {
       "name": "Diez TV Ubeda",
@@ -1384,7 +1367,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 79
+      "chno": 78
     },
     {
       "name": "Distrito TV",
@@ -1401,7 +1384,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 80
+      "chno": 79
     },
     {
       "name": "Durangaldeko Telebista",
@@ -1418,7 +1401,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 81
+      "chno": 80
     },
     {
       "name": "ETB 1",
@@ -1435,7 +1418,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 82
+      "chno": 81
     },
     {
       "name": "ETB 2",
@@ -1452,7 +1435,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 83
+      "chno": 82
     },
     {
       "name": "ETB Events 1",
@@ -1469,7 +1452,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 84
+      "chno": 83
     },
     {
       "name": "ETB1 On",
@@ -1486,7 +1469,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 85
+      "chno": 84
     },
     {
       "name": "ETB2 On",
@@ -1503,7 +1486,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 86
+      "chno": 85
     },
     {
       "name": "EWTN Espana",
@@ -1520,7 +1503,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 87
+      "chno": 86
     },
     {
       "name": "El 33 Originals",
@@ -1537,7 +1520,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 88
+      "chno": 87
     },
     {
       "name": "El Comisario",
@@ -1554,7 +1537,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 89
+      "chno": 88
     },
     {
       "name": "El Mueble",
@@ -1571,7 +1554,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 90
+      "chno": 89
     },
     {
       "name": "El Toro TV",
@@ -1588,7 +1571,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 91
+      "chno": 90
     },
     {
       "name": "El encantador de perros",
@@ -1605,7 +1588,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 92
+      "chno": 91
     },
     {
       "name": "Elche 7 TV",
@@ -1622,7 +1605,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 93
+      "chno": 92
     },
     {
       "name": "Empenos a lo bestia",
@@ -1639,7 +1622,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 94
+      "chno": 93
     },
     {
       "name": "Emporda TV",
@@ -1656,7 +1639,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 95
+      "chno": 94
     },
     {
       "name": "En el punto de mira",
@@ -1673,7 +1656,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 96
+      "chno": 95
     },
     {
       "name": "EsTuTele Madrid",
@@ -1692,7 +1675,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 97
+      "chno": 96
     },
     {
       "name": "Esport3 Originals",
@@ -1709,7 +1692,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 98
+      "chno": 97
     },
     {
       "name": "FIFA+ Spain",
@@ -1726,7 +1709,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 99
+      "chno": 98
     },
     {
       "name": "France 24 Spanish",
@@ -1743,7 +1726,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 100
+      "chno": 99
     },
     {
       "name": "Fuengirola TV",
@@ -1760,7 +1743,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 101
+      "chno": 100
     },
     {
       "name": "Galicia TV Europa",
@@ -1777,7 +1760,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 102
+      "chno": 101
     },
     {
       "name": "Goiena Eus",
@@ -1794,7 +1777,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 103
+      "chno": 102
     },
     {
       "name": "Goierri Irrati Telebista",
@@ -1811,7 +1794,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 104
+      "chno": 103
     },
     {
       "name": "Guada TV",
@@ -1828,7 +1811,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 105
+      "chno": 104
     },
     {
       "name": "Hamaika Telebista",
@@ -1845,7 +1828,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 106
+      "chno": 105
     },
     {
       "name": "Historia",
@@ -1868,7 +1851,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 107
+      "chno": 106
     },
     {
       "name": "Historia Y Vida",
@@ -1885,7 +1868,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 108
+      "chno": 107
     },
     {
       "name": "Huelva TV",
@@ -1902,7 +1885,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 109
+      "chno": 108
     },
     {
       "name": "Imas TV Ciudad Real",
@@ -1919,7 +1902,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 110
+      "chno": 109
     },
     {
       "name": "Interalmeria TV",
@@ -1936,7 +1919,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 111
+      "chno": 110
     },
     {
       "name": "Intercomarcal TV Alicante",
@@ -1953,7 +1936,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 112
+      "chno": 111
     },
     {
       "name": "La 1",
@@ -1970,7 +1953,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 113
+      "chno": 112
     },
     {
       "name": "La 1 Canarias",
@@ -1987,7 +1970,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 114
+      "chno": 113
     },
     {
       "name": "La 1 Catalunya",
@@ -2004,7 +1987,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 115
+      "chno": 114
     },
     {
       "name": "La 2",
@@ -2021,7 +2004,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 116
+      "chno": 115
     },
     {
       "name": "La 2 Canarias",
@@ -2038,7 +2021,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 117
+      "chno": 116
     },
     {
       "name": "La 2 Catalunya",
@@ -2055,7 +2038,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 118
+      "chno": 117
     },
     {
       "name": "La 8 Mediterraneo",
@@ -2072,7 +2055,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 119
+      "chno": 118
     },
     {
       "name": "LiraTV",
@@ -2089,7 +2072,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 120
+      "chno": 119
     },
     {
       "name": "Lleida Televisio",
@@ -2108,7 +2091,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 121
+      "chno": 120
     },
     {
       "name": "Los Asesinatos de Midsomer",
@@ -2125,7 +2108,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 122
+      "chno": 121
     },
     {
       "name": "Los archivos del FBI",
@@ -2142,7 +2125,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 123
+      "chno": 122
     },
     {
       "name": "M95 Television Marbella",
@@ -2159,7 +2142,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 124
+      "chno": 123
     },
     {
       "name": "MTV Embarazada a los 16",
@@ -2176,7 +2159,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 125
+      "chno": 124
     },
     {
       "name": "MTV Jerseys",
@@ -2193,7 +2176,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 126
+      "chno": 125
     },
     {
       "name": "MTV Originals",
@@ -2210,7 +2193,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 127
+      "chno": 126
     },
     {
       "name": "MTV Verguenza ajena",
@@ -2227,7 +2210,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 128
+      "chno": 127
     },
     {
       "name": "Medium",
@@ -2244,7 +2227,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 129
+      "chno": 128
     },
     {
       "name": "Mijas 3.40TV",
@@ -2261,7 +2244,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 130
+      "chno": 129
     },
     {
       "name": "Mirame TV",
@@ -2278,7 +2261,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 131
+      "chno": 130
     },
     {
       "name": "Molahits TV",
@@ -2295,7 +2278,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 132
+      "chno": 131
     },
     {
       "name": "MyTime Movie Network",
@@ -2312,24 +2295,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 133
-    },
-    {
-      "name": "NatureTime",
-      "country": "ES",
-      "group": "Belgesel",
-      "logo": "https://i.imgur.com/72JmyjM.png",
-      "tvg_id": "NatureTime.ca@ES",
-      "streams": [
-        {
-          "url": "https://shls-live-ak.akamaized.net/out/v1/b06a89a463764d3688cda337d40dc5bf/index.m3u8",
-          "direct_web": true,
-          "source": "IPTV-Org ES",
-          "headers": {}
-        }
-      ],
-      "direct_web": true,
-      "chno": 134
+      "chno": 132
     },
     {
       "name": "Negocios TV",
@@ -2346,7 +2312,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 135
+      "chno": 133
     },
     {
       "name": "Nortevision",
@@ -2363,7 +2329,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 136
+      "chno": 134
     },
     {
       "name": "OcioNews TV",
@@ -2380,7 +2346,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 137
+      "chno": 135
     },
     {
       "name": "Oizmendi Telebista",
@@ -2397,7 +2363,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 138
+      "chno": 136
     },
     {
       "name": "Onda Algeciras",
@@ -2414,7 +2380,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 139
+      "chno": 137
     },
     {
       "name": "Onda Cadiz",
@@ -2431,7 +2397,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 140
+      "chno": 138
     },
     {
       "name": "Onda Madrid",
@@ -2448,7 +2414,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 141
+      "chno": 139
     },
     {
       "name": "One Piece Spain",
@@ -2465,7 +2431,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 142
+      "chno": 140
     },
     {
       "name": "Penedes Televisio",
@@ -2484,7 +2450,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 143
+      "chno": 141
     },
     {
       "name": "Platzi TV",
@@ -2501,7 +2467,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 144
+      "chno": 142
     },
     {
       "name": "Pluto TV Animales",
@@ -2518,7 +2484,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 145
+      "chno": 143
     },
     {
       "name": "Pluto TV Catastrofes",
@@ -2535,7 +2501,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 146
+      "chno": 144
     },
     {
       "name": "Pluto TV Cine Comedia",
@@ -2552,7 +2518,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 147
+      "chno": 145
     },
     {
       "name": "Pluto TV Cine Romantico",
@@ -2569,7 +2535,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 148
+      "chno": 146
     },
     {
       "name": "Pluto TV Cine de autor",
@@ -2586,7 +2552,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 149
+      "chno": 147
     },
     {
       "name": "Pluto TV Cocina",
@@ -2603,7 +2569,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 150
+      "chno": 148
     },
     {
       "name": "Pluto TV Comedia made in Spain",
@@ -2620,7 +2586,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 151
+      "chno": 149
     },
     {
       "name": "Pluto TV Comedias Romanticas",
@@ -2637,7 +2603,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 152
+      "chno": 150
     },
     {
       "name": "Pluto TV Diseno",
@@ -2654,7 +2620,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 153
+      "chno": 151
     },
     {
       "name": "Pluto TV Gasolina",
@@ -2671,7 +2637,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 154
+      "chno": 152
     },
     {
       "name": "Pluto TV Gore & Slasher",
@@ -2688,7 +2654,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 155
+      "chno": 153
     },
     {
       "name": "Pluto TV Historia",
@@ -2705,7 +2671,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 156
+      "chno": 154
     },
     {
       "name": "Pluto TV Impacto",
@@ -2722,7 +2688,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 157
+      "chno": 155
     },
     {
       "name": "Pluto TV Invasion Alien",
@@ -2739,7 +2705,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 158
+      "chno": 156
     },
     {
       "name": "Pluto TV K-Drama",
@@ -2756,7 +2722,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 159
+      "chno": 157
     },
     {
       "name": "Pluto TV Kids Classics",
@@ -2773,7 +2739,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 160
+      "chno": 158
     },
     {
       "name": "Pluto TV Melrose Place",
@@ -2790,7 +2756,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 161
+      "chno": 159
     },
     {
       "name": "Pluto TV Motor",
@@ -2807,7 +2773,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 162
+      "chno": 160
     },
     {
       "name": "Pluto TV Psycho",
@@ -2824,7 +2790,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 163
+      "chno": 161
     },
     {
       "name": "Pluto TV Series criminales",
@@ -2841,7 +2807,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 164
+      "chno": 162
     },
     {
       "name": "Pluto TV Teen",
@@ -2858,7 +2824,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 165
+      "chno": 163
     },
     {
       "name": "Pluto TV Telenovelas Clasicas",
@@ -2875,7 +2841,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 166
+      "chno": 164
     },
     {
       "name": "Pluto TV Western",
@@ -2892,7 +2858,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 167
+      "chno": 165
     },
     {
       "name": "Pluto TV Zombies",
@@ -2909,7 +2875,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 168
+      "chno": 166
     },
     {
       "name": "Popular TV Cantabria",
@@ -2926,7 +2892,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 169
+      "chno": 167
     },
     {
       "name": "Popular TV Murcia",
@@ -2945,7 +2911,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 170
+      "chno": 168
     },
     {
       "name": "Punt 3",
@@ -2962,7 +2928,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 171
+      "chno": 169
     },
     {
       "name": "RNE para todos",
@@ -2979,7 +2945,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 172
+      "chno": 170
     },
     {
       "name": "ROTV Valencia",
@@ -2996,7 +2962,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 173
+      "chno": 171
     },
     {
       "name": "RTV Manilva",
@@ -3015,7 +2981,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 174
+      "chno": 172
     },
     {
       "name": "RTV Vida",
@@ -3032,7 +2998,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 175
+      "chno": 173
     },
     {
       "name": "Radio 3",
@@ -3049,7 +3015,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 176
+      "chno": 174
     },
     {
       "name": "Radio Bocairent TV",
@@ -3066,7 +3032,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 177
+      "chno": 175
     },
     {
       "name": "Radio Carnaval TV",
@@ -3083,7 +3049,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 178
+      "chno": 176
     },
     {
       "name": "Radio Television Marbella",
@@ -3100,7 +3066,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 179
+      "chno": 177
     },
     {
       "name": "Real Madrid TV",
@@ -3119,7 +3085,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 180
+      "chno": 178
     },
     {
       "name": "Real Madrid TV English",
@@ -3136,7 +3102,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 181
+      "chno": 179
     },
     {
       "name": "Red Bull TV",
@@ -3153,7 +3119,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 182
+      "chno": 180
     },
     {
       "name": "Ribera TV",
@@ -3170,7 +3136,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 183
+      "chno": 181
     },
     {
       "name": "Sal Television Cadiz",
@@ -3187,7 +3153,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 184
+      "chno": 182
     },
     {
       "name": "SensaCine TV x Pluto",
@@ -3204,7 +3170,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 185
+      "chno": 183
     },
     {
       "name": "Sol Musica",
@@ -3221,7 +3187,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 186
+      "chno": 184
     },
     {
       "name": "South Park Version Original",
@@ -3238,7 +3204,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 187
+      "chno": 185
     },
     {
       "name": "Squirrel",
@@ -3255,7 +3221,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 188
+      "chno": 186
     },
     {
       "name": "Squirrel 2",
@@ -3272,7 +3238,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 189
+      "chno": 187
     },
     {
       "name": "TBN Espana",
@@ -3289,7 +3255,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 190
+      "chno": 188
     },
     {
       "name": "TEF Eivissa i Formentera",
@@ -3306,7 +3272,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 191
+      "chno": 189
     },
     {
       "name": "TV Almassora",
@@ -3323,7 +3289,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 192
+      "chno": 190
     },
     {
       "name": "TV BRICS Spanish",
@@ -3340,7 +3306,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 193
+      "chno": 191
     },
     {
       "name": "TV Costa Brava",
@@ -3359,7 +3325,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 194
+      "chno": 192
     },
     {
       "name": "TV L'Hospitalet",
@@ -3378,7 +3344,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 195
+      "chno": 193
     },
     {
       "name": "TV Sabadell-Valles",
@@ -3397,7 +3363,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 196
+      "chno": 194
     },
     {
       "name": "TV4 La Vall",
@@ -3414,7 +3380,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 197
+      "chno": 195
     },
     {
       "name": "TVA",
@@ -3431,7 +3397,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 198
+      "chno": 196
     },
     {
       "name": "TVE Internacional Europe",
@@ -3454,7 +3420,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 199
+      "chno": 197
     },
     {
       "name": "TVE Star",
@@ -3477,7 +3443,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 200
+      "chno": 198
     },
     {
       "name": "TVG Cativos",
@@ -3494,7 +3460,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 201
+      "chno": 199
     },
     {
       "name": "TVG Infantil",
@@ -3511,7 +3477,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 202
+      "chno": 200
     },
     {
       "name": "TVG Mira Radio Galega",
@@ -3528,7 +3494,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 203
+      "chno": 201
     },
     {
       "name": "TVG Mocinos",
@@ -3545,7 +3511,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 204
+      "chno": 202
     },
     {
       "name": "TVG Pequerrechos",
@@ -3562,7 +3528,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 205
+      "chno": 203
     },
     {
       "name": "TVG2",
@@ -3579,7 +3545,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 206
+      "chno": 204
     },
     {
       "name": "TVO Jesus",
@@ -3596,7 +3562,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 207
+      "chno": 205
     },
     {
       "name": "TVOMIX",
@@ -3613,7 +3579,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 208
+      "chno": 206
     },
     {
       "name": "TVReus",
@@ -3630,7 +3596,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 209
+      "chno": 207
     },
     {
       "name": "Tac12 Camp de Tarragona",
@@ -3647,7 +3613,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 210
+      "chno": 208
     },
     {
       "name": "Taroteame",
@@ -3664,7 +3630,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 211
+      "chno": 209
     },
     {
       "name": "Tele 7 Bizkaia",
@@ -3683,7 +3649,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 212
+      "chno": 210
     },
     {
       "name": "Tele Elx",
@@ -3700,7 +3666,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 213
+      "chno": 211
     },
     {
       "name": "Tele Safor",
@@ -3717,7 +3683,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 214
+      "chno": 212
     },
     {
       "name": "TeleVigo",
@@ -3736,7 +3702,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 215
+      "chno": 213
     },
     {
       "name": "Teledeporte",
@@ -3753,7 +3719,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 216
+      "chno": 214
     },
     {
       "name": "Telemadrid",
@@ -3770,7 +3736,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 217
+      "chno": 215
     },
     {
       "name": "Telemadrid INT",
@@ -3787,7 +3753,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 218
+      "chno": 216
     },
     {
       "name": "Telemino",
@@ -3804,7 +3770,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 219
+      "chno": 217
     },
     {
       "name": "Television Aranda de Duero",
@@ -3821,7 +3787,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 220
+      "chno": 218
     },
     {
       "name": "Television Canaria",
@@ -3838,7 +3804,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 221
+      "chno": 219
     },
     {
       "name": "Television Consciente",
@@ -3855,7 +3821,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 222
+      "chno": 220
     },
     {
       "name": "Tenerife Plus TV",
@@ -3872,7 +3838,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 223
+      "chno": 221
     },
     {
       "name": "The Pet Collective Spain",
@@ -3889,7 +3855,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 224
+      "chno": 222
     },
     {
       "name": "Tito TV",
@@ -3906,7 +3872,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 225
+      "chno": 223
     },
     {
       "name": "Todo Novelas",
@@ -3923,7 +3889,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 226
+      "chno": 224
     },
     {
       "name": "Torrevision Alhaurin de la Torre",
@@ -3940,7 +3906,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 227
+      "chno": 225
     },
     {
       "name": "Trece",
@@ -3957,7 +3923,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 228
+      "chno": 226
     },
     {
       "name": "Tuya La Janda Television",
@@ -3974,7 +3940,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 229
+      "chno": 227
     },
     {
       "name": "Une Vinalopo",
@@ -3991,7 +3957,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 230
+      "chno": 228
     },
     {
       "name": "Unidad de investigacion",
@@ -4008,7 +3974,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 231
+      "chno": 229
     },
     {
       "name": "Univers TV",
@@ -4025,7 +3991,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 232
+      "chno": 230
     },
     {
       "name": "Urola Telebista",
@@ -4042,7 +4008,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 233
+      "chno": 231
     },
     {
       "name": "VOTV Valles Oriental",
@@ -4061,7 +4027,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 234
+      "chno": 232
     },
     {
       "name": "Vaya semanita",
@@ -4078,7 +4044,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 235
+      "chno": 233
     },
     {
       "name": "Ventdelnord TV",
@@ -4095,7 +4061,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 236
+      "chno": 234
     },
     {
       "name": "Vinx TV",
@@ -4112,7 +4078,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 237
+      "chno": 235
     },
     {
       "name": "Vision 6 TV",
@@ -4131,7 +4097,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 238
+      "chno": 236
     },
     {
       "name": "XPTV US",
@@ -4148,7 +4114,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 239
+      "chno": 237
     },
     {
       "name": "XPTV1",
@@ -4165,7 +4131,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 240
+      "chno": 238
     },
     {
       "name": "XPTV2",
@@ -4182,7 +4148,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 241
+      "chno": 239
     },
     {
       "name": "Xaloa Telebista",
@@ -4199,7 +4165,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 242
+      "chno": 240
     },
     {
       "name": "etv",
@@ -4218,7 +4184,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 243
+      "chno": 241
     },
     {
       "name": "Alfa Ⓢ",
@@ -4235,7 +4201,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 244
+      "chno": 242
     },
     {
       "name": "Eveo",
@@ -4252,7 +4218,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 245
+      "chno": 243
     },
     {
       "name": "Frii",
@@ -4269,7 +4235,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 246
+      "chno": 244
     },
     {
       "name": "Himlen TV7",
@@ -4286,7 +4252,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 247
+      "chno": 245
     },
     {
       "name": "JRTV Jarviradio",
@@ -4303,7 +4269,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 248
+      "chno": 246
     },
     {
       "name": "Jim",
@@ -4326,7 +4292,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 249
+      "chno": 247
     },
     {
       "name": "Kutonen",
@@ -4343,7 +4309,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 250
+      "chno": 248
     },
     {
       "name": "Liv",
@@ -4366,7 +4332,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 251
+      "chno": 249
     },
     {
       "name": "MTV Ava",
@@ -4383,7 +4349,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 252
+      "chno": 250
     },
     {
       "name": "MTV Sub",
@@ -4400,7 +4366,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 253
+      "chno": 251
     },
     {
       "name": "MTV Uutiset Live",
@@ -4417,7 +4383,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 254
+      "chno": 252
     },
     {
       "name": "MTV3",
@@ -4434,7 +4400,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 255
+      "chno": 253
     },
     {
       "name": "Nar-TV",
@@ -4451,7 +4417,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 256
+      "chno": 254
     },
     {
       "name": "National Geographic",
@@ -4468,7 +4434,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 257
+      "chno": 255
     },
     {
       "name": "National Geographic Finland Ⓖ",
@@ -4485,7 +4451,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 258
+      "chno": 256
     },
     {
       "name": "Navahang TV",
@@ -4502,7 +4468,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 259
+      "chno": 257
     },
     {
       "name": "Nelonen",
@@ -4525,7 +4491,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 260
+      "chno": 258
     },
     {
       "name": "Onni TV",
@@ -4542,7 +4508,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 261
+      "chno": 259
     },
     {
       "name": "OnniTV",
@@ -4559,7 +4525,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 262
+      "chno": 260
     },
     {
       "name": "STAR Channel",
@@ -4576,7 +4542,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 263
+      "chno": 261
     },
     {
       "name": "Star Channel Finland",
@@ -4593,7 +4559,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 264
+      "chno": 262
     },
     {
       "name": "TLC Finland",
@@ -4610,7 +4576,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 265
+      "chno": 263
     },
     {
       "name": "TV5 Finland",
@@ -4627,7 +4593,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 266
+      "chno": 264
     },
     {
       "name": "Taivas TV7",
@@ -4650,7 +4616,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 267
+      "chno": 265
     },
     {
       "name": "TapahtumaTV Eveo",
@@ -4667,7 +4633,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 268
+      "chno": 266
     },
     {
       "name": "Yle TV1",
@@ -4690,7 +4656,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 269
+      "chno": 267
     },
     {
       "name": "Yle TV2",
@@ -4713,7 +4679,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 270
+      "chno": 268
     },
     {
       "name": "Yle Teema & Fem",
@@ -4736,7 +4702,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 271
+      "chno": 269
     },
     {
       "name": "24 TV",
@@ -4753,7 +4719,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 272
+      "chno": 270
     },
     {
       "name": "360",
@@ -4770,7 +4736,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 273
+      "chno": 271
     },
     {
       "name": "4U TV",
@@ -4787,7 +4753,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 274
+      "chno": 272
     },
     {
       "name": "A Haber",
@@ -4804,7 +4770,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 275
+      "chno": 273
     },
     {
       "name": "A News",
@@ -4821,7 +4787,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 276
+      "chno": 274
     },
     {
       "name": "A Para",
@@ -4838,7 +4804,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 277
+      "chno": 275
     },
     {
       "name": "A Spor",
@@ -4855,7 +4821,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 278
+      "chno": 276
     },
     {
       "name": "A2TV",
@@ -4872,7 +4838,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 279
+      "chno": 277
     },
     {
       "name": "AS TV",
@@ -4889,7 +4855,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 280
+      "chno": 278
     },
     {
       "name": "ATV Alanya",
@@ -4906,7 +4872,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 281
+      "chno": 279
     },
     {
       "name": "Agro TV",
@@ -4923,7 +4889,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 282
+      "chno": 280
     },
     {
       "name": "Aksu TV",
@@ -4940,7 +4906,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 283
+      "chno": 281
     },
     {
       "name": "Al-Zahra TV Turkic",
@@ -4957,7 +4923,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 284
+      "chno": 282
     },
     {
       "name": "Almahriah TV",
@@ -4974,7 +4940,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 285
+      "chno": 283
     },
     {
       "name": "Anadolu Net TV",
@@ -4991,7 +4957,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 286
+      "chno": 284
     },
     {
       "name": "BBC First Turkiye",
@@ -5010,7 +4976,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 287
+      "chno": 285
     },
     {
       "name": "BRTV",
@@ -5027,7 +4993,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 288
+      "chno": 286
     },
     {
       "name": "Beyaz TV",
@@ -5044,7 +5010,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 289
+      "chno": 287
     },
     {
       "name": "Bi Kanal",
@@ -5061,7 +5027,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 290
+      "chno": 288
     },
     {
       "name": "Bir TV",
@@ -5078,7 +5044,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 291
+      "chno": 289
     },
     {
       "name": "Bric ve Satranc TV",
@@ -5095,7 +5061,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 292
+      "chno": 290
     },
     {
       "name": "CNBC-e",
@@ -5112,7 +5078,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 293
+      "chno": 291
     },
     {
       "name": "CNN Türk",
@@ -5129,7 +5095,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 294
+      "chno": 292
     },
     {
       "name": "Cartoon Network",
@@ -5146,7 +5112,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 295
+      "chno": 293
     },
     {
       "name": "Ciftci TV",
@@ -5163,7 +5129,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 296
+      "chno": 294
     },
     {
       "name": "Cine 1",
@@ -5180,7 +5146,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 297
+      "chno": 295
     },
     {
       "name": "DHA",
@@ -5197,7 +5163,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 298
+      "chno": 296
     },
     {
       "name": "DMAX",
@@ -5214,7 +5180,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 299
+      "chno": 297
     },
     {
       "name": "Deniz Postasi TV",
@@ -5231,7 +5197,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 300
+      "chno": 298
     },
     {
       "name": "Diyanet TV",
@@ -5248,7 +5214,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 301
+      "chno": 299
     },
     {
       "name": "Diyar TV",
@@ -5265,7 +5231,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 302
+      "chno": 300
     },
     {
       "name": "Dost TV",
@@ -5282,7 +5248,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 303
+      "chno": 301
     },
     {
       "name": "Dream Turk",
@@ -5299,7 +5265,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 304
+      "chno": 302
     },
     {
       "name": "ERTV",
@@ -5316,7 +5282,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 305
+      "chno": 303
     },
     {
       "name": "ETV Kayseri",
@@ -5333,7 +5299,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 306
+      "chno": 304
     },
     {
       "name": "Edessa TV",
@@ -5350,7 +5316,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 307
+      "chno": 305
     },
     {
       "name": "Ekoturk",
@@ -5367,7 +5333,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 308
+      "chno": 306
     },
     {
       "name": "Elsharq TV",
@@ -5384,7 +5350,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 309
+      "chno": 307
     },
     {
       "name": "Euro D",
@@ -5401,7 +5367,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 310
+      "chno": 308
     },
     {
       "name": "EuroStar",
@@ -5418,7 +5384,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 311
+      "chno": 309
     },
     {
       "name": "FB TV",
@@ -5435,7 +5401,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 312
+      "chno": 310
     },
     {
       "name": "Finans Turk TV",
@@ -5452,7 +5418,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 313
+      "chno": 311
     },
     {
       "name": "Flash Haber TV",
@@ -5469,7 +5435,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 314
+      "chno": 312
     },
     {
       "name": "HTSpor TV",
@@ -5486,7 +5452,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 315
+      "chno": 313
     },
     {
       "name": "Haber Global",
@@ -5503,7 +5469,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 316
+      "chno": 314
     },
     {
       "name": "Haber61 TV",
@@ -5520,7 +5486,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 317
+      "chno": 315
     },
     {
       "name": "Haberturk TV",
@@ -5537,7 +5503,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 318
+      "chno": 316
     },
     {
       "name": "Halk TV",
@@ -5554,7 +5520,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 319
+      "chno": 317
     },
     {
       "name": "Ilke TV",
@@ -5571,7 +5537,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 320
+      "chno": 318
     },
     {
       "name": "KRT",
@@ -5588,7 +5554,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 321
+      "chno": 319
     },
     {
       "name": "Kanal 12",
@@ -5605,7 +5571,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 322
+      "chno": 320
     },
     {
       "name": "Kanal 15",
@@ -5622,7 +5588,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 323
+      "chno": 321
     },
     {
       "name": "Kanal 23",
@@ -5639,7 +5605,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 324
+      "chno": 322
     },
     {
       "name": "Kanal 26",
@@ -5656,7 +5622,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 325
+      "chno": 323
     },
     {
       "name": "Kanal 58",
@@ -5673,7 +5639,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 326
+      "chno": 324
     },
     {
       "name": "Kanal 7 Avrupa",
@@ -5690,7 +5656,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 327
+      "chno": 325
     },
     {
       "name": "Kanal D",
@@ -5707,7 +5673,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 328
+      "chno": 326
     },
     {
       "name": "Kanal Firat",
@@ -5724,7 +5690,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 329
+      "chno": 327
     },
     {
       "name": "Kanal V",
@@ -5741,7 +5707,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 330
+      "chno": 328
     },
     {
       "name": "Kay TV",
@@ -5758,7 +5724,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 331
+      "chno": 329
     },
     {
       "name": "Kayi TV",
@@ -5775,7 +5741,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 332
+      "chno": 330
     },
     {
       "name": "Kent Turk",
@@ -5792,7 +5758,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 333
+      "chno": 331
     },
     {
       "name": "Kocaeli TV",
@@ -5809,7 +5775,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 334
+      "chno": 332
     },
     {
       "name": "Konya Olay TV",
@@ -5826,7 +5792,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 335
+      "chno": 333
     },
     {
       "name": "Lalegul TV",
@@ -5843,7 +5809,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 336
+      "chno": 334
     },
     {
       "name": "Life TV",
@@ -5860,7 +5826,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 337
+      "chno": 335
     },
     {
       "name": "Luys TV",
@@ -5877,7 +5843,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 338
+      "chno": 336
     },
     {
       "name": "MaviKaradeniz TV",
@@ -5894,7 +5860,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 339
+      "chno": 337
     },
     {
       "name": "Med Muzik",
@@ -5911,7 +5877,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 340
+      "chno": 338
     },
     {
       "name": "Mekameleen TV",
@@ -5928,24 +5894,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 341
-    },
-    {
-      "name": "Meltem TV",
-      "country": "TR",
-      "group": "Ulusal / Genel",
-      "logo": "https://i.imgur.com/C3m6w5S.png",
-      "tvg_id": "MeltemTV.tr@SD",
-      "streams": [
-        {
-          "url": "https://vhxyrsly.rocketcdn.com/meltemtv/playlist.m3u8",
-          "direct_web": true,
-          "source": "IPTV-Org TR",
-          "headers": {}
-        }
-      ],
-      "direct_web": true,
-      "chno": 342
+      "chno": 339
     },
     {
       "name": "Mercan TV",
@@ -5962,7 +5911,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 343
+      "chno": 340
     },
     {
       "name": "Minika Cocuk",
@@ -5979,24 +5928,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 344
-    },
-    {
-      "name": "Minika Go",
-      "country": "TR",
-      "group": "Çocuk",
-      "logo": "https://i.imgur.com/qIoipDq.png",
-      "tvg_id": "MinikaGo.tr@SD",
-      "streams": [
-        {
-          "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/minikago/minikago.m3u8",
-          "direct_web": false,
-          "source": "IPTV-Org TR",
-          "headers": {}
-        }
-      ],
-      "direct_web": false,
-      "chno": 345
+      "chno": 341
     },
     {
       "name": "Moj TV",
@@ -6013,7 +5945,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 346
+      "chno": 342
     },
     {
       "name": "NTV",
@@ -6030,7 +5962,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 347
+      "chno": 343
     },
     {
       "name": "Number 1 Ask",
@@ -6047,7 +5979,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 348
+      "chno": 344
     },
     {
       "name": "Number 1 Damar",
@@ -6064,7 +5996,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 349
+      "chno": 345
     },
     {
       "name": "Number 1 Dance",
@@ -6081,7 +6013,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 350
+      "chno": 346
     },
     {
       "name": "Number 1 TV",
@@ -6098,7 +6030,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 351
+      "chno": 347
     },
     {
       "name": "OBB TV",
@@ -6115,7 +6047,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 352
+      "chno": 348
     },
     {
       "name": "OlayTurk TV",
@@ -6132,7 +6064,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 353
+      "chno": 349
     },
     {
       "name": "Pati TV",
@@ -6149,7 +6081,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 354
+      "chno": 350
     },
     {
       "name": "Persiana Turkiye",
@@ -6166,7 +6098,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 355
+      "chno": 351
     },
     {
       "name": "Power Dance",
@@ -6183,7 +6115,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 356
+      "chno": 352
     },
     {
       "name": "Power Love",
@@ -6200,7 +6132,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 357
+      "chno": 353
     },
     {
       "name": "Power TV",
@@ -6217,7 +6149,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 358
+      "chno": 354
     },
     {
       "name": "PowerTurk Akustik",
@@ -6234,7 +6166,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 359
+      "chno": 355
     },
     {
       "name": "PowerTurk Slow",
@@ -6251,7 +6183,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 360
+      "chno": 356
     },
     {
       "name": "PowerTurk TV",
@@ -6268,7 +6200,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 361
+      "chno": 357
     },
     {
       "name": "PowerTurk Taptaze",
@@ -6285,7 +6217,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 362
+      "chno": 358
     },
     {
       "name": "Saban TV",
@@ -6304,7 +6236,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 363
+      "chno": 359
     },
     {
       "name": "Sat 7 Turk",
@@ -6321,7 +6253,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 364
+      "chno": 360
     },
     {
       "name": "Semerkand TV",
@@ -6338,7 +6270,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 365
+      "chno": 361
     },
     {
       "name": "Sercem TV",
@@ -6355,7 +6287,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 366
+      "chno": 362
     },
     {
       "name": "Show TV",
@@ -6372,7 +6304,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 367
+      "chno": 363
     },
     {
       "name": "Show Turk",
@@ -6389,7 +6321,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 368
+      "chno": 364
     },
     {
       "name": "Spacetoon Turkey",
@@ -6408,7 +6340,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 369
+      "chno": 365
     },
     {
       "name": "Star TV",
@@ -6425,7 +6357,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 370
+      "chno": 366
     },
     {
       "name": "Sun RTV",
@@ -6442,7 +6374,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 371
+      "chno": 367
     },
     {
       "name": "Sözcü TV",
@@ -6459,7 +6391,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 372
+      "chno": 368
     },
     {
       "name": "TBMM TV",
@@ -6476,7 +6408,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 373
+      "chno": 369
     },
     {
       "name": "TGRT Haber",
@@ -6493,7 +6425,24 @@
         }
       ],
       "direct_web": true,
-      "chno": 374
+      "chno": 370
+    },
+    {
+      "name": "TJK TV",
+      "country": "TR",
+      "group": "Spor",
+      "logo": "https://i.imgur.com/3zHdkYG.png",
+      "tvg_id": "TJKTV.tr@SD",
+      "streams": [
+        {
+          "url": "https://tjktv-live.tjk.org/tjktv.m3u8",
+          "direct_web": true,
+          "source": "IPTV-Org TR",
+          "headers": {}
+        }
+      ],
+      "direct_web": true,
+      "chno": 371
     },
     {
       "name": "TRT 1",
@@ -6510,7 +6459,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 375
+      "chno": 372
     },
     {
       "name": "TRT Arabi",
@@ -6527,7 +6476,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 376
+      "chno": 373
     },
     {
       "name": "TRT Avaz",
@@ -6544,7 +6493,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 377
+      "chno": 374
     },
     {
       "name": "TRT Belgesel",
@@ -6561,7 +6510,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 378
+      "chno": 375
     },
     {
       "name": "TRT Diyanet Cocuk",
@@ -6578,7 +6527,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 379
+      "chno": 376
     },
     {
       "name": "TRT EBA",
@@ -6595,7 +6544,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 380
+      "chno": 377
     },
     {
       "name": "TRT EBA Ilkokul",
@@ -6612,7 +6561,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 381
+      "chno": 378
     },
     {
       "name": "TRT EBA Lise",
@@ -6629,7 +6578,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 382
+      "chno": 379
     },
     {
       "name": "TRT Genc",
@@ -6646,7 +6595,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 383
+      "chno": 380
     },
     {
       "name": "TRT Haber",
@@ -6663,7 +6612,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 384
+      "chno": 381
     },
     {
       "name": "TRT Kurdi",
@@ -6680,7 +6629,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 385
+      "chno": 382
     },
     {
       "name": "TRT Müzik",
@@ -6697,7 +6646,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 386
+      "chno": 383
     },
     {
       "name": "TRT Spor Yildiz",
@@ -6714,7 +6663,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 387
+      "chno": 384
     },
     {
       "name": "TRT Turk",
@@ -6731,7 +6680,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 388
+      "chno": 385
     },
     {
       "name": "TRT World",
@@ -6748,7 +6697,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 389
+      "chno": 386
     },
     {
       "name": "TRT Çocuk",
@@ -6765,7 +6714,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 390
+      "chno": 387
     },
     {
       "name": "TV",
@@ -6782,7 +6731,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 391
+      "chno": 388
     },
     {
       "name": "TV 264",
@@ -6799,7 +6748,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 392
+      "chno": 389
     },
     {
       "name": "TV 4",
@@ -6816,7 +6765,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 393
+      "chno": 390
     },
     {
       "name": "TV 42",
@@ -6833,7 +6782,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 394
+      "chno": 391
     },
     {
       "name": "TV Den",
@@ -6850,7 +6799,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 395
+      "chno": 392
     },
     {
       "name": "TV8",
@@ -6867,24 +6816,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 396
-    },
-    {
-      "name": "Tele 1",
-      "country": "TR",
-      "group": "Ulusal / Genel",
-      "logo": "https://upload.wikimedia.org/wikipedia/tr/4/43/Tele1_logosu.png",
-      "tvg_id": "Tele1.tr@SD",
-      "streams": [
-        {
-          "url": "https://tele1-live.ercdn.net/tele1/tele1.m3u8",
-          "direct_web": true,
-          "source": "IPTV-Org TR",
-          "headers": {}
-        }
-      ],
-      "direct_web": true,
-      "chno": 397
+      "chno": 393
     },
     {
       "name": "Tempo TV",
@@ -6901,7 +6833,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 398
+      "chno": 394
     },
     {
       "name": "Thaqalayn TV",
@@ -6918,7 +6850,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 399
+      "chno": 395
     },
     {
       "name": "Tivi 6",
@@ -6935,7 +6867,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 400
+      "chno": 396
     },
     {
       "name": "Tivibu Spor",
@@ -6952,7 +6884,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 401
+      "chno": 397
     },
     {
       "name": "Ton TV",
@@ -6969,7 +6901,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 402
+      "chno": 398
     },
     {
       "name": "Trabzon Buyuksehir Belediyesi TV",
@@ -6986,7 +6918,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 403
+      "chno": 399
     },
     {
       "name": "Urfa Natik TV",
@@ -7003,7 +6935,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 404
+      "chno": 400
     },
     {
       "name": "Van 65 TV",
@@ -7020,7 +6952,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 405
+      "chno": 401
     },
     {
       "name": "Vav TV",
@@ -7037,7 +6969,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 406
+      "chno": 402
     },
     {
       "name": "YOL TV",
@@ -7054,7 +6986,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 407
+      "chno": 403
     },
     {
       "name": "Zarok TV",
@@ -7071,7 +7003,7 @@
         }
       ],
       "direct_web": true,
-      "chno": 408
+      "chno": 404
     }
   ]
 }
