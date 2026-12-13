@@ -25,6 +25,14 @@
     .osd-banner.visible { opacity:1; transform:translateY(0); }
     .radio-cover { position:absolute; inset:0; background:radial-gradient(circle at center,#1f2937,#0d1117); display:none; flex-direction:column; align-items:center; justify-content:center; gap:8px; pointer-events:none; }
     .radio-cover.show { display:flex; }
+    .ambient-layer { position:absolute; inset:0; background-size:cover; background-position:center; transition:opacity 1s ease; opacity:0; pointer-events:none; display:flex; align-items:flex-end; justify-content:space-between; padding:10px 14px; }
+    .ambient-layer.show { opacity:1; }
+    .ambient-meta { background:rgba(0,0,0,.6); color:#e6edf3; font-size:.68rem; padding:3px 8px; border-radius:6px; backdrop-filter:blur(4px); }
+    .cast-drawer { display:none; background:var(--surface); border-bottom:1px solid var(--border); padding:10px 14px; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap; font-size:.76rem; }
+    .cast-drawer.open { display:flex; }
+    .cast-actions { display:flex; gap:6px; flex-wrap:wrap; flex:1; }
+    .qr-box { display:flex; align-items:center; gap:8px; background:var(--bg); border:1px solid var(--border); padding:5px 8px; border-radius:8px; }
+    .qr-box img { width:56px; height:56px; border-radius:4px; background:#fff; padding:2px; }
     .radio-cover img { width:56px; height:56px; object-fit:contain; border-radius:12px; background:rgba(255,255,255,.08); padding:6px; }
     .cat-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(175px,1fr)); gap:6px; }
     .cat-item { display:flex; justify-content:space-between; align-items:center; background:var(--bg); border:1px solid var(--border); padding:6px 8px; border-radius:8px; font-size:.73rem; }
@@ -80,6 +88,7 @@
     </div>
   </header>
   <div class="player-wrap" id="playerWrap">
+    <div class="ambient-layer show" id="ambientLayer"><span class="ambient-meta" id="ambientInfo">CastPulse TV • Hazır</span><span class="ambient-meta" id="ambientClock"></span></div>
     <video id="video" controls playsinline></video>
     <div class="radio-cover" id="radioCover"><img id="radioLogo" src="" alt="" /><span id="radioTitle" style="font-weight:700;font-size:.9rem;"></span><span style="font-size:.72rem;color:#58a6ff;">📻 Canlı Radyo / Ses Akışı</span></div>
     <div class="num-osd" id="numOsd"></div>
@@ -89,6 +98,15 @@
       <div class="osd-sub" id="osdProgram"></div>
       <div class="prog-bar" style="height:3px;background:rgba(255,255,255,.2);"><div class="prog-fill" id="osdProgFill"></div></div>
     </div>
+  </div>
+  <div class="cast-drawer" id="castDrawer">
+    <div class="cast-actions">
+      <button class="btn active-on" id="protoCastBtn">📡 Chromecast / Kablosuz Ekran</button>
+      <button class="btn" id="protoAirplayBtn">🍎 AirPlay</button>
+      <a class="btn" id="protoIntentBtn" href="#">📱 Android TV / DLNA / VLC</a>
+      <label class="btn" style="cursor:pointer;">🎬 Yerel Video/Foto Yayınla<input type="file" id="localMediaInput" accept="video/*,image/*" style="display:none;" /></label>
+    </div>
+    <div class="qr-box"><img id="castQrImg" src="" alt="QR" /><div><div style="font-weight:700;">Akıllı TV Hızlı Geçiş</div><div style="color:var(--muted);font-size:.68rem;">TV tarayıcısından okutun</div></div></div>
   </div>
   <div class="now-playing">
     <div class="np-top">
@@ -101,7 +119,7 @@
         <select class="btn" id="qualitySelect" style="display:none;"><option value="-1">Oto Kalite</option></select>
         <button class="btn" id="reloadStreamBtn" style="display:none;" title="Akışı Yenile">↻</button>
         <button class="btn" id="fsBtn" style="display:none;" title="Tam Ekran">⛶</button>
-        <button class="btn" id="castBtn" style="display:none;" title="TV'ye Yansıt (Chromecast / AirPlay)">Cast</button>
+        <button class="btn" id="castBtn" title="TV'ye Yansıt (Chromecast / AirPlay)">Cast</button>
         <button class="btn" id="pipBtn" style="display:none;">PiP</button>
         <button class="btn" id="switchBtn" style="display:none;">Yedek</button>
         <button class="btn" id="copyBtn" style="display:none;">Kopyala</button>
@@ -155,16 +173,48 @@
     document.getElementById('restoreHiddenBtn').onclick = () => { hiddenSet.clear(); localStorage.setItem('cp_hidden', '[]'); renderGrid(true); };
     reloadStreamBtn.onclick = () => { if (currentChannel) loadStream(currentChannel, streamIndex); };
     fsBtn.onclick = () => { if (video.requestFullscreen) video.requestFullscreen(); else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen(); };
-    castBtn.onclick = async () => {
-      if (!currentChannel) return;
-      const stUrl = currentChannel.streams[streamIndex].url;
-      try {
-        if (video.remote && typeof video.remote.prompt === 'function') { await video.remote.prompt(); return; }
-        if (typeof video.webkitShowPlaybackTargetPicker === 'function') { video.webkitShowPlaybackTargetPicker(); return; }
-      } catch (e) {}
-      navigator.clipboard?.writeText(stUrl);
-      statusText.textContent = `📡 Akış kopyalandı (Web Video Caster / TV Cast uygulamasına yapıştırın)`;
+    function refreshCastDrawer() {
+      const targetUrl = currentChannel ? location.href : location.origin + location.pathname;
+      const qr = document.getElementById('castQrImg');
+      if (qr) qr.src = `https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=${encodeURIComponent(targetUrl)}`;
+      const intentBtn = document.getElementById('protoIntentBtn');
+      if (intentBtn && currentChannel) {
+        const rawUrl = currentChannel.streams[streamIndex].url;
+        intentBtn.href = `intent:${rawUrl}#Intent;type=video/*;S.title=${encodeURIComponent(currentChannel.name)};end`;
+      }
+    }
+    castBtn.onclick = () => { const d = document.getElementById('castDrawer'); d.classList.toggle('open'); castBtn.classList.toggle('active-on'); refreshCastDrawer(); };
+    document.getElementById('protoCastBtn').onclick = async () => {
+      try { if (video.remote && typeof video.remote.prompt === 'function') { await video.remote.prompt(); return; } } catch (e) {}
+      if (currentChannel) { navigator.clipboard?.writeText(currentChannel.streams[streamIndex].url); statusText.textContent = '📡 Yayın adresi kopyalandı (TV Cast / Web Video Caster uygulamasına yapıştırın)'; }
     };
+    document.getElementById('protoAirplayBtn').onclick = () => { if (typeof video.webkitShowPlaybackTargetPicker === 'function') video.webkitShowPlaybackTargetPicker(); else statusText.textContent = 'ℹ️ AirPlay yalnızca Safari/Apple cihazlarda aktiftir.'; };
+    document.getElementById('localMediaInput').onchange = (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      const objUrl = URL.createObjectURL(f);
+      document.getElementById('ambientLayer').classList.remove('show');
+      if (hls) { hls.destroy(); hls = null; }
+      if (f.type.startsWith('image/')) { video.poster = objUrl; video.removeAttribute('src'); statusText.textContent = `🖼️ Görsel Yansıtma: ${f.name}`; }
+      else { video.poster = ''; video.src = objUrl; video.play().catch(() => {}); statusText.textContent = `🎬 Yerel Video Yayınlanıyor: ${f.name}`; }
+    };
+    let bgList = JSON.parse(localStorage.getItem('cp_bg_list') || '[]'), bgIdx = 0;
+    function cycleAmbient() {
+      const amb = document.getElementById('ambientLayer');
+      if (!amb) return;
+      const clk = document.getElementById('ambientClock');
+      if (clk) clk.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      if (currentChannel && currentChannel.group !== 'Radyo') { amb.classList.remove('show'); return; }
+      amb.classList.add('show');
+      if (!bgList.length) return;
+      const item = bgList[bgIdx % bgList.length]; bgIdx++;
+      const img = new Image();
+      img.onload = () => { amb.style.backgroundImage = `linear-gradient(to top,rgba(0,0,0,.65),transparent 45%),url("${item.url}")`; document.getElementById('ambientInfo').textContent = [item.location, item.author].filter(Boolean).join(' • ') || 'Chromecast Ambiyans'; };
+      img.src = item.url;
+    }
+    setInterval(cycleAmbient, 20000);
+    if (!bgList.length) {
+      fetch('https://raw.githubusercontent.com/dconnolly/chromecast-backgrounds/master/backgrounds.min.json').then(r => r.json()).then(arr => { if (Array.isArray(arr) && arr.length) { bgList = arr.sort(() => Math.random() - 0.5).slice(0, 40); localStorage.setItem('cp_bg_list', JSON.stringify(bgList)); cycleAmbient(); } }).catch(() => {});
+    } else { cycleAmbient(); }
     function updateMediaSession(ch) {
       if (!('mediaSession' in navigator) || !ch) return;
       const epg = getChannelEpg(ch.tvg_id);
@@ -280,7 +330,7 @@
       bar.classList.add('show'); bar.innerHTML = '<span>Son:</span>';
       recents.forEach(name => { const ch = allChannels.find(c => c.name === name); if (!ch) return; const b = document.createElement('button'); b.className = 'pill'; b.textContent = `#${ch.chno} ${name}`; b.onclick = () => playChannel(ch); bar.appendChild(b); });
     }
-    function playChannel(ch) { currentChannel = ch; streamIndex = 0; try { history.replaceState(null, '', `?ch=${ch.chno}`); } catch (e) {} addRecent(ch.name); loadStream(ch, 0); updatePlayerEpg(); updateMediaSession(ch); showOsd(); renderGrid(true); }
+    function playChannel(ch) { currentChannel = ch; streamIndex = 0; try { history.replaceState(null, '', `?ch=${ch.chno}`); } catch (e) {} addRecent(ch.name); loadStream(ch, 0); updatePlayerEpg(); updateMediaSession(ch); refreshCastDrawer(); cycleAmbient(); showOsd(); renderGrid(true); }
     function loadStream(ch, idx) {
       clearTimeout(stallTimer);
       const st = ch.streams[idx], total = ch.streams.length, msTag = st.latency_ms ? ` • ${st.latency_ms}ms` : '';

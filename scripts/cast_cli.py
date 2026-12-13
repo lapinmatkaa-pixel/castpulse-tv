@@ -11,9 +11,7 @@ def main():
     with open("dist/channels.json", "r", encoding="utf-8") as f:
         channels = json.load(f).get("channels", [])
 
-    match = next((c for c in channels if str(c.get("chno")) == query), None)
-    if not match:
-        match = next((c for c in channels if query in c.get("name", "").lower()), None)
+    match = next((c for c in channels if str(c.get("chno")) == query), None) or next((c for c in channels if query in c.get("name", "").lower()), None)
     if not match:
         print(f"❌ Kanal bulunamadı: {sys.argv[1]}")
         sys.exit(1)
@@ -23,11 +21,17 @@ def main():
     url = st["url"]
     print(f"📺 #{match['chno']} {match['name']} ({st['source']} • {st.get('latency_ms', '?')}ms)\n🔗 {url}")
 
-    if shutil.which("castnow"):
+    if shutil.which("catt"):
+        print("📡 Chromecast (catt) ile TV'ye yansıtılıyor...")
+        subprocess.run(["catt", "cast", url])
+    elif shutil.which("castnow"):
         print("📡 Chromecast (castnow) başlatılıyor...")
         subprocess.run(["castnow", url, "--type", "application/x-mpegURL"])
+    elif shutil.which("dlnacast"):
+        print("📺 DLNA / Smart TV'ye aktarılıyor...")
+        subprocess.run(["dlnacast", url])
     elif shutil.which("am"):
-        print("📱 Android oynatıcı / Cast intent tetikleniyor...")
+        print("📱 Android TV / DLNA / VLC oynatıcı açılıyor...")
         subprocess.run(["am", "start", "-a", "android.intent.action.VIEW", "-d", url, "-t", "application/x-mpegURL"])
     else:
         print("ℹ️ Yerel oynatıcı için URL hazır.")
