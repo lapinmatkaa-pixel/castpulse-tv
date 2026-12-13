@@ -101,6 +101,7 @@
     <div class="osd-overlay" id="osdOverlay"></div>
     <div class="telemetry-badge" id="telemetryBadge"></div>
         <div class="rds-card" id="rdsCard"><img class="rds-logo" id="rdsLogo" src="" alt="" /><div class="rds-title" id="rdsTitle"></div><div class="rds-sub" id="rdsSub"></div><div class="eq-bars"><span></span><span></span><span></span><span></span><span></span></div></div>
+    <iframe id="embedFrame" style="display:none;width:100%;height:100%;border:0;position:relative;z-index:2;" allow="autoplay;fullscreen;encrypted-media" allowfullscreen></iframe>
     <video id="video" controls playsinline></video>
   </div>
   <div class="scroll-pane" id="scrollPane">
@@ -276,6 +277,9 @@
       const f = e.target.files[0]; if (!f) return;
       const u = URL.createObjectURL(f); document.getElementById('ambientLayer').classList.remove('show');
       if (hls) { hls.destroy(); hls = null; }
+      const emb = getEmbedUrl(playUrl);
+      if (emb) { clearTimeout(failoverTimer); video.pause(); video.removeAttribute('src'); video.style.display = 'none'; embedFrame.src = emb; embedFrame.style.display = 'block'; return; }
+      embedFrame.style.display = 'none'; embedFrame.src = ''; video.style.display = 'block';
       if (f.type.startsWith('image/')) { video.poster = u; video.removeAttribute('src'); statusText.textContent = `🖼️ ${f.name}`; }
       else { video.poster = ''; video.src = u; video.play().catch(() => {}); statusText.textContent = `🎬 ${f.name}`; }
     };
@@ -331,6 +335,14 @@
         recBtn.style.background = 'var(--bad)';
       } catch (e) { statusText.textContent = '⚠️ CORS korumalı akış kaydedilemedi.'; }
     };
+        const embedFrame = document.getElementById('embedFrame');
+    function getEmbedUrl(url) {
+      const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|live\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+      if (yt) return `https://www.youtube.com/embed/${yt[1]}?autoplay=1&playsinline=1`;
+      const tw = url.match(/twitch\.tv\/([A-Za-z0-9_]+)/i);
+      if (tw) return `https://player.twitch.tv/?channel=${tw[1]}&parent=${location.hostname || 'localhost'}&autoplay=true`;
+      return null;
+    }
     const tryNextBackup = () => (currentChannel && streamIndex + 1 < currentChannel.streams.length) ? (loadStream(currentChannel, streamIndex + 1), true) : false;
     function loadStream(ch, idx, bustCache = false) {
       streamIndex = idx; const st = ch.streams[idx]; const playUrl = bustCache ? `${st.url}${st.url.includes('?') ? '&' : '?'}_t=${Date.now()}` : st.url; clearTimeout(failoverTimer); telemetryBadge.style.display = 'none'; audioSel.style.display = 'none'; subSel.style.display = 'none';
@@ -340,6 +352,9 @@
       extPlayerBtn.href = `intent:${st.url}#Intent;type=video/*;end`;
       if (ch.streams.length > 1) { streamSelect.style.display = 'inline-block'; streamSelect.innerHTML = ch.streams.map((s, i) => `<option value="${i}" ${i === idx ? 'selected' : ''}>Yedek ${i + 1} (${s.source})</option>`).join(''); } else streamSelect.style.display = 'none';
       if (hls) { hls.destroy(); hls = null; }
+      const emb = getEmbedUrl(playUrl);
+      if (emb) { clearTimeout(failoverTimer); video.pause(); video.removeAttribute('src'); video.style.display = 'none'; embedFrame.src = emb; embedFrame.style.display = 'block'; return; }
+      embedFrame.style.display = 'none'; embedFrame.src = ''; video.style.display = 'block';
       failoverTimer = setTimeout(() => { if (video.readyState < 2) { if (tryNextBackup()) statusText.textContent += ' [ERR_TIMEOUT → Oto-geçiş]'; else statusText.textContent = `❌ ${ch.name} [ERR_TIMEOUT] — Yanıt vermedi.`; } }, 8000);
       if (Hls.isSupported() && (st.url.includes('.m3u8') || !st.url.match(/\.(mp4|mp3|aac)$/i))) {
         hls = new Hls({ maxBufferLength: bufSec, enableWorker: true, fragLoadingMaxRetry: 4, levelLoadingMaxRetry: 4, manifestLoadingMaxRetry: 3 }); hls.loadSource(playUrl); hls.attachMedia(video);
@@ -428,6 +443,19 @@
     document.getElementById('numpadOpenBtn').onclick = () => { numBuf = ''; numDisp.textContent = '—'; numModal.classList.add('open'); };
     numModal.onclick = e => { if (e.target === numModal) numModal.classList.remove('open'); };
     document.getElementById('numKeys').onclick = e => { const k = e.target.dataset.k; if (!k) return; if (k === 'Sil') { numBuf = numBuf.slice(0, -1); numDisp.textContent = numBuf || '—'; } else if (k === 'Git') { const f = allChannels.find(c => String(c.chno) === numBuf); numModal.classList.remove('open'); if (f) playChannel(f); } else if (numBuf.length < 4) { numBuf += k; numDisp.textContent = numBuf; } };
+        let quickDialTimer = null;
+    document.addEventListener('keydown', e => {
+      if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
+      if (/^[0-9]$/.test(e.key)) {
+        if (!numModal.classList.contains('open')) { numBuf = ''; numModal.classList.add('open'); }
+        if (numBuf.length < 4) { numBuf += e.key; numDisp.textContent = numBuf; }
+        clearTimeout(quickDialTimer);
+        quickDialTimer = setTimeout(() => { const f = allChannels.find(c => String(c.chno) === numBuf); numModal.classList.remove('open'); if (f) playChannel(f); }, 1300);
+      } else if (e.key === 'PageUp') { e.preventDefault(); zapChannel(1); }
+      else if (e.key === 'PageDown') { e.preventDefault(); zapChannel(-1); }
+      else if (e.key.toLowerCase() === 'm') { video.muted = !video.muted; }
+      else if (e.key.toLowerCase() === 'f') { fsBtn.click(); }
+    });
     function parseClientM3U(text, label = 'Özel') { const added = []; let meta = null, b = allChannels.length + 1; text.split(/\r?\n/).forEach(l => { const line = l.trim(); if (line.startsWith('#EXTINF:')) { const lg = line.match(/tvg-logo="([^"]*)"/), gr = line.match(/group-title="([^"]*)"/); meta = { chno: b++, name: line.split(',').pop().trim() || 'Özel Kanal', country: label, group: gr ? gr[1] : 'Özel Liste', logo: lg ? lg[1] : '', tvg_id: '', direct_web: true, streams: [] }; } else if (/^(http|udp|rtp):/i.test(line) && meta) { meta.streams.push({ url: resolveStreamUrl(line), direct_web: true, source: label }); added.push(meta); meta = null; } }); if (added.length) { allChannels = [...added, ...allChannels]; rebuildPills(); renderGrid(true); } }
     function parseClientXSPF(xml, label = 'XSPF') { const doc = new DOMParser().parseFromString(xml, 'text/xml'), added = []; let b = allChannels.length + 1; doc.querySelectorAll('track').forEach(tr => { const loc = tr.querySelector('location')?.textContent?.trim(); if (loc) added.push({ chno: b++, name: tr.querySelector('title')?.textContent?.trim() || 'XSPF', country: label, group: 'XSPF Liste', logo: tr.querySelector('image')?.textContent?.trim() || '', tvg_id: '', direct_web: true, streams: [{ url: resolveStreamUrl(loc), direct_web: true, source: label }] }); }); if (added.length) { allChannels = [...added, ...allChannels]; rebuildPills(); renderGrid(true); } }
     const renderUrlHistory = () => { const bar = document.getElementById('urlHistBar'); bar.innerHTML = urlHistory.length ? '<span style="font-size:.68rem;color:var(--muted);">Geçmiş:</span>' + urlHistory.map(u => `<button class="pill" style="font-size:.66rem;" onclick="loadExternalPlaylist('${u}')">${u.split('/').pop().slice(0,20)}</button>`).join('') : ''; }; renderUrlHistory();

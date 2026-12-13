@@ -299,7 +299,7 @@ def main():
     os.makedirs("dist", exist_ok=True)
     uptime_hist = load_uptime_history()
     org_ch_map, org_logo_map = load_iptv_org_meta()
-    all_sources = fetch_repo_sources("tufanarel/knl", "TR") + fetch_repo_sources("YosemiteSam6/turkiye-iptv-m3u-m3u8", "TR") + list(SOURCES) + fetch_repo_sources("kegino/iptv-trimestral", "GLB") + fetch_repo_sources("HerbertHe/iptv-sources", "GLB") + fetch_repo_sources("selcuksports247/selcuksports", "TR") + fetch_repo_sources("hayatiptv/iptv", "TR") + fetch_repo_sources("oguzhan18/canl-tv-izle", "TR") + fetch_repo_sources("BL4st16/World_IPTV", "GLB") + fetch_repo_sources("kedegurpitmopix/natitjs", "TR") + fetch_repo_sources("sherkux/ujstjs", "TR")
+    all_sources = fetch_repo_sources("tufanarel/knl", "TR") + fetch_repo_sources("YosemiteSam6/turkiye-iptv-m3u-m3u8", "TR") + list(SOURCES) + fetch_repo_sources("kegino/iptv-trimestral", "GLB") + fetch_repo_sources("HerbertHe/iptv-sources", "GLB") + fetch_repo_sources("selcuksports247/selcuksports", "TR") + fetch_repo_sources("hayatiptv/iptv", "TR") + fetch_repo_sources("oguzhan18/canl-tv-izle", "TR") + fetch_repo_sources("BL4st16/World_IPTV", "GLB") + fetch_repo_sources("Koodattu/suomiwow.vaarattu.tv", "FI") + fetch_repo_sources("konsensus-llc/plebflix-tv", "GLB") + fetch_repo_sources("kedegurpitmopix/natitjs", "TR") + fetch_repo_sources("sherkux/ujstjs", "TR")
     raw_channels, seen_urls = [], set()
     for src in all_sources:
         try:
