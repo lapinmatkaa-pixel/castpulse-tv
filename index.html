@@ -242,8 +242,8 @@
     }
 
     Promise.all([
-      fetch('dist/channels.json').then(r => r.json()),
-      fetch('dist/epg.json').then(r => r.json()).catch(() => ({}))
+      fetch('dist/channels.json?v=' + Date.now(), {cache: 'no-store'}).then(r => r.json()),
+      fetch('dist/epg.json?v=' + Date.now(), {cache: 'no-store'}).then(r => r.json()).catch(() => ({}))
     ]).then(([data, epg]) => {
       allChannels = data.channels || [];
       epgData = epg || {};
