@@ -28,6 +28,11 @@ EPG_URLS = [
 ]
 
 CHANNEL_ALIASES = {
+        "tv85": "TV8,5", "tv8,5": "TV8,5", "tv 8,5": "TV8,5", "tv 8.5": "TV8,5",
+    "tlc": "TLC", "dmax": "DMAX", "beyaztv": "Beyaz TV", "beyaz tv": "Beyaz TV",
+    "teve2": "teve2", "kanal7": "Kanal 7", "kanal 7": "Kanal 7",
+    "haberglobal": "Haber Global", "haber global": "Haber Global",
+    "ulketv": "Ülke TV", "ülke tv": "Ülke TV", "tvnet": "TVNET", "360": "360",
     "trt1": "TRT 1", "trt 1": "TRT 1", "trthaber": "TRT Haber", "trt haber": "TRT Haber",
     "trtspor": "TRT Spor", "trt spor": "TRT Spor", "trtcocuk": "TRT Çocuk", "trt çocuk": "TRT Çocuk",
     "trtbelgesel": "TRT Belgesel", "trt belgesel": "TRT Belgesel", "trtmuzik": "TRT Müzik",
@@ -59,6 +64,7 @@ def normalize_group(group):
     if any(k in g for k in ["sport", "spor", "urheilu", "deportes"]): return "Spor"
     if any(k in g for k in ["kid", "çocuk", "cocuk", "bambini", "lapset", "infantil"]): return "Çocuk"
     if any(k in g for k in ["doc", "belgesel", "dokument", "documental"]): return "Belgesel"
+    if any(k in g for k in ["yerel", "local", "regional"]): return "Yerel"
     if any(k in g for k in ["radio", "radyo"]): return "Radyo"
     if any(k in g for k in ["music", "müzik", "muzik", "musica"]): return "Müzik"
     if any(k in g for k in ["movie", "cinema", "sinema", "film", "elokuva", "cine"]): return "Sinema"
@@ -189,7 +195,7 @@ def build_epg_json(channels):
         json.dump(epg_map, ef, ensure_ascii=False, separators=(",", ":"))
     print(f"📺 EPG tamamlandı: {len(epg_map)} kanal için program rehberi yazıldı.")
 
-def fetch_repo_m3us(owner_repo):
+def fetch_repo_m3us(owner_repo, default_country="GLB"):
     urls = []
     try:
         api = f"https://api.github.com/repos/{owner_repo}/git/trees/main?recursive=1"
@@ -201,7 +207,7 @@ def fetch_repo_m3us(owner_repo):
             for item in r.json().get("tree", []):
                 path = item.get("path", "")
                 if item.get("type") == "blob" and path.lower().endswith((".m3u", ".m3u8")):
-                    urls.append({"name": f"Trimestral/{path}", "country": "GLB", "url": f"https://raw.githubusercontent.com/{owner_repo}/{branch}/{path}"})
+                    urls.append({"name": f"{owner_repo.split('/')[-1]}/{path}", "country": default_country, "url": f"https://raw.githubusercontent.com/{owner_repo}/{branch}/{path}"})
     except Exception as e:
         print(f"⚠️ Repo tarama hatası ({owner_repo}): {e}")
     return urls
@@ -225,7 +231,7 @@ def load_uptime_history():
 
 def main():
     uptime_hist = load_uptime_history()
-    all_sources = list(SOURCES) + fetch_repo_m3us("kegino/iptv-trimestral")
+    all_sources = fetch_repo_m3us("YosemiteSam6/turkiye-iptv-m3u-m3u8", "TR") + list(SOURCES) + fetch_repo_m3us("kegino/iptv-trimestral", "GLB")
     raw_channels, seen_urls = [], set()
     for src in all_sources:
         print(f"📥 İndiriliyor: {src['name']}...")
