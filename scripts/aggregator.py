@@ -15,7 +15,8 @@ SOURCES = [
     {"name": "IPTV-Org FI", "country": "FI", "url": "https://iptv-org.github.io/iptv/countries/fi.m3u"},
     {"name": "Free-TV FI", "country": "FI", "url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_finland.m3u8"},
     {"name": "IPTV-Italia", "country": "IT", "url": "https://raw.githubusercontent.com/Tundrak/IPTV-Italia/main/iptvit-epg.m3u"},
-    {"name": "IPTV-Org ES", "country": "ES", "url": "https://iptv-org.github.io/iptv/countries/es.m3u"}
+    {"name": "IPTV-Org ES", "country": "ES", "url": "https://iptv-org.github.io/iptv/countries/es.m3u"},
+    {"name": "IPTV-Org Global", "country": "GLB", "url": "https://iptv-org.github.io/iptv/index.m3u"}
 ]
 
 EPG_URLS = [
@@ -80,7 +81,7 @@ def parse_m3u(content, source_meta):
                 "tvg_id": tvg_id.group(1) if tvg_id else "",
                 "logo": tvg_logo.group(1) if tvg_logo else "",
                 "group": normalize_group(group.group(1) if group else ""),
-                "country": source_meta["country"],
+                "country": (re.search(r'tvg-country="([A-Z]{2})"', line).group(1) if re.search(r'tvg-country="([A-Z]{2})"', line) else (tvg_id.group(1).split(".")[-1].upper() if tvg_id and "." in tvg_id.group(1) and len(tvg_id.group(1).split(".")[-1]) == 2 else source_meta["country"])),
                 "source": source_meta["name"]
             }
         elif line.startswith("#KODIPROP:"):
@@ -111,7 +112,7 @@ def validate_stream(ch):
     if "http-referrer" in ch["headers"]: req_headers["Referer"] = ch["headers"]["http-referrer"]
     try:
         t0 = time.monotonic()
-        r = requests.get(ch["url"], headers=req_headers, timeout=6, stream=True, allow_redirects=True)
+        r = requests.get(ch["url"], headers=req_headers, timeout=4, stream=True, allow_redirects=True)
         if r.status_code != 200: return None
         chunk = next(r.iter_content(chunk_size=1024), b"").decode("utf-8", errors="ignore")
         final_url = r.url
@@ -203,7 +204,7 @@ def main():
 
     print(f"🔍 Toplam {len(raw_channels)} benzersiz yayın bulundu. 2-Adımlı HLS ve CORS taraması başlıyor...")
     valid_streams = []
-    with ThreadPoolExecutor(max_workers=25) as executor:
+    with ThreadPoolExecutor(max_workers=100) as executor:
         for res in executor.map(validate_stream, raw_channels):
             if res: valid_streams.append(res)
 
