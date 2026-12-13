@@ -1,11 +1,12 @@
 {
-  "updated_at": "2026-12-13T02:03:35.763441+00:00",
-  "total_channels": 431,
-  "total_streams": 438,
+  "updated_at": "2026-12-13T02:06:51.484862+00:00",
+  "total_channels": 430,
+  "total_streams": 437,
   "epg_sources": [
-    "https://raw.githubusercontent.com/Tundrak/IPTV-Italia/main/epg.xml.gz",
-    "https://iptv-org.github.io/epg/guides/tr/digiturk.com.tr.xml",
-    "https://iptv-org.github.io/epg/guides/fi/telkku.com.xml"
+    "https://epgshare01.online/epgshare01/epg_ripper_TR1.xml.gz",
+    "https://epgshare01.online/epgshare01/epg_ripper_FI1.xml.gz",
+    "https://epgshare01.online/epgshare01/epg_ripper_IT1.xml.gz",
+    "https://epgshare01.online/epgshare01/epg_ripper_ES1.xml.gz"
   ],
   "channels": [
     {
@@ -36,6 +37,25 @@
       "streams": [
         {
           "url": "https://liveingesta318.cdnmedia.tv/101televisionlive/smil:malagaott.smil/playlist.m3u8",
+          "direct_web": false,
+          "source": "IPTV-Org ES",
+          "headers": {
+            "http-referrer": "https://player.instantvideocloud.net/",
+            "http-user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+          }
+        }
+      ],
+      "direct_web": false
+    },
+    {
+      "name": "101tv Sevilla",
+      "country": "ES",
+      "group": "Ulusal / Genel",
+      "logo": "https://i.imgur.com/GzI3RC4.png",
+      "tvg_id": "101tvSevilla.es@SD",
+      "streams": [
+        {
+          "url": "https://liveingesta318.cdnmedia.tv/101televisionlive/smil:sevillaott.smil/playlist.m3u8",
           "direct_web": false,
           "source": "IPTV-Org ES",
           "headers": {
@@ -297,22 +317,6 @@
       "streams": [
         {
           "url": "https://fastly.live.brightcove.com/1846756479408303045/eu-central-1/6057955885001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoiZWFxNWh4LmVncmVzcy53YzQ3bTEiLCJhY2NvdW50X2lkIjoiNjA1Nzk1NTg4NTAwMSIsImVobiI6ImZhc3RseS5saXZlLmJyaWdodGNvdmUuY29tIiwiaXNzIjoiYmxpdmUtcGxheWJhY2stc291cmNlLWFwaSIsInN1YiI6InBhdGhtYXB0b2tlbiIsImF1ZCI6WyI2MDU3OTU1ODg1MDAxIl0sImp0aSI6IjE4NDY3NTY0Nzk0MDgzMDMwNDUifQ.o6wb_VA-TVxl3ERgr7FKLlaTjY7smErmsf73QAydySE/playlist-hls-dvr.m3u8",
-          "direct_web": true,
-          "source": "IPTV-Org ES",
-          "headers": {}
-        }
-      ],
-      "direct_web": true
-    },
-    {
-      "name": "AXN White",
-      "country": "ES",
-      "group": "Ulusal / Genel",
-      "logo": "https://i.imgur.com/47IKxmt.png",
-      "tvg_id": "AXNWhite.us@SD",
-      "streams": [
-        {
-          "url": "https://rundle.tv/proxy5.php?src=https://onyx1.mofta001.cfd/axwhite/usergenx23rnd.m3u8",
           "direct_web": true,
           "source": "IPTV-Org ES",
           "headers": {}
@@ -6789,22 +6793,6 @@
         }
       ],
       "direct_web": false
-    },
-    {
-      "name": "Tele 1",
-      "country": "TR",
-      "group": "Ulusal / Genel",
-      "logo": "https://upload.wikimedia.org/wikipedia/tr/4/43/Tele1_logosu.png",
-      "tvg_id": "Tele1.tr@SD",
-      "streams": [
-        {
-          "url": "https://tele1-live.ercdn.net/tele1/tele1.m3u8",
-          "direct_web": true,
-          "source": "IPTV-Org TR",
-          "headers": {}
-        }
-      ],
-      "direct_web": true
     },
     {
       "name": "Tempo TV",

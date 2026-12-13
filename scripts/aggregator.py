@@ -15,9 +15,10 @@ SOURCES = [
 ]
 
 EPG_URLS = [
-    "https://raw.githubusercontent.com/Tundrak/IPTV-Italia/main/epg.xml.gz",
-    "https://iptv-org.github.io/epg/guides/tr/digiturk.com.tr.xml",
-    "https://iptv-org.github.io/epg/guides/fi/telkku.com.xml"
+    "https://epgshare01.online/epgshare01/epg_ripper_TR1.xml.gz",
+    "https://epgshare01.online/epgshare01/epg_ripper_FI1.xml.gz",
+    "https://epgshare01.online/epgshare01/epg_ripper_IT1.xml.gz",
+    "https://epgshare01.online/epgshare01/epg_ripper_ES1.xml.gz"
 ]
 
 HEADERS = {
@@ -229,7 +230,7 @@ def build_epg_json(channels):
             r = requests.get(url, headers=HEADERS, timeout=20)
             if r.status_code != 200:
                 continue
-            raw = gzip.decompress(r.content) if url.endswith(".gz") or r.content[:2] == b"\x1f\x8b" else r.content
+            raw = gzip.decompress(r.content) if r.content[:2] == b"\x1f\x8b" else r.content
             root = ET.fromstring(raw)
             xml_ch_to_target = {}
             for ch_el in root.findall("channel"):
