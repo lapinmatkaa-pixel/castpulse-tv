@@ -332,8 +332,8 @@
       } catch (e) { statusText.textContent = '⚠️ CORS korumalı akış kaydedilemedi.'; }
     };
     const tryNextBackup = () => (currentChannel && streamIndex + 1 < currentChannel.streams.length) ? (loadStream(currentChannel, streamIndex + 1), true) : false;
-    function loadStream(ch, idx) {
-      streamIndex = idx; const st = ch.streams[idx]; clearTimeout(failoverTimer); telemetryBadge.style.display = 'none'; audioSel.style.display = 'none'; subSel.style.display = 'none';
+    function loadStream(ch, idx, bustCache = false) {
+      streamIndex = idx; const st = ch.streams[idx]; const playUrl = bustCache ? `${st.url}${st.url.includes('?') ? '&' : '?'}_t=${Date.now()}` : st.url; clearTimeout(failoverTimer); telemetryBadge.style.display = 'none'; audioSel.style.display = 'none'; subSel.style.display = 'none';
       statusText.textContent = `#${ch.chno} ${ch.name} • ${idx + 1}/${ch.streams.length} (${st.source}${st.latency_ms ? ' • ' + st.latency_ms + 'ms' : ''})${st.direct_web ? '' : ' ⚠️ CORS'}`;
       copyUrlBtn.style.display = extPlayerBtn.style.display = prevChBtn.style.display = nextChBtn.style.display = reloadStreamBtn.style.display = fsBtn.style.display = recBtn.style.display = 'inline-block';
       pipBtn.style.display = document.pictureInPictureEnabled ? 'inline-block' : 'none';
@@ -342,7 +342,7 @@
       if (hls) { hls.destroy(); hls = null; }
       failoverTimer = setTimeout(() => { if (video.readyState < 2) { if (tryNextBackup()) statusText.textContent += ' [ERR_TIMEOUT → Oto-geçiş]'; else statusText.textContent = `❌ ${ch.name} [ERR_TIMEOUT] — Yanıt vermedi.`; } }, 8000);
       if (Hls.isSupported() && (st.url.includes('.m3u8') || !st.url.match(/\.(mp4|mp3|aac)$/i))) {
-        hls = new Hls({ maxBufferLength: bufSec, enableWorker: true, fragLoadingMaxRetry: 4, levelLoadingMaxRetry: 4, manifestLoadingMaxRetry: 3 }); hls.loadSource(st.url); hls.attachMedia(video);
+        hls = new Hls({ maxBufferLength: bufSec, enableWorker: true, fragLoadingMaxRetry: 4, levelLoadingMaxRetry: 4, manifestLoadingMaxRetry: 3 }); hls.loadSource(playUrl); hls.attachMedia(video);
         const updTel = () => { if (!hls) return; const lvl = hls.levels?.[hls.currentLevel]; const buf = video.buffered.length ? Math.max(0, Math.round(video.buffered.end(video.buffered.length - 1) - video.currentTime)) : 0; telemetryBadge.textContent = `${lvl?.height ? lvl.height + 'p' : 'HLS'} • Buf ${buf}s`; telemetryBadge.style.display = 'block'; };
         hls.on(Hls.Events.LEVEL_SWITCHED, updTel); hls.on(Hls.Events.FRAG_BUFFERED, updTel);
                 hls.on(Hls.Events.AUDIO_TRACKS_UPDATED, (_, d) => {
@@ -359,7 +359,7 @@
         });
         hls.on(Hls.Events.MANIFEST_PARSED, () => { clearTimeout(failoverTimer); video.play().catch(() => {}); });
         hls.on(Hls.Events.ERROR, (_, d) => { if (d.fatal) { clearTimeout(failoverTimer); const errCode = d.type === Hls.ErrorTypes.NETWORK_ERROR ? 'ERR_NETWORK' : (d.type === Hls.ErrorTypes.MEDIA_ERROR ? 'ERR_CODEC' : 'ERR_STREAM'); if (!tryNextBackup()) statusText.textContent = `❌ ${ch.name} [${errCode}] — Harici deneyin.`; } });
-      } else { video.src = st.url; video.onloadeddata = () => clearTimeout(failoverTimer); video.play().catch(() => {}); }
+      } else { video.src = playUrl; video.onloadeddata = () => clearTimeout(failoverTimer); video.play().catch(() => {}); }
     }
     function playChannel(ch) {
       currentChannel = ch; streamIndex = 0; try { history.replaceState(null, '', `?ch=${ch.chno}`); } catch (e) {}
@@ -368,7 +368,7 @@
     }
     function zapChannel(d) { if (!filteredList.length) return; const i = currentChannel ? filteredList.findIndex(c => c.name === currentChannel.name) : -1; playChannel(filteredList[i === -1 ? 0 : (i + d + filteredList.length) % filteredList.length]); }
     prevChBtn.onclick = () => zapChannel(-1); nextChBtn.onclick = () => zapChannel(1);
-    reloadStreamBtn.onclick = () => { if (currentChannel) loadStream(currentChannel, streamIndex); };
+    reloadStreamBtn.onclick = () => { if (currentChannel) loadStream(currentChannel, streamIndex, true); };
     fsBtn.onclick = () => { if (video.requestFullscreen) video.requestFullscreen(); else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen(); };
     streamSelect.onchange = e => loadStream(currentChannel, parseInt(e.target.value, 10));
     copyUrlBtn.onclick = () => { navigator.clipboard?.writeText(currentChannel.streams[streamIndex].url); statusText.textContent = '📋 Akış linki kopyalandı!'; };

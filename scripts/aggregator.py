@@ -130,6 +130,24 @@ def parse_txt_channels(raw_text, source_meta):
             })
     return channels
 
+def parse_embedded_streams(raw_text, source_meta):
+    channels, seen = [], set()
+    pat = re.compile(r"(?:(?:title|name|ad|channel)\s*[:=]\s*[\x22\x27]([^\x22\x27<>{}]{2,45})[\x22\x27][^\n]{0,160}?)?(https?://[^\s\x22\x27<>\\]+\.m3u8(?:\?[^\s\x22\x27<>\\]*)?)", re.I)
+    for m in pat.finditer(raw_text):
+        url = m.group(2).strip()
+        if url in seen: continue
+        seen.add(url)
+        raw_name = (m.group(1) or url.split("/")[-1].split(".")[0].replace("_", " ").replace("-", " ")).strip()
+        if len(raw_name) < 2 or any(b in raw_name.lower() for b in BLACKLIST_PATTERNS): continue
+        channels.append({
+            "name": normalize_name(raw_name) or raw_name,
+            "tvg_id": "", "logo": "", "group": "Ulusal / Genel",
+            "res": 0, "geo_blocked": False, "ipv6": is_ipv6_stream(url, raw_name),
+            "country": infer_country(source_meta["country"], raw_name, "", url),
+            "source": source_meta["name"], "url": url, "headers": {}, "kodiprops": []
+        })
+    return channels
+
 def parse_m3u(text, source_meta):
     channels, current_meta, vlc_opts, kodi_props = [], {}, {}, []
     for line in text.splitlines():
@@ -212,7 +230,7 @@ def fetch_repo_sources(owner_repo, default_country="GLB"):
             branch = "main" if "/main?" in r.url else "master"
             for item in r.json().get("tree", []):
                 path = item.get("path", "")
-                if item.get("type") == "blob" and path.lower().endswith((".m3u", ".m3u8", ".json", ".txt")):
+                if item.get("type") == "blob" and path.lower().endswith((".m3u", ".m3u8", ".json", ".txt", ".html", ".js")):
                     if "ipv6" in path.lower() or "readme" in path.lower(): continue
                     if "/." in path or path.startswith(".") or path.lower().endswith(skip_json): continue
                     urls.append({"name": f"{owner_repo.split('/')[-1]}/{path}", "country": default_country, "url": f"https://raw.githubusercontent.com/{owner_repo}/{branch}/{path}"})
@@ -281,7 +299,7 @@ def main():
     os.makedirs("dist", exist_ok=True)
     uptime_hist = load_uptime_history()
     org_ch_map, org_logo_map = load_iptv_org_meta()
-    all_sources = fetch_repo_sources("tufanarel/knl", "TR") + fetch_repo_sources("YosemiteSam6/turkiye-iptv-m3u-m3u8", "TR") + list(SOURCES) + fetch_repo_sources("kegino/iptv-trimestral", "GLB") + fetch_repo_sources("HerbertHe/iptv-sources", "GLB")
+    all_sources = fetch_repo_sources("tufanarel/knl", "TR") + fetch_repo_sources("YosemiteSam6/turkiye-iptv-m3u-m3u8", "TR") + list(SOURCES) + fetch_repo_sources("kegino/iptv-trimestral", "GLB") + fetch_repo_sources("HerbertHe/iptv-sources", "GLB") + fetch_repo_sources("selcuksports247/selcuksports", "TR") + fetch_repo_sources("hayatiptv/iptv", "TR") + fetch_repo_sources("oguzhan18/canl-tv-izle", "TR") + fetch_repo_sources("BL4st16/World_IPTV", "GLB") + fetch_repo_sources("kedegurpitmopix/natitjs", "TR") + fetch_repo_sources("sherkux/ujstjs", "TR")
     raw_channels, seen_urls = [], set()
     for src in all_sources:
         try:
@@ -289,7 +307,7 @@ def main():
             resp = requests.get(src["url"], headers=HEADERS, timeout=15)
             if resp.status_code == 200:
                 u_low = src["url"].lower()
-                parsed = parse_json_channels(resp.text, src) if u_low.endswith(".json") else (parse_txt_channels(resp.text, src) if u_low.endswith(".txt") else parse_m3u(resp.text, src))
+                parsed = parse_json_channels(resp.text, src) if u_low.endswith(".json") else (parse_txt_channels(resp.text, src) if u_low.endswith(".txt") else (parse_embedded_streams(resp.text, src) if u_low.endswith((".html", ".js")) else parse_m3u(resp.text, src)))
                 for ch in parsed:
                     cu = canonical_url(ch["url"])
                     if cu not in seen_urls:
