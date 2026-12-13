@@ -88,7 +88,7 @@ def parse_m3u(content, source_meta):
                 "tvg_id": tvg_id.group(1) if tvg_id else "",
                 "logo": tvg_logo.group(1) if tvg_logo else "",
                 "group": normalize_group(group.group(1) if group else ""),
-                "country": (re.search(r'tvg-country="([A-Z]{2})"', line).group(1) if re.search(r'tvg-country="([A-Z]{2})"', line) else (tvg_id.group(1).split(".")[-1].upper() if tvg_id and "." in tvg_id.group(1) and len(tvg_id.group(1).split(".")[-1]) == 2 else source_meta["country"])),
+                "country": infer_country((re.search(r'tvg-country="([A-Z]{2})"', line).group(1) if re.search(r'tvg-country="([A-Z]{2})"', line) else (tvg_id.group(1).split(".")[-1].upper() if tvg_id and "." in tvg_id.group(1) and len(tvg_id.group(1).split(".")[-1]) == 2 else source_meta["country"])), raw_name, grp_raw, ""),
                 "source": source_meta["name"]
             }
         elif line.startswith("#KODIPROP:"):
@@ -256,6 +256,14 @@ def load_uptime_history():
     except Exception:
         pass
     return hist
+
+def infer_country(raw_c, name, grp, url):
+    if raw_c and raw_c != "GLB": return raw_c
+    s = f"{name} {grp} {url}".lower()
+    if any(k in s for k in ["türkiye", "turkiye", "turk", "trt ", "atv", "kanal d", "show tv", "star tv", "tv8", "habertürk", "a haber", "halk tv", "sözcü", "beIN sports tr", ".tr/"]): return "TR"
+    if any(k in s for k in ["finland", "suomi", "yle ", "mtv3", "nelonen", "sub ", "jim ", "liv ", "kutonen", ".fi/"]): return "FI"
+    if any(k in s for k in ["usa", "united states", "cnn ", "fox ", "nbc", "cbs", "abc ", "espn", "msnbc", "cnbc", ".us/"]): return "US"
+    return raw_c or "GLB"
 
 def main():
     uptime_hist = load_uptime_history()
