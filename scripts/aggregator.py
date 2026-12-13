@@ -182,7 +182,73 @@ def main():
                 if st["direct_web"]:
                     wf.write(entry)
 
+    build_epg_json(final_channels)
     print(f"✅ Tamamlandı! {len(final_channels)} kanal ({len(valid_streams)} akış) -> channels.json, playlist.m3u8 ve web_only.m3u8 üretildi.")
+
+
+
+import gzip
+import xml.etree.ElementTree as ET
+from datetime import timedelta
+
+def parse_xmltv_time(ts):
+    # Format: 20261213033000 +0200
+    m = re.match(r'^(\d{14})\s*([+-]\d{4})?', ts.strip())
+    if not m:
+        return None
+    dt = datetime.strptime(m.group(1), "%Y%m%d%H%M%S")
+    tz = m.group(2)
+    if tz:
+        sign = 1 if tz[0] == '+' else -1
+        offset = timedelta(hours=int(tz[1:3]), minutes=int(tz[3:5])) * sign
+        dt = dt - offset
+    return dt.replace(tzinfo=timezone.utc).timestamp()
+
+def build_epg_json(channels):
+    valid_ids = {ch["tvg_id"].lower(): ch["tvg_id"] for ch in channels if ch.get("tvg_id")}
+    if not valid_ids:
+        return
+    now_ts = datetime.now(timezone.utc).timestamp()
+    min_ts = now_ts - 3 * 3600
+    max_ts = now_ts + 12 * 3600
+    epg_map = {}
+
+    for url in EPG_URLS:
+        print(f"📅 EPG indiriliyor: {url}...")
+        try:
+            r = requests.get(url, headers=HEADERS, timeout=20)
+            if r.status_code != 200:
+                continue
+            raw = gzip.decompress(r.content) if url.endswith(".gz") or r.content[:2] == b'\x1f\x8b' else r.content
+            root = ET.fromstring(raw)
+            for prog in root.findall("programme"):
+                ch_id = (prog.attrib.get("channel") or "").lower()
+                if ch_id not in valid_ids:
+                    continue
+                start = parse_xmltv_time(prog.attrib.get("start", ""))
+                stop = parse_xmltv_time(prog.attrib.get("stop", ""))
+                if not start or not stop or stop < min_ts or start > max_ts:
+                    continue
+                title_el = prog.find("title")
+                title = title_el.text.strip() if title_el is not None and title_el.text else ""
+                if not title:
+                    continue
+                orig_id = valid_ids[ch_id]
+                epg_map.setdefault(orig_id, []).append({
+                    "s": int(start),
+                    "e": int(stop),
+                    "t": title
+                })
+        except Exception as e:
+            print(f"⚠️ EPG hatası ({url}): {e}")
+
+    for k in epg_map:
+        epg_map[k].sort(key=lambda x: x["s"])
+
+    with open("dist/epg.json", "w", encoding="utf-8") as ef:
+        json.dump(epg_map, ef, ensure_ascii=False, separators=(",", ":"))
+    print(f"📺 EPG tamamlandı: {len(epg_map)} kanal için program rehberi 'dist/epg.json' dosyasına yazıldı.")
+
 
 if __name__ == "__main__":
     main()
