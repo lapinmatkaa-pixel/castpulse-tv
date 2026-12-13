@@ -23,6 +23,11 @@
     .num-osd { position:absolute; top:10px; left:12px; background:rgba(47,129,247,.92); color:#fff; font-family:monospace; font-size:1.35rem; font-weight:800; padding:4px 12px; border-radius:8px; display:none; pointer-events:none; box-shadow:0 4px 12px rgba(0,0,0,.4); }
     .osd-banner { position:absolute; left:10px; right:10px; bottom:38px; background:rgba(13,17,23,.86); backdrop-filter:blur(6px); color:#fff; border:1px solid rgba(255,255,255,.15); border-radius:10px; padding:8px 12px; display:flex; flex-direction:column; gap:4px; opacity:0; transform:translateY(8px); transition:opacity .25s, transform .25s; pointer-events:none; }
     .osd-banner.visible { opacity:1; transform:translateY(0); }
+    .radio-cover { position:absolute; inset:0; background:radial-gradient(circle at center,#1f2937,#0d1117); display:none; flex-direction:column; align-items:center; justify-content:center; gap:8px; pointer-events:none; }
+    .radio-cover.show { display:flex; }
+    .radio-cover img { width:56px; height:56px; object-fit:contain; border-radius:12px; background:rgba(255,255,255,.08); padding:6px; }
+    .cat-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(175px,1fr)); gap:6px; }
+    .cat-item { display:flex; justify-content:space-between; align-items:center; background:var(--bg); border:1px solid var(--border); padding:6px 8px; border-radius:8px; font-size:.73rem; }
     .osd-top { display:flex; justify-content:space-between; align-items:center; font-size:.82rem; font-weight:700; }
     .osd-sub { font-size:.72rem; color:#9da7b3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .now-playing { background:var(--surface); padding:8px 14px; border-bottom:1px solid var(--border); display:flex; flex-direction:column; gap:6px; font-size:.8rem; }
@@ -76,6 +81,7 @@
   </header>
   <div class="player-wrap" id="playerWrap">
     <video id="video" controls playsinline></video>
+    <div class="radio-cover" id="radioCover"><img id="radioLogo" src="" alt="" /><span id="radioTitle" style="font-weight:700;font-size:.9rem;"></span><span style="font-size:.72rem;color:#58a6ff;">📻 Canlı Radyo / Ses Akışı</span></div>
     <div class="num-osd" id="numOsd"></div>
     <div class="telemetry-badge" id="telemetryBadge"></div>
     <div class="osd-banner" id="osdBanner">
@@ -113,6 +119,7 @@
   </div>
   <div class="controls">
     <div class="custom-box" id="customBox">
+      <div class="cat-list" id="catalogList"></div>
       <div style="display:flex; gap:6px;"><input type="url" id="customUrlInput" placeholder="Harici .m3u / .m3u8 URL..." /><button class="btn" id="loadUrlBtn">Ekle</button></div>
       <div style="display:flex; justify-content:space-between; align-items:center; font-size:.75rem; color:var(--muted);"><span>Dosya: <input type="file" id="m3uFileInput" accept=".m3u,.m3u8,.txt" style="font-size:.72rem;" /></span><button class="btn" id="restoreHiddenBtn">Gizlileri Sıfırla</button></div>
     </div>
@@ -250,7 +257,14 @@
     function loadStream(ch, idx) {
       clearTimeout(stallTimer);
       const st = ch.streams[idx], total = ch.streams.length, msTag = st.latency_ms ? ` • ${st.latency_ms}ms` : '';
-      statusText.textContent = `#${ch.chno} ${ch.name} • ${idx + 1}/${total} (${st.source}${msTag})`; statusText.style.color = 'var(--text)'; telemetryBadge.style.display = 'none';
+      statusText.textContent = `#${ch.chno} ${ch.name} • ${idx + 1}/${total} (${st.source}${msTag})`;
+      const rCov = document.getElementById('radioCover');
+      if (ch.group === 'Radyo') {
+        rCov.classList.add('show');
+        document.getElementById('radioTitle').textContent = ch.name;
+        const rImg = document.getElementById('radioLogo');
+        if (ch.logo) { rImg.src = ch.logo; rImg.style.display = 'block'; } else { rImg.style.display = 'none'; }
+      } else { rCov.classList.remove('show'); } statusText.style.color = 'var(--text)'; telemetryBadge.style.display = 'none';
       prevChBtn.style.display = 'inline-block'; nextChBtn.style.display = 'inline-block'; copyBtn.style.display = 'inline-block'; extBtn.style.display = 'inline-block'; extBtn.href = st.url;
       pipBtn.style.display = document.pictureInPictureEnabled ? 'inline-block' : 'none'; switchBtn.style.display = total > 1 ? 'inline-block' : 'none';
       qualitySelect.style.display = 'none'; qualitySelect.innerHTML = '<option value="-1">Oto Kalite</option>';
@@ -319,7 +333,16 @@
     }
     try { applyData(JSON.parse(localStorage.getItem('cp_cache_ch')), JSON.parse(localStorage.getItem('cp_cache_epg'))); } catch (e) {}
 
-    Promise.all([fetch('dist/channels.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.json()), fetch('dist/epg.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).catch(() => ({}))]).then(([data, epg]) => {
+    Promise.all([fetch('dist/channels.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.json()), fetch('dist/epg.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).catch(() => ({})),
+      fetch('dist/catalog.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).catch(() => ({ playlists: [] }))
+    ]).then(([data, epg, cat]) => {
+      const cList = document.getElementById('catalogList');
+      if (cList && cat?.playlists) {
+        cList.innerHTML = cat.playlists.map(pl => {
+          const fullUrl = new URL(pl.path, location.href).href;
+          return `<div class="cat-item"><span>${pl.title} (${pl.count})</span><button class="btn" onclick="navigator.clipboard.writeText('${fullUrl}');this.textContent='✓';setTimeout(()=>this.textContent='M3U',1200)">M3U</button></div>`;
+        }).join('');
+      }
       try { localStorage.setItem('cp_cache_ch', JSON.stringify(data)); localStorage.setItem('cp_cache_epg', JSON.stringify(epg)); } catch (e) {}
       applyData(data, epg);
     }).catch(() => { if (!allChannels.length) statusText.textContent = 'Veri yüklenemedi.'; });

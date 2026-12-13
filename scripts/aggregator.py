@@ -57,12 +57,13 @@ def normalize_group(group):
     if any(k in g for k in ["sport", "spor", "urheilu", "deportes"]): return "Spor"
     if any(k in g for k in ["kid", "çocuk", "cocuk", "bambini", "lapset", "infantil"]): return "Çocuk"
     if any(k in g for k in ["doc", "belgesel", "dokument", "documental"]): return "Belgesel"
+    if any(k in g for k in ["radio", "radyo"]): return "Radyo"
     if any(k in g for k in ["music", "müzik", "muzik", "musica"]): return "Müzik"
     if any(k in g for k in ["movie", "cinema", "sinema", "film", "elokuva", "cine"]): return "Sinema"
     return "Ulusal / Genel"
 
 def parse_m3u(content, source_meta):
-    channels, current_meta, vlc_opts = [], {}, {}
+    channels, current_meta, vlc_opts, kodi_props = [], {}, {}, []
     for line in content.splitlines():
         line = line.strip()
         if not line: continue
@@ -82,6 +83,8 @@ def parse_m3u(content, source_meta):
                 "country": source_meta["country"],
                 "source": source_meta["name"]
             }
+        elif line.startswith("#KODIPROP:"):
+            kodi_props.append(line)
         elif line.startswith("#EXTVLCOPT:"):
             opt = line.replace("#EXTVLCOPT:", "")
             if "=" in opt:
@@ -97,8 +100,9 @@ def parse_m3u(content, source_meta):
         elif line.startswith("http") and current_meta:
             current_meta["url"] = line
             current_meta["headers"] = vlc_opts.copy()
+            current_meta["kodiprops"] = kodi_props.copy()
             channels.append(current_meta)
-            current_meta, vlc_opts = {}, {}
+            current_meta, vlc_opts, kodi_props = {}, {}, []
     return channels
 
 def validate_stream(ch):
@@ -209,7 +213,7 @@ def main():
         if key not in grouped:
             grouped[key] = {"name": st["name"], "country": st["country"], "group": st["group"], "logo": st["logo"], "tvg_id": st["tvg_id"], "streams": []}
         if not grouped[key]["logo"] and st["logo"]: grouped[key]["logo"] = st["logo"]
-        grouped[key]["streams"].append({"url": st["url"], "direct_web": st["direct_web"], "latency_ms": st.get("latency_ms", 999), "source": st["source"], "headers": st["headers"]})
+        grouped[key]["streams"].append({"url": st["url"], "direct_web": st["direct_web"], "latency_ms": st.get("latency_ms", 999), "source": st["source"], "headers": st["headers"], "kodiprops": st.get("kodiprops", [])})
 
     final_channels = []
     for ch in grouped.values():
@@ -240,19 +244,35 @@ def main():
         "all": open("dist/playlist.m3u8", "w", encoding="utf-8"),
         "web": open("dist/web_only.m3u8", "w", encoding="utf-8"),
         "TR": open("dist/tr.m3u8", "w", encoding="utf-8"),
-        "FI": open("dist/fi.m3u8", "w", encoding="utf-8")
+        "FI": open("dist/fi.m3u8", "w", encoding="utf-8"),
+        "sports": open("dist/sports.m3u8", "w", encoding="utf-8"),
+        "news": open("dist/news.m3u8", "w", encoding="utf-8")
     }
+    counts = {k: 0 for k in files}
     for f in files.values(): f.write(epg_line)
     for ch in final_channels:
         for idx, st in enumerate(ch["streams"], 1):
             suffix = f" (Yedek {idx})" if idx > 1 else ""
             entry = f'#EXTINF:-1 tvg-chno="{ch["chno"]}" tvg-id="{ch["tvg_id"]}" tvg-logo="{ch["logo"]}" group-title="{ch["country"]} | {ch["group"]}",{ch["name"]}{suffix}\n'
+            for kp in st.get("kodiprops", []): entry += f"{kp}\n"
             for k, v in st["headers"].items(): entry += f"#EXTVLCOPT:{k}={v}\n"
             entry += f'{st["url"]}\n'
-            files["all"].write(entry)
-            if st["direct_web"]: files["web"].write(entry)
-            if ch["country"] in files: files[ch["country"]].write(entry)
+            files["all"].write(entry); counts["all"] += 1
+            if st["direct_web"]: files["web"].write(entry); counts["web"] += 1
+            if ch["country"] in files: files[ch["country"]].write(entry); counts[ch["country"]] += 1
+            if ch["group"] == "Spor": files["sports"].write(entry); counts["sports"] += 1
+            if ch["group"] == "Haber": files["news"].write(entry); counts["news"] += 1
     for f in files.values(): f.close()
+    catalog = [
+        {"id": "all", "title": "Tüm Kanallar (Yedekli)", "path": "dist/playlist.m3u8", "count": counts["all"]},
+        {"id": "web", "title": "Web / Tarayıcı Uyumlu", "path": "dist/web_only.m3u8", "count": counts["web"]},
+        {"id": "tr", "title": "🇹🇷 Türkiye Kanalları", "path": "dist/tr.m3u8", "count": counts["TR"]},
+        {"id": "fi", "title": "🇫🇮 Finlandiya Kanalları", "path": "dist/fi.m3u8", "count": counts["FI"]},
+        {"id": "sports", "title": "⚽ Spor Kanalları", "path": "dist/sports.m3u8", "count": counts["sports"]},
+        {"id": "news", "title": "📰 Haber Kanalları", "path": "dist/news.m3u8", "count": counts["news"]}
+    ]
+    with open("dist/catalog.json", "w", encoding="utf-8") as cf:
+        json.dump({"updated_at": datetime.now(timezone.utc).isoformat(), "playlists": catalog}, cf, ensure_ascii=False, indent=2)
     print(f"✅ Tamamlandı! {len(final_channels)} kanal ({len(valid_streams)} akış) -> playlist.m3u8, web_only.m3u8, tr.m3u8 ve fi.m3u8 üretildi.")
 
 if __name__ == "__main__":
