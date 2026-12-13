@@ -195,6 +195,33 @@ def build_epg_json(channels):
         json.dump(epg_map, ef, ensure_ascii=False, separators=(",", ":"))
     print(f"📺 EPG tamamlandı: {len(epg_map)} kanal için program rehberi yazıldı.")
 
+def parse_json_channels(raw_text, source_meta):
+    channels = []
+    try:
+        data = json.loads(raw_text)
+        items = data if isinstance(data, list) else (data.get("channels") or data.get("kanallar") or data.get("list") or [])
+        if not isinstance(items, list): return []
+        for it in items:
+            if not isinstance(it, dict): continue
+            url = (it.get("url") or it.get("stream") or it.get("link") or it.get("m3u8") or "").strip()
+            raw_name = (it.get("name") or it.get("title") or it.get("ad") or "").strip()
+            if not url.startswith("http") or not raw_name: continue
+            if any(b in raw_name.lower() for b in BLACKLIST_PATTERNS): continue
+            channels.append({
+                "name": normalize_name(raw_name) or raw_name,
+                "tvg_id": (it.get("tvg_id") or it.get("epgId") or "").strip(),
+                "logo": (it.get("logo") or it.get("img") or it.get("image") or "").strip(),
+                "group": normalize_group(str(it.get("group") or it.get("category") or it.get("kategori") or "")),
+                "country": source_meta["country"],
+                "source": source_meta["name"],
+                "url": url,
+                "headers": {},
+                "kodiprops": []
+            })
+    except Exception:
+        pass
+    return channels
+
 def fetch_repo_m3us(owner_repo, default_country="GLB"):
     urls = []
     try:
@@ -206,7 +233,8 @@ def fetch_repo_m3us(owner_repo, default_country="GLB"):
             branch = "main" if "/main?" in r.url else "master"
             for item in r.json().get("tree", []):
                 path = item.get("path", "")
-                if item.get("type") == "blob" and path.lower().endswith((".m3u", ".m3u8")):
+                if item.get("type") == "blob" and path.lower().endswith((".m3u", ".m3u8", ".json")):
+                    if path.lower().endswith(("package.json", "tsconfig.json", "manifest.json", "composer.json")): continue
                     urls.append({"name": f"{owner_repo.split('/')[-1]}/{path}", "country": default_country, "url": f"https://raw.githubusercontent.com/{owner_repo}/{branch}/{path}"})
     except Exception as e:
         print(f"⚠️ Repo tarama hatası ({owner_repo}): {e}")
@@ -231,14 +259,15 @@ def load_uptime_history():
 
 def main():
     uptime_hist = load_uptime_history()
-    all_sources = fetch_repo_m3us("YosemiteSam6/turkiye-iptv-m3u-m3u8", "TR") + list(SOURCES) + fetch_repo_m3us("kegino/iptv-trimestral", "GLB")
+    all_sources = fetch_repo_m3us("tufanarel/knl", "TR") + fetch_repo_m3us("YosemiteSam6/turkiye-iptv-m3u-m3u8", "TR") + list(SOURCES) + fetch_repo_m3us("kegino/iptv-trimestral", "GLB")
     raw_channels, seen_urls = [], set()
     for src in all_sources:
         print(f"📥 İndiriliyor: {src['name']}...")
         try:
             resp = requests.get(src["url"], headers=HEADERS, timeout=15)
             if resp.status_code == 200:
-                for ch in parse_m3u(resp.text, src):
+                parsed_list = parse_json_channels(resp.text, src) if src["url"].lower().endswith(".json") else parse_m3u(resp.text, src)
+                for ch in parsed_list:
                     cu = canonical_url(ch["url"])
                     if cu not in seen_urls:
                         seen_urls.add(cu)

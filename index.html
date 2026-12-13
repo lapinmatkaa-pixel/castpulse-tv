@@ -257,7 +257,7 @@
       bar.classList.add('show'); bar.innerHTML = '<span>Son:</span>';
       recents.forEach(name => { const ch = allChannels.find(c => c.name === name); if (!ch) return; const b = document.createElement('button'); b.className = 'pill'; b.textContent = `#${ch.chno} ${name}`; b.onclick = () => playChannel(ch); bar.appendChild(b); });
     }
-    function playChannel(ch) { currentChannel = ch; streamIndex = 0; addRecent(ch.name); loadStream(ch, 0); updatePlayerEpg(); showOsd(); renderGrid(true); }
+    function playChannel(ch) { currentChannel = ch; streamIndex = 0; try { history.replaceState(null, '', `?ch=${ch.chno}`); } catch (e) {} addRecent(ch.name); loadStream(ch, 0); updatePlayerEpg(); showOsd(); renderGrid(true); }
     function loadStream(ch, idx) {
       clearTimeout(stallTimer);
       const st = ch.streams[idx], total = ch.streams.length, msTag = st.latency_ms ? ` • ${st.latency_ms}ms` : '';
@@ -333,7 +333,7 @@
       if (!data?.channels) return;
       allChannels = data.channels; epgData = epg || {};
       if (data.updated_at) document.getElementById('updateTime').textContent = new Date(data.updated_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-      rebuildPills(); renderRecents(); renderGrid(true);
+      rebuildPills(); renderRecents(); renderGrid(true); const qCh = new URLSearchParams(location.search).get('ch'); if (qCh && !currentChannel) { const found = allChannels.find(c => String(c.chno) === qCh || c.name.toLowerCase() === qCh.toLowerCase()); if (found) playChannel(found); }
     }
     try { applyData(JSON.parse(localStorage.getItem('cp_cache_ch')), JSON.parse(localStorage.getItem('cp_cache_epg'))); } catch (e) {}
 
