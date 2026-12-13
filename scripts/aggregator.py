@@ -214,11 +214,23 @@ def main():
         ch["direct_web"] = any(s["direct_web"] for s in ch["streams"])
         final_channels.append(ch)
     final_channels.sort(key=lambda x: (x["country"], x["name"]))
+    country_stats, group_stats = {}, {}
+    for idx, ch in enumerate(final_channels, 1):
+        ch["chno"] = idx
+        country_stats[ch["country"]] = country_stats.get(ch["country"], 0) + 1
+        group_stats[ch["group"]] = group_stats.get(ch["group"], 0) + 1
 
     build_epg_json(final_channels)
 
     with open("dist/channels.json", "w", encoding="utf-8") as jf:
-        json.dump({"updated_at": datetime.now(timezone.utc).isoformat(), "total_channels": len(final_channels), "total_streams": len(valid_streams), "epg_sources": EPG_URLS, "channels": final_channels}, jf, ensure_ascii=False, indent=2)
+        json.dump({
+            "updated_at": datetime.now(timezone.utc).isoformat(),
+            "total_channels": len(final_channels),
+            "total_streams": len(valid_streams),
+            "stats": {"countries": country_stats, "groups": group_stats},
+            "epg_sources": EPG_URLS,
+            "channels": final_channels
+        }, jf, ensure_ascii=False, indent=2)
 
     epg_line = f'#EXTM3U url-tvg="{",".join(EPG_URLS)}"\n'
     files = {
@@ -231,7 +243,7 @@ def main():
     for ch in final_channels:
         for idx, st in enumerate(ch["streams"], 1):
             suffix = f" (Yedek {idx})" if idx > 1 else ""
-            entry = f'#EXTINF:-1 tvg-id="{ch["tvg_id"]}" tvg-logo="{ch["logo"]}" group-title="{ch["country"]} | {ch["group"]}",{ch["name"]}{suffix}\n'
+            entry = f'#EXTINF:-1 tvg-chno="{ch["chno"]}" tvg-id="{ch["tvg_id"]}" tvg-logo="{ch["logo"]}" group-title="{ch["country"]} | {ch["group"]}",{ch["name"]}{suffix}\n'
             for k, v in st["headers"].items(): entry += f"#EXTVLCOPT:{k}={v}\n"
             entry += f'{st["url"]}\n'
             files["all"].write(entry)
