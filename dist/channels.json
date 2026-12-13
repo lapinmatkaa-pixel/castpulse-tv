@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-13T02:06:51.484862+00:00",
-  "total_channels": 430,
-  "total_streams": 437,
+  "updated_at": "2026-12-13T08:36:06.428935+00:00",
+  "total_channels": 418,
+  "total_streams": 428,
   "epg_sources": [
     "https://epgshare01.online/epgshare01/epg_ripper_TR1.xml.gz",
     "https://epgshare01.online/epgshare01/epg_ripper_FI1.xml.gz",
@@ -37,25 +37,6 @@
       "streams": [
         {
           "url": "https://liveingesta318.cdnmedia.tv/101televisionlive/smil:malagaott.smil/playlist.m3u8",
-          "direct_web": false,
-          "source": "IPTV-Org ES",
-          "headers": {
-            "http-referrer": "https://player.instantvideocloud.net/",
-            "http-user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-          }
-        }
-      ],
-      "direct_web": false
-    },
-    {
-      "name": "101tv Sevilla",
-      "country": "ES",
-      "group": "Ulusal / Genel",
-      "logo": "https://i.imgur.com/GzI3RC4.png",
-      "tvg_id": "101tvSevilla.es@SD",
-      "streams": [
-        {
-          "url": "https://liveingesta318.cdnmedia.tv/101televisionlive/smil:sevillaott.smil/playlist.m3u8",
           "direct_web": false,
           "source": "IPTV-Org ES",
           "headers": {
@@ -855,6 +836,22 @@
       "direct_web": false
     },
     {
+      "name": "Canal 7 TeleValencia",
+      "country": "ES",
+      "group": "Ulusal / Genel",
+      "logo": "https://i.imgur.com/ILfXDRs.png",
+      "tvg_id": "Canal7TeleValencia.es@SD",
+      "streams": [
+        {
+          "url": "https://play.cdn.enetres.net/9E9557EFCEBB43A89CEC8FBD3C500247022/028/playlist.m3u8",
+          "direct_web": true,
+          "source": "IPTV-Org ES",
+          "headers": {}
+        }
+      ],
+      "direct_web": true
+    },
+    {
       "name": "Canal Coin TV",
       "country": "ES",
       "group": "Ulusal / Genel",
@@ -879,6 +876,22 @@
       "streams": [
         {
           "url": "https://nlb2-live.emitstream.com/hls/5i3pxfuz4az356yu22ij/master.m3u8",
+          "direct_web": true,
+          "source": "IPTV-Org ES",
+          "headers": {}
+        }
+      ],
+      "direct_web": true
+    },
+    {
+      "name": "Canal Donana",
+      "country": "ES",
+      "group": "Ulusal / Genel",
+      "logo": "https://i.imgur.com/0WrKIxm.png",
+      "tvg_id": "CanalDonana.es@SD",
+      "streams": [
+        {
+          "url": "https://secure5.todostreaming.es/live/division-alm.m3u8",
           "direct_web": true,
           "source": "IPTV-Org ES",
           "headers": {}
@@ -1205,86 +1218,6 @@
       "streams": [
         {
           "url": "https://5f71743aa95e4.streamlock.net:1936/Condavision/endirecto/playlist.m3u8",
-          "direct_web": true,
-          "source": "IPTV-Org ES",
-          "headers": {}
-        }
-      ],
-      "direct_web": true
-    },
-    {
-      "name": "Congreso de los Diputados 1",
-      "country": "ES",
-      "group": "Ulusal / Genel",
-      "logo": "https://i.imgur.com/3Qxpe72.png",
-      "tvg_id": "CongresodelosDiputados1.es@SD",
-      "streams": [
-        {
-          "url": "https://congresodirecto.akamaized.net/hls/live/2038274/canal1/master.m3u8",
-          "direct_web": true,
-          "source": "IPTV-Org ES",
-          "headers": {}
-        }
-      ],
-      "direct_web": true
-    },
-    {
-      "name": "Congreso de los Diputados 2",
-      "country": "ES",
-      "group": "Ulusal / Genel",
-      "logo": "https://i.imgur.com/ffN2LE3.png",
-      "tvg_id": "CongresodelosDiputados2.es@SD",
-      "streams": [
-        {
-          "url": "https://congresodirecto.akamaized.net/hls/live/2038275/canal2/master.m3u8",
-          "direct_web": true,
-          "source": "IPTV-Org ES",
-          "headers": {}
-        }
-      ],
-      "direct_web": true
-    },
-    {
-      "name": "Congreso de los Diputados 3",
-      "country": "ES",
-      "group": "Ulusal / Genel",
-      "logo": "https://i.imgur.com/2LAzcH8.jpg",
-      "tvg_id": "CongresodelosDiputados3.es@SD",
-      "streams": [
-        {
-          "url": "https://congresodirecto.akamaized.net/hls/live/2038276/canal3/master.m3u8",
-          "direct_web": true,
-          "source": "IPTV-Org ES",
-          "headers": {}
-        }
-      ],
-      "direct_web": true
-    },
-    {
-      "name": "Congreso de los Diputados 4",
-      "country": "ES",
-      "group": "Ulusal / Genel",
-      "logo": "https://i.imgur.com/2LAzcH8.jpg",
-      "tvg_id": "CongresodelosDiputados4.es@SD",
-      "streams": [
-        {
-          "url": "https://congresodirecto.akamaized.net/hls/live/2038277/canal4/master.m3u8",
-          "direct_web": true,
-          "source": "IPTV-Org ES",
-          "headers": {}
-        }
-      ],
-      "direct_web": true
-    },
-    {
-      "name": "Congreso de los Diputados 5",
-      "country": "ES",
-      "group": "Ulusal / Genel",
-      "logo": "https://i.imgur.com/2LAzcH8.jpg",
-      "tvg_id": "CongresodelosDiputados5.es@SD",
-      "streams": [
-        {
-          "url": "https://congresodirecto.akamaized.net/hls/live/2038278/canal5/master.m3u8",
           "direct_web": true,
           "source": "IPTV-Org ES",
           "headers": {}
@@ -2297,22 +2230,6 @@
       "direct_web": false
     },
     {
-      "name": "Mr Bean Animated",
-      "country": "ES",
-      "group": "Çocuk",
-      "logo": "https://static.wikia.nocookie.net/logopedia/images/2/25/Mr._Bean_Animated_Series_stacked_logo.png",
-      "tvg_id": "MrBeanAnimated.uk@ES",
-      "streams": [
-        {
-          "url": "https://amg00627-amg00627c30-rakuten-es-3990.playouts.now.amagi.tv/playlist/amg00627-banijayfast-mrbeanescc-rakutenes/playlist.m3u8",
-          "direct_web": true,
-          "source": "IPTV-Org ES",
-          "headers": {}
-        }
-      ],
-      "direct_web": true
-    },
-    {
       "name": "Music TV Granada",
       "country": "ES",
       "group": "Müzik",
@@ -3039,24 +2956,6 @@
       "direct_web": true
     },
     {
-      "name": "RTVC Cardedeu",
-      "country": "ES",
-      "group": "Ulusal / Genel",
-      "logo": "https://i.imgur.com/rrCJyza.png",
-      "tvg_id": "RTVCCardedeu.es@SD",
-      "streams": [
-        {
-          "url": "https://liveingesta118.cdnmedia.tv/cardedeutvlive/smil:live.smil/playlist.m3u8",
-          "direct_web": false,
-          "source": "IPTV-Org ES",
-          "headers": {
-            "http-user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/83.0.4103.97 Safari/537.36 CrKey/1.44.191160"
-          }
-        }
-      ],
-      "direct_web": false
-    },
-    {
       "name": "Radio 3",
       "country": "ES",
       "group": "Ulusal / Genel",
@@ -3347,22 +3246,6 @@
       "direct_web": true
     },
     {
-      "name": "TV BRICS Spanish",
-      "country": "ES",
-      "group": "Ulusal / Genel",
-      "logo": "https://i.imgur.com/vLpm8tN.png",
-      "tvg_id": "TVBRICSSpanish.es@HD",
-      "streams": [
-        {
-          "url": "https://espbrics.mediacdn.ru/cdn/brics/spanish/playlist.m3u8",
-          "direct_web": false,
-          "source": "IPTV-Org ES",
-          "headers": {}
-        }
-      ],
-      "direct_web": false
-    },
-    {
       "name": "TV Costa Brava",
       "country": "ES",
       "group": "Ulusal / Genel",
@@ -3371,6 +3254,24 @@
       "streams": [
         {
           "url": "https://liveingesta318.cdnmedia.tv/costabravatvlive/smil:live.smil/playlist.m3u8",
+          "direct_web": false,
+          "source": "IPTV-Org ES",
+          "headers": {
+            "http-user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/83.0.4103.97 Safari/537.36 CrKey/1.44.191160"
+          }
+        }
+      ],
+      "direct_web": false
+    },
+    {
+      "name": "TV L'Hospitalet",
+      "country": "ES",
+      "group": "Ulusal / Genel",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Logotip_TV_L%27H.svg/960px-Logotip_TV_L%27H.svg.png",
+      "tvg_id": "TVLHospitalet.es@SD",
+      "streams": [
+        {
+          "url": "https://liveingesta318.cdnmedia.tv/tvhospitaletlive/smil:tvhospitalet.smil/playlist.m3u8?DVR=",
           "direct_web": false,
           "source": "IPTV-Org ES",
           "headers": {
@@ -4107,22 +4008,6 @@
       "direct_web": false
     },
     {
-      "name": "WaterBear",
-      "country": "ES",
-      "group": "Belgesel",
-      "logo": "https://framerusercontent.com/images/41VQQ7F0fYlp1MX1N4Ixog5QnPI.png",
-      "tvg_id": "WaterBear.ch@SD",
-      "streams": [
-        {
-          "url": "https://amg01415-waterbearnetwor-waterbear-samsunguk-1h0y8.amagi.tv/playlist/amg01415-waterbearnetwor-waterbear-samsunguk/playlist.m3u8",
-          "direct_web": true,
-          "source": "IPTV-Org ES",
-          "headers": {}
-        }
-      ],
-      "direct_web": true
-    },
-    {
       "name": "XPTV US",
       "country": "ES",
       "group": "Ulusal / Genel",
@@ -4215,6 +4100,22 @@
           "url": "https://irrtv2.digitacdn.net/live/ott/irrtv/playlist.m3u8?organizationId=229401409&suiteItemId=230439940",
           "direct_web": true,
           "source": "Free-TV FI",
+          "headers": {}
+        }
+      ],
+      "direct_web": true
+    },
+    {
+      "name": "Eveo",
+      "country": "FI",
+      "group": "Ulusal / Genel",
+      "logo": "https://i.imgur.com/fFIq7tY.png",
+      "tvg_id": "Eveo.fi@SD",
+      "streams": [
+        {
+          "url": "https://live-fi.tvkaista.net/eveo/live.m3u8?hd=true",
+          "direct_web": true,
+          "source": "IPTV-Org FI",
           "headers": {}
         }
       ],
@@ -4375,6 +4276,22 @@
         }
       ],
       "direct_web": false
+    },
+    {
+      "name": "MTV3",
+      "country": "FI",
+      "group": "Ulusal / Genel",
+      "logo": "https://i.imgur.com/kNbmc8n.png",
+      "tvg_id": "MTV3.fi",
+      "streams": [
+        {
+          "url": "https://live-fi.tvkaista.net/mtv3/live.m3u8?src=freetv",
+          "direct_web": true,
+          "source": "Free-TV FI",
+          "headers": {}
+        }
+      ],
+      "direct_web": true
     },
     {
       "name": "Nar-TV",
@@ -4581,6 +4498,22 @@
       "direct_web": true
     },
     {
+      "name": "TapahtumaTV Eveo",
+      "country": "FI",
+      "group": "Ulusal / Genel",
+      "logo": "https://i.imgur.com/sR8nA8w.png",
+      "tvg_id": "Eveo.fi",
+      "streams": [
+        {
+          "url": "https://live-fi.tvkaista.net/tapahtumatv-eveo/live.m3u8?src=freetv",
+          "direct_web": true,
+          "source": "Free-TV FI",
+          "headers": {}
+        }
+      ],
+      "direct_web": true
+    },
+    {
       "name": "Yle TV1",
       "country": "FI",
       "group": "Ulusal / Genel",
@@ -4588,25 +4521,15 @@
       "tvg_id": "YleTV1.fi@SD",
       "streams": [
         {
-          "url": "https://yletvworld.akamaized.net/hls/live/622540/yletv1w/index.m3u8",
-          "direct_web": true,
-          "source": "IPTV-Org FI",
-          "headers": {}
-        }
-      ],
-      "direct_web": true
-    },
-    {
-      "name": "Yle TV1 Ⓖ",
-      "country": "FI",
-      "group": "Ulusal / Genel",
-      "logo": "https://i.imgur.com/6yXZwUL.png",
-      "tvg_id": "YleTV1.fi",
-      "streams": [
-        {
           "url": "https://yletv.akamaized.net/hls/live/622365/yletv1fin/index.m3u8",
           "direct_web": true,
           "source": "Free-TV FI",
+          "headers": {}
+        },
+        {
+          "url": "https://yletvworld.akamaized.net/hls/live/622540/yletv1w/index.m3u8",
+          "direct_web": true,
+          "source": "IPTV-Org FI",
           "headers": {}
         }
       ],
@@ -4620,25 +4543,15 @@
       "tvg_id": "YleTV2.fi@SD",
       "streams": [
         {
-          "url": "https://yletvworld.akamaized.net/hls/live/622541/yletv2w/index.m3u8",
-          "direct_web": true,
-          "source": "IPTV-Org FI",
-          "headers": {}
-        }
-      ],
-      "direct_web": true
-    },
-    {
-      "name": "Yle TV2 Ⓖ",
-      "country": "FI",
-      "group": "Ulusal / Genel",
-      "logo": "https://i.imgur.com/4xkc6PL.png",
-      "tvg_id": "YleTV2.fi",
-      "streams": [
-        {
           "url": "https://yletv.akamaized.net/hls/live/622366/yletv2fin/index.m3u8",
           "direct_web": true,
           "source": "Free-TV FI",
+          "headers": {}
+        },
+        {
+          "url": "https://yletvworld.akamaized.net/hls/live/622541/yletv2w/index.m3u8",
+          "direct_web": true,
+          "source": "IPTV-Org FI",
           "headers": {}
         }
       ],
@@ -4652,25 +4565,15 @@
       "tvg_id": "YleTeemaFem.fi@SD",
       "streams": [
         {
-          "url": "https://yletvworld.akamaized.net/hls/live/622547/yletvteemafemw/index.m3u8",
-          "direct_web": true,
-          "source": "IPTV-Org FI",
-          "headers": {}
-        }
-      ],
-      "direct_web": true
-    },
-    {
-      "name": "Yle Teema Fem Ⓖ",
-      "country": "FI",
-      "group": "Ulusal / Genel",
-      "logo": "https://i.imgur.com/iDljufz.png",
-      "tvg_id": "YleTeemaFem.fi",
-      "streams": [
-        {
           "url": "https://yletv.akamaized.net/hls/live/622367/yletvteemafemfin/index.m3u8",
           "direct_web": true,
           "source": "Free-TV FI",
+          "headers": {}
+        },
+        {
+          "url": "https://yletvworld.akamaized.net/hls/live/622547/yletvteemafemw/index.m3u8",
+          "direct_web": true,
+          "source": "IPTV-Org FI",
           "headers": {}
         }
       ],
@@ -4821,22 +4724,6 @@
       "direct_web": true
     },
     {
-      "name": "ATV",
-      "country": "TR",
-      "group": "Ulusal / Genel",
-      "logo": "https://i.imgur.com/HyVUwFC.png",
-      "tvg_id": "ATV.tr@SD",
-      "streams": [
-        {
-          "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv_1080p.m3u8",
-          "direct_web": false,
-          "source": "IPTV-Org TR",
-          "headers": {}
-        }
-      ],
-      "direct_web": false
-    },
-    {
       "name": "ATV Alanya",
       "country": "TR",
       "group": "Ulusal / Genel",
@@ -4933,22 +4820,6 @@
       "direct_web": true
     },
     {
-      "name": "Aras TV",
-      "country": "TR",
-      "group": "Ulusal / Genel",
-      "logo": "https://i.imgur.com/JsDCyWG.png",
-      "tvg_id": "ArasTV.tr@SD",
-      "streams": [
-        {
-          "url": "http://1.rtmp.org/tv217/yayin.stream/playlist.m3u8",
-          "direct_web": true,
-          "source": "IPTV-Org TR",
-          "headers": {}
-        }
-      ],
-      "direct_web": true
-    },
-    {
       "name": "BBC First Turkiye",
       "country": "TR",
       "group": "Ulusal / Genel",
@@ -5015,6 +4886,22 @@
       "direct_web": true
     },
     {
+      "name": "Bir TV",
+      "country": "TR",
+      "group": "Ulusal / Genel",
+      "logo": "https://birtv.tv/assets/upload/637f83951df60.png",
+      "tvg_id": "BirTV.tr@SD",
+      "streams": [
+        {
+          "url": "https://edge.taksimbilisim.com/birtv/bant1/playlist.m3u8",
+          "direct_web": true,
+          "source": "IPTV-Org TR",
+          "headers": {}
+        }
+      ],
+      "direct_web": true
+    },
+    {
       "name": "Bric ve Satranc TV",
       "country": "TR",
       "group": "Ulusal / Genel",
@@ -5047,7 +4934,7 @@
       "direct_web": false
     },
     {
-      "name": "CNN Turk",
+      "name": "CNN Türk",
       "country": "TR",
       "group": "Haber",
       "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/CNN_T%C3%BCrk_logo.svg/960px-CNN_T%C3%BCrk_logo.svg.png",
@@ -5735,22 +5622,6 @@
       "direct_web": true
     },
     {
-      "name": "Kral Pop TV",
-      "country": "TR",
-      "group": "Müzik",
-      "logo": "https://i.imgur.com/ch365lh.png",
-      "tvg_id": "KralPopTV.tr@SD",
-      "streams": [
-        {
-          "url": "https://dogus-live.daioncdn.net/kralpoptv/playlist.m3u8",
-          "direct_web": false,
-          "source": "IPTV-Org TR",
-          "headers": {}
-        }
-      ],
-      "direct_web": false
-    },
-    {
       "name": "Lalegul TV",
       "country": "TR",
       "group": "Ulusal / Genel",
@@ -6265,22 +6136,6 @@
       "direct_web": true
     },
     {
-      "name": "Show TV",
-      "country": "TR",
-      "group": "Ulusal / Genel",
-      "logo": "https://i.imgur.com/1l7SCCu.png",
-      "tvg_id": "ShowTV.tr@SD",
-      "streams": [
-        {
-          "url": "https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showtv/showtv_1080p.m3u8",
-          "direct_web": false,
-          "source": "IPTV-Org TR",
-          "headers": {}
-        }
-      ],
-      "direct_web": false
-    },
-    {
       "name": "Show Turk",
       "country": "TR",
       "group": "Ulusal / Genel",
@@ -6295,22 +6150,6 @@
         }
       ],
       "direct_web": false
-    },
-    {
-      "name": "Sozcu TV",
-      "country": "TR",
-      "group": "Ulusal / Genel",
-      "logo": "https://i.imgur.com/BxpdvsG.png",
-      "tvg_id": "SozcuTV.tr@SD",
-      "streams": [
-        {
-          "url": "https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/szchd.m3u8",
-          "direct_web": true,
-          "source": "IPTV-Org TR",
-          "headers": {}
-        }
-      ],
-      "direct_web": true
     },
     {
       "name": "Spacetoon Turkey",
@@ -6363,14 +6202,14 @@
       "direct_web": true
     },
     {
-      "name": "TBMM TV",
+      "name": "Sözcü TV",
       "country": "TR",
       "group": "Ulusal / Genel",
-      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/TBMM_TV_logo.svg/960px-TBMM_TV_logo.svg.png",
-      "tvg_id": "TBMMTV.tr@SD",
+      "logo": "https://i.imgur.com/BxpdvsG.png",
+      "tvg_id": "SozcuTV.tr@SD",
       "streams": [
         {
-          "url": "https://meclistv-live.ercdn.net/meclistv/meclistv.m3u8",
+          "url": "https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/szchd.m3u8",
           "direct_web": true,
           "source": "IPTV-Org TR",
           "headers": {}
@@ -6379,14 +6218,14 @@
       "direct_web": true
     },
     {
-      "name": "TGRT Belgesel",
+      "name": "TBMM TV",
       "country": "TR",
       "group": "Ulusal / Genel",
-      "logo": "https://i.imgur.com/VwWTnf0.png",
-      "tvg_id": "TGRTBelgesel.tr@SD",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/TBMM_TV_logo.svg/960px-TBMM_TV_logo.svg.png",
+      "tvg_id": "TBMMTV.tr@SD",
       "streams": [
         {
-          "url": "https://b01c02nl.mediatriple.net/videoonlylive/mtsxxkzwwuqtglive/broadcast_5fe462afc6a0e.smil/playlist.m3u8",
+          "url": "https://meclistv-live.ercdn.net/meclistv/meclistv.m3u8",
           "direct_web": true,
           "source": "IPTV-Org TR",
           "headers": {}
@@ -6443,22 +6282,6 @@
       "direct_web": true
     },
     {
-      "name": "TRT 3",
-      "country": "TR",
-      "group": "Ulusal / Genel",
-      "logo": "https://i.imgur.com/JrWFwBd.png",
-      "tvg_id": "TRT3.tr@SD",
-      "streams": [
-        {
-          "url": "https://vuvuu-geil-m3u8.yaskar661.workers.dev/?url=https%3A%2F%2Fvavoo.to%2Fvavoo-iptv%2Fplay%2F418740351278f04c94b243",
-          "direct_web": true,
-          "source": "IPTV-Org TR",
-          "headers": {}
-        }
-      ],
-      "direct_web": true
-    },
-    {
       "name": "TRT Arabi",
       "country": "TR",
       "group": "Ulusal / Genel",
@@ -6501,22 +6324,6 @@
           "url": "https://tv-trtbelgesel-dai.medya.trt.com.tr/master.m3u8",
           "direct_web": true,
           "source": "Free-TV TR",
-          "headers": {}
-        }
-      ],
-      "direct_web": true
-    },
-    {
-      "name": "TRT Cocuk",
-      "country": "TR",
-      "group": "Çocuk",
-      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/TRT_%C3%87ocuk_logo_%282021%29.svg/960px-TRT_%C3%87ocuk_logo_%282021%29.svg.png",
-      "tvg_id": "TRTCocuk.tr@SD",
-      "streams": [
-        {
-          "url": "https://tv-trtcocuk.medya.trt.com.tr/master.m3u8",
-          "direct_web": true,
-          "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
@@ -6635,7 +6442,7 @@
       "direct_web": true
     },
     {
-      "name": "TRT Muzik",
+      "name": "TRT Müzik",
       "country": "TR",
       "group": "Müzik",
       "logo": "https://i.imgur.com/JgUzRH8.png",
@@ -6693,6 +6500,22 @@
           "url": "https://tv-trtworld.medya.trt.com.tr/master.m3u8",
           "direct_web": true,
           "source": "Free-TV TR",
+          "headers": {}
+        }
+      ],
+      "direct_web": true
+    },
+    {
+      "name": "TRT Çocuk",
+      "country": "TR",
+      "group": "Çocuk",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/TRT_%C3%87ocuk_logo_%282021%29.svg/960px-TRT_%C3%87ocuk_logo_%282021%29.svg.png",
+      "tvg_id": "TRTCocuk.tr@SD",
+      "streams": [
+        {
+          "url": "https://tv-trtcocuk.medya.trt.com.tr/master.m3u8",
+          "direct_web": true,
+          "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
@@ -6793,6 +6616,22 @@
         }
       ],
       "direct_web": false
+    },
+    {
+      "name": "Tele 1",
+      "country": "TR",
+      "group": "Ulusal / Genel",
+      "logo": "https://upload.wikimedia.org/wikipedia/tr/4/43/Tele1_logosu.png",
+      "tvg_id": "Tele1.tr@SD",
+      "streams": [
+        {
+          "url": "https://tele1-live.ercdn.net/tele1/tele1.m3u8",
+          "direct_web": true,
+          "source": "IPTV-Org TR",
+          "headers": {}
+        }
+      ],
+      "direct_web": true
     },
     {
       "name": "Tempo TV",
@@ -6963,22 +6802,6 @@
       "streams": [
         {
           "url": "https://zindikurmanci.zaroktv.com.tr/hls/stream.m3u8",
-          "direct_web": true,
-          "source": "IPTV-Org TR",
-          "headers": {}
-        }
-      ],
-      "direct_web": true
-    },
-    {
-      "name": "beIN Sports 1 Turk",
-      "country": "TR",
-      "group": "Spor",
-      "logo": "https://static.wikia.nocookie.net/logopedia/images/2/27/BeinSports1.svg/revision/latest?cb=20230910184457",
-      "tvg_id": "beINSports1Turk.tr@SD",
-      "streams": [
-        {
-          "url": "https://vuvuu-geil-m3u8.yaskar661.workers.dev/?url=https%3A%2F%2Fvavoo.to%2Fvavoo-iptv%2Fplay%2F300113394ceebba66c8ad",
           "direct_web": true,
           "source": "IPTV-Org TR",
           "headers": {}
