@@ -99,6 +99,8 @@
         <button class="btn" id="numpadBtn">123</button>
         <button class="btn" id="theaterBtn">Tiyatro</button>
         <select class="btn" id="qualitySelect" style="display:none;"><option value="-1">Oto Kalite</option></select>
+        <button class="btn" id="reloadStreamBtn" style="display:none;" title="Akışı Yenile">↻</button>
+        <button class="btn" id="fsBtn" style="display:none;" title="Tam Ekran">⛶</button>
         <button class="btn" id="pipBtn" style="display:none;">PiP</button>
         <button class="btn" id="switchBtn" style="display:none;">Yedek</button>
         <button class="btn" id="copyBtn" style="display:none;">Kopyala</button>
@@ -142,7 +144,7 @@
     const CHUNK_SIZE = 60, FLAGS = { TR: '🇹🇷', FI: '🇫🇮', US: '🇺🇸', UK: '🇬🇧', DE: '🇩🇪', FR: '🇫🇷', GLB: '🌐' };
     const favs = new Set(JSON.parse(localStorage.getItem('cp_favs') || '[]')), hiddenSet = new Set(JSON.parse(localStorage.getItem('cp_hidden') || '[]'));
     let recents = JSON.parse(localStorage.getItem('cp_recent') || '[]');
-    const video = document.getElementById('video'), statusText = document.getElementById('statusText'), telemetryBadge = document.getElementById('telemetryBadge'), qualitySelect = document.getElementById('qualitySelect'), pipBtn = document.getElementById('pipBtn'), switchBtn = document.getElementById('switchBtn'), copyBtn = document.getElementById('copyBtn'), extBtn = document.getElementById('extBtn'), prevChBtn = document.getElementById('prevChBtn'), nextChBtn = document.getElementById('nextChBtn');
+    const video = document.getElementById('video'), statusText = document.getElementById('statusText'), telemetryBadge = document.getElementById('telemetryBadge'), qualitySelect = document.getElementById('qualitySelect'), reloadStreamBtn = document.getElementById('reloadStreamBtn'), fsBtn = document.getElementById('fsBtn'), pipBtn = document.getElementById('pipBtn'), switchBtn = document.getElementById('switchBtn'), copyBtn = document.getElementById('copyBtn'), extBtn = document.getElementById('extBtn'), prevChBtn = document.getElementById('prevChBtn'), nextChBtn = document.getElementById('nextChBtn');
 
     document.getElementById('themeBtn').onclick = () => { const r = document.documentElement; r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark'; };
     document.getElementById('toggleCustomBtn').onclick = () => document.getElementById('customBox').classList.toggle('open');
@@ -150,6 +152,8 @@
     document.getElementById('theaterBtn').onclick = (e) => { document.getElementById('playerWrap').classList.toggle('theater'); e.target.classList.toggle('active-on'); };
     document.getElementById('editPanelBtn').onclick = (e) => { editMode = !editMode; e.target.classList.toggle('active-edit', editMode); e.target.textContent = editMode ? 'Bitti' : 'Düzenle'; renderGrid(true); };
     document.getElementById('restoreHiddenBtn').onclick = () => { hiddenSet.clear(); localStorage.setItem('cp_hidden', '[]'); renderGrid(true); };
+    reloadStreamBtn.onclick = () => { if (currentChannel) loadStream(currentChannel, streamIndex); };
+    fsBtn.onclick = () => { if (video.requestFullscreen) video.requestFullscreen(); else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen(); };
     pipBtn.onclick = async () => { try { document.pictureInPictureElement ? await document.exitPictureInPicture() : await video.requestPictureInPicture(); } catch (e) {} };
     qualitySelect.onchange = () => { if (hls) hls.currentLevel = parseInt(qualitySelect.value, 10); };
     document.querySelectorAll('#modePills .pill').forEach(btn => { btn.onclick = () => { document.querySelectorAll('#modePills .pill').forEach(b => b.classList.remove('active')); btn.classList.add('active'); activeMode = btn.dataset.mode; renderGrid(true); }; });
@@ -266,7 +270,7 @@
         if (ch.logo) { rImg.src = ch.logo; rImg.style.display = 'block'; } else { rImg.style.display = 'none'; }
       } else { rCov.classList.remove('show'); } statusText.style.color = 'var(--text)'; telemetryBadge.style.display = 'none';
       prevChBtn.style.display = 'inline-block'; nextChBtn.style.display = 'inline-block'; copyBtn.style.display = 'inline-block'; extBtn.style.display = 'inline-block'; extBtn.href = st.url;
-      pipBtn.style.display = document.pictureInPictureEnabled ? 'inline-block' : 'none'; switchBtn.style.display = total > 1 ? 'inline-block' : 'none';
+      reloadStreamBtn.style.display = 'inline-block'; fsBtn.style.display = 'inline-block'; pipBtn.style.display = document.pictureInPictureEnabled ? 'inline-block' : 'none'; switchBtn.style.display = total > 1 ? 'inline-block' : 'none';
       qualitySelect.style.display = 'none'; qualitySelect.innerHTML = '<option value="-1">Oto Kalite</option>';
       if (hls) { hls.destroy(); hls = null; }
       if (Hls.isSupported()) {

@@ -9,6 +9,8 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone, timedelta
 
 SOURCES = [
+    {"name": "TRCTV", "country": "TR", "url": "https://raw.githubusercontent.com/SelcukYolcu/trctv/main/trctv.m3u"},
+    {"name": "TRCTV-Alt", "country": "TR", "url": "https://raw.githubusercontent.com/SelcukYolcu/trctv/main/playlist.m3u"},
     {"name": "HayatIPTV", "country": "TR", "url": "https://raw.githubusercontent.com/hayatiptv/iptv/main/iptv.m3u"},
     {"name": "IPTV-Org TR", "country": "TR", "url": "https://iptv-org.github.io/iptv/countries/tr.m3u"},
     {"name": "Free-TV TR", "country": "TR", "url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_turkey.m3u8"},
