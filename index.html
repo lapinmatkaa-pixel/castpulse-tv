@@ -124,6 +124,8 @@
           <button class="btn" id="reloadStreamBtn" style="display:none;">↻</button>
           <button class="btn" id="fsBtn" style="display:none;">⛶</button>
           <button class="btn" id="castBtn">Cast</button>
+          <button class="btn" id="recBtn" style="display:none;">⏺ Kayıt</button>
+          <button class="btn" id="bufBtn" title="Tampon Süresi">Buf:20s</button>
           <button class="btn" id="pipBtn" style="display:none;">PiP</button>
           <select class="btn" id="streamSelect" style="display:none;"></select>
           <button class="btn" id="copyUrlBtn" style="display:none;">Kopyala</button>
@@ -151,6 +153,8 @@
         <button class="pill active" data-mode="all">Tümü</button>
         <button class="pill" data-mode="web">Web Uyumlu</button>
         <button class="pill" data-mode="epg">EPG Rehberli</button>
+        <button class="pill" data-mode="tv">📺 TV</button>
+        <button class="pill" data-mode="radio">📻 Radyo</button>
         <button class="pill" data-mode="fav">Favoriler</button>
       </div>
     </div>
@@ -268,18 +272,57 @@
     setInterval(cycleAmbient, 20000);
     if (!bgList.length) fetch('https://raw.githubusercontent.com/dconnolly/chromecast-backgrounds/master/backgrounds.min.json').then(r => r.json()).then(a => { if (Array.isArray(a) && a.length) { bgList = a.sort(() => Math.random() - 0.5).slice(0, 30); localStorage.setItem('cp_bg_list', JSON.stringify(bgList)); cycleAmbient(); } }).catch(() => {}); else cycleAmbient();
 
+        let bufSec = parseInt(localStorage.getItem('cp_buf') || '20', 10);
+    const bufBtn = document.getElementById('bufBtn');
+    bufBtn.textContent = `Buf:${bufSec}s`;
+    bufBtn.onclick = () => {
+      bufSec = bufSec === 20 ? 45 : (bufSec === 45 ? 10 : 20);
+      localStorage.setItem('cp_buf', String(bufSec));
+      bufBtn.textContent = `Buf:${bufSec}s`;
+      if (hls) hls.config.maxBufferLength = bufSec;
+    };
+
+    let mediaRec = null, recChunks = [];
+    const recBtn = document.getElementById('recBtn');
+    recBtn.onclick = () => {
+      if (mediaRec && mediaRec.state === 'recording') {
+        mediaRec.stop();
+        return;
+      }
+      const capFn = video.captureStream || video.mozCaptureStream;
+      if (!capFn) { statusText.textContent = 'ℹ️ Bu tarayıcı canlı kayıt desteklemiyor.'; return; }
+      try {
+        const stream = capFn.call(video);
+        recChunks = [];
+        mediaRec = new MediaRecorder(stream);
+        mediaRec.ondataavailable = e => { if (e.data && e.data.size > 0) recChunks.push(e.data); };
+        mediaRec.onstop = () => {
+          recBtn.textContent = '⏺ Kayıt';
+          recBtn.style.background = '';
+          const blob = new Blob(recChunks, { type: 'video/webm' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = `${(currentChannel?.name || 'CastPulse').replace(/[^a-z0-9ğüşöçıİ]/gi, '_')}_${Date.now()}.webm`;
+          a.click();
+          statusText.textContent = '💾 Canlı yayın kaydı indirildi.';
+        };
+        mediaRec.start();
+        recBtn.textContent = '⏹ Durdur';
+        recBtn.style.background = 'var(--bad)';
+      } catch (e) { statusText.textContent = '⚠️ CORS korumalı akış kaydedilemedi.'; }
+    };
     const tryNextBackup = () => (currentChannel && streamIndex + 1 < currentChannel.streams.length) ? (loadStream(currentChannel, streamIndex + 1), true) : false;
     function loadStream(ch, idx) {
       streamIndex = idx; const st = ch.streams[idx]; clearTimeout(failoverTimer); telemetryBadge.style.display = 'none';
       statusText.textContent = `#${ch.chno} ${ch.name} • ${idx + 1}/${ch.streams.length} (${st.source}${st.latency_ms ? ' • ' + st.latency_ms + 'ms' : ''})${st.direct_web ? '' : ' ⚠️ CORS'}`;
-      copyUrlBtn.style.display = extPlayerBtn.style.display = prevChBtn.style.display = nextChBtn.style.display = reloadStreamBtn.style.display = fsBtn.style.display = 'inline-block';
+      copyUrlBtn.style.display = extPlayerBtn.style.display = prevChBtn.style.display = nextChBtn.style.display = reloadStreamBtn.style.display = fsBtn.style.display = recBtn.style.display = 'inline-block';
       pipBtn.style.display = document.pictureInPictureEnabled ? 'inline-block' : 'none';
       extPlayerBtn.href = `intent:${st.url}#Intent;type=video/*;end`;
       if (ch.streams.length > 1) { streamSelect.style.display = 'inline-block'; streamSelect.innerHTML = ch.streams.map((s, i) => `<option value="${i}" ${i === idx ? 'selected' : ''}>Yedek ${i + 1} (${s.source})</option>`).join(''); } else streamSelect.style.display = 'none';
       if (hls) { hls.destroy(); hls = null; }
       failoverTimer = setTimeout(() => { if (video.readyState < 2) { if (tryNextBackup()) statusText.textContent += ' [ERR_TIMEOUT → Oto-geçiş]'; else statusText.textContent = `❌ ${ch.name} [ERR_TIMEOUT] — Yanıt vermedi.`; } }, 8000);
       if (Hls.isSupported() && (st.url.includes('.m3u8') || !st.url.match(/\.(mp4|mp3|aac)$/i))) {
-        hls = new Hls({ maxBufferLength: 20, enableWorker: true }); hls.loadSource(st.url); hls.attachMedia(video);
+        hls = new Hls({ maxBufferLength: bufSec, enableWorker: true }); hls.loadSource(st.url); hls.attachMedia(video);
         const updTel = () => { if (!hls) return; const lvl = hls.levels?.[hls.currentLevel]; const buf = video.buffered.length ? Math.max(0, Math.round(video.buffered.end(video.buffered.length - 1) - video.currentTime)) : 0; telemetryBadge.textContent = `${lvl?.height ? lvl.height + 'p' : 'HLS'} • Buf ${buf}s`; telemetryBadge.style.display = 'block'; };
         hls.on(Hls.Events.LEVEL_SWITCHED, updTel); hls.on(Hls.Events.FRAG_BUFFERED, updTel);
         hls.on(Hls.Events.MANIFEST_PARSED, () => { clearTimeout(failoverTimer); video.play().catch(() => {}); });
@@ -332,6 +375,8 @@
           if (activeGroup !== 'ALL' && ch.group !== activeGroup) return false;
           if (activeMode === 'web' && !ch.direct_web) return false;
           if (activeMode === 'epg' && !getChannelEpg(ch.tvg_id)) return false;
+          if (activeMode === 'tv' && ch.group === 'Radyo') return false;
+          if (activeMode === 'radio' && ch.group !== 'Radyo') return false;
           if (activeMode === 'fav' && !favs.has(ch.name)) return false;
           if (q) { const epg = getChannelEpg(ch.tvg_id); if (!ch.name.toLowerCase().includes(q) && !ch.group.toLowerCase().includes(q) && String(ch.chno) !== q && !(epg && epg.now.t.toLowerCase().includes(q))) return false; }
           return true;
