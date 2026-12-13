@@ -139,7 +139,7 @@
   <script>
     let allChannels = [], filteredList = [], renderOffset = 0, epgData = {}, editMode = false, osdTimer = null, stallTimer = null, numBuf = '', numTimer = null;
     let activeCountry = 'ALL', activeGroup = 'ALL', activeMode = 'ALL', currentChannel = null, streamIndex = 0, hls = null;
-    const CHUNK_SIZE = 60, FLAGS = { TR: '🇹🇷', FI: '🇫🇮', IT: '🇮🇹', ES: '🇪🇸' };
+    const CHUNK_SIZE = 60, FLAGS = { TR: '🇹🇷', FI: '🇫🇮', US: '🇺🇸', UK: '🇬🇧', DE: '🇩🇪', FR: '🇫🇷', GLB: '🌐' };
     const favs = new Set(JSON.parse(localStorage.getItem('cp_favs') || '[]')), hiddenSet = new Set(JSON.parse(localStorage.getItem('cp_hidden') || '[]'));
     let recents = JSON.parse(localStorage.getItem('cp_recent') || '[]');
     const video = document.getElementById('video'), statusText = document.getElementById('statusText'), telemetryBadge = document.getElementById('telemetryBadge'), qualitySelect = document.getElementById('qualitySelect'), pipBtn = document.getElementById('pipBtn'), switchBtn = document.getElementById('switchBtn'), copyBtn = document.getElementById('copyBtn'), extBtn = document.getElementById('extBtn'), prevChBtn = document.getElementById('prevChBtn'), nextChBtn = document.getElementById('nextChBtn');

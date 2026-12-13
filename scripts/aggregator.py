@@ -14,16 +14,15 @@ SOURCES = [
     {"name": "Free-TV TR", "country": "TR", "url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_turkey.m3u8"},
     {"name": "IPTV-Org FI", "country": "FI", "url": "https://iptv-org.github.io/iptv/countries/fi.m3u"},
     {"name": "Free-TV FI", "country": "FI", "url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_finland.m3u8"},
-    {"name": "IPTV-Italia", "country": "IT", "url": "https://raw.githubusercontent.com/Tundrak/IPTV-Italia/main/iptvit-epg.m3u"},
-    {"name": "IPTV-Org ES", "country": "ES", "url": "https://iptv-org.github.io/iptv/countries/es.m3u"},
+    {"name": "IPTV-Org US", "country": "US", "url": "https://iptv-org.github.io/iptv/countries/us.m3u"},
+    {"name": "Free-TV US", "country": "US", "url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_usa.m3u8"},
     {"name": "IPTV-Org Global", "country": "GLB", "url": "https://iptv-org.github.io/iptv/index.m3u"}
 ]
 
 EPG_URLS = [
     "https://epgshare01.online/epgshare01/epg_ripper_TR1.xml.gz",
     "https://epgshare01.online/epgshare01/epg_ripper_FI1.xml.gz",
-    "https://epgshare01.online/epgshare01/epg_ripper_IT1.xml.gz",
-    "https://epgshare01.online/epgshare01/epg_ripper_ES1.xml.gz"
+    "https://epgshare01.online/epgshare01/epg_ripper_US1.xml.gz"
 ]
 
 CHANNEL_ALIASES = {
@@ -246,6 +245,7 @@ def main():
         "web": open("dist/web_only.m3u8", "w", encoding="utf-8"),
         "TR": open("dist/tr.m3u8", "w", encoding="utf-8"),
         "FI": open("dist/fi.m3u8", "w", encoding="utf-8"),
+        "US": open("dist/us.m3u8", "w", encoding="utf-8"),
         "sports": open("dist/sports.m3u8", "w", encoding="utf-8"),
         "news": open("dist/news.m3u8", "w", encoding="utf-8")
     }
@@ -269,6 +269,7 @@ def main():
         {"id": "web", "title": "Web / Tarayıcı Uyumlu", "path": "dist/web_only.m3u8", "count": counts["web"]},
         {"id": "tr", "title": "🇹🇷 Türkiye Kanalları", "path": "dist/tr.m3u8", "count": counts["TR"]},
         {"id": "fi", "title": "🇫🇮 Finlandiya Kanalları", "path": "dist/fi.m3u8", "count": counts["FI"]},
+        {"id": "us", "title": "🇺🇸 ABD (USA) Kanalları", "path": "dist/us.m3u8", "count": counts["US"]},
         {"id": "sports", "title": "⚽ Spor Kanalları", "path": "dist/sports.m3u8", "count": counts["sports"]},
         {"id": "news", "title": "📰 Haber Kanalları", "path": "dist/news.m3u8", "count": counts["news"]}
     ]
