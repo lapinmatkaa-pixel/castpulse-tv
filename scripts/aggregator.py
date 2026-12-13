@@ -239,7 +239,12 @@ def validate_stream(ch):
                 sub_url = sub if sub.startswith("http") else requests.compat.urljoin(r.url, sub)
                 r2 = requests.get(sub_url, headers=req_headers, timeout=4, stream=True)
                 if r2.status_code not in (200, 206): return None
+                c2 = next(r2.iter_content(chunk_size=1024), b"").decode("utf-8", errors="ignore")
                 r2.close()
+                if "#EXTINF" not in c2 and not any(ext in c2.lower() for ext in [".ts", ".m4s", ".mp4", ".aac"]): return None
+        elif is_hls and "#EXTINF" not in chunk and not any(ext in chunk.lower() for ext in [".ts", ".m4s", ".mp4", ".aac"]):
+            return None
+        ch["final_url"] = r.url
         ch["latency_ms"] = int((time.monotonic() - t0) * 1000)
         ch["direct_web"] = (cors == "*" or "http" in cors) and not bool(ch.get("headers"))
         return ch
@@ -300,6 +305,22 @@ def main():
         for fut in as_completed(futures):
             res = fut.result()
             if res: valid_channels.append(res)
+
+    seen_final, deduped_valid, src_stats = set(), [], {}
+    for ch in valid_channels:
+        s_name = ch.get("source", "Bilinmeyen")
+        st_rec = src_stats.setdefault(s_name, {"ok": 0, "latencies": []})
+        st_rec["ok"] += 1
+        st_rec["latencies"].append(ch.get("latency_ms", 999))
+        f_cu = canonical_url(ch.get("final_url") or ch["url"])
+        if f_cu not in seen_final:
+            seen_final.add(f_cu)
+            deduped_valid.append(ch)
+    valid_channels = deduped_valid
+
+    health_report = {s: {"ok": d["ok"], "avg_latency_ms": int(sum(d["latencies"]) / len(d["latencies"]))} for s, d in sorted(src_stats.items(), key=lambda x: -x[1]["ok"])}
+    with open("dist/health.json", "w", encoding="utf-8") as hf:
+        json.dump({"updated_at": datetime.now(timezone.utc).isoformat(), "sources": health_report}, hf, ensure_ascii=False, indent=2)
 
     for ch in valid_channels:
         meta = org_ch_map.get(ch.get("tvg_id", "").lower())

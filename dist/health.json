@@ -1,0 +1,41 @@
+{
+  "updated_at": "2026-12-13T15:51:54.731537+00:00",
+  "sources": {
+    "IPTV-Org Global": {
+      "ok": 5904,
+      "avg_latency_ms": 2417
+    },
+    "IPTV-Org US": {
+      "ok": 880,
+      "avg_latency_ms": 2625
+    },
+    "turkiye-iptv-m3u-m3u8/kanallar.m3u": {
+      "ok": 204,
+      "avg_latency_ms": 4754
+    },
+    "turkiye-iptv-m3u-m3u8/channels.json": {
+      "ok": 166,
+      "avg_latency_ms": 2850
+    },
+    "IPTV-Org TR": {
+      "ok": 39,
+      "avg_latency_ms": 5527
+    },
+    "Free-TV FI": {
+      "ok": 21,
+      "avg_latency_ms": 3642
+    },
+    "IPTV-Org FI": {
+      "ok": 15,
+      "avg_latency_ms": 3543
+    },
+    "Free-TV US": {
+      "ok": 11,
+      "avg_latency_ms": 2024
+    },
+    "Free-TV TR": {
+      "ok": 3,
+      "avg_latency_ms": 5435
+    }
+  }
+}
