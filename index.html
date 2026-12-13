@@ -128,6 +128,8 @@
           <button class="btn" id="bufBtn" title="Tampon Süresi">Buf:20s</button>
           <button class="btn" id="pipBtn" style="display:none;">PiP</button>
           <select class="btn" id="streamSelect" style="display:none;"></select>
+          <select class="btn" id="audioTrackSelect" style="display:none;" title="Ses Dili"></select>
+          <select class="btn" id="subTrackSelect" style="display:none;" title="Altyazı"></select>
           <button class="btn" id="copyUrlBtn" style="display:none;">Kopyala</button>
           <a class="btn" id="extPlayerBtn" style="display:none;" href="#">Harici</a>
         </div>
@@ -238,6 +240,24 @@
       const epg = getChannelEpg(currentChannel.tvg_id);
       document.getElementById('rdsSub').textContent = epg ? `▶ ${epg.now.t}` : `${currentChannel.country} • Canlı Radyo Yayını`;
     }
+        function updateMediaSession(ch) {
+      if (!('mediaSession' in navigator) || !ch) return;
+      const epg = getChannelEpg(ch.tvg_id);
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: `#${ch.chno} ${ch.name}`,
+        artist: epg ? epg.now.t : `${ch.country} • ${ch.group}`,
+        album: 'CastPulse TV',
+        artwork: ch.logo ? [{ src: ch.logo, sizes: '256x256', type: 'image/png' }] : []
+      });
+      navigator.mediaSession.setActionHandler('previoustrack', () => zapChannel(-1));
+      navigator.mediaSession.setActionHandler('nexttrack', () => zapChannel(1));
+      navigator.mediaSession.setActionHandler('play', () => video.play().catch(() => {}));
+      navigator.mediaSession.setActionHandler('pause', () => video.pause());
+    }
+
+    const audioSel = document.getElementById('audioTrackSelect'), subSel = document.getElementById('subTrackSelect');
+    audioSel.onchange = e => { if (hls) hls.audioTrack = parseInt(e.target.value, 10); };
+    subSel.onchange = e => { if (hls) hls.subtitleTrack = parseInt(e.target.value, 10); };
     function showOsd() {
       if (!currentChannel) return;
       const osd = document.getElementById('osdOverlay'), info = getChannelEpg(currentChannel.tvg_id);
@@ -313,7 +333,7 @@
     };
     const tryNextBackup = () => (currentChannel && streamIndex + 1 < currentChannel.streams.length) ? (loadStream(currentChannel, streamIndex + 1), true) : false;
     function loadStream(ch, idx) {
-      streamIndex = idx; const st = ch.streams[idx]; clearTimeout(failoverTimer); telemetryBadge.style.display = 'none';
+      streamIndex = idx; const st = ch.streams[idx]; clearTimeout(failoverTimer); telemetryBadge.style.display = 'none'; audioSel.style.display = 'none'; subSel.style.display = 'none';
       statusText.textContent = `#${ch.chno} ${ch.name} • ${idx + 1}/${ch.streams.length} (${st.source}${st.latency_ms ? ' • ' + st.latency_ms + 'ms' : ''})${st.direct_web ? '' : ' ⚠️ CORS'}`;
       copyUrlBtn.style.display = extPlayerBtn.style.display = prevChBtn.style.display = nextChBtn.style.display = reloadStreamBtn.style.display = fsBtn.style.display = recBtn.style.display = 'inline-block';
       pipBtn.style.display = document.pictureInPictureEnabled ? 'inline-block' : 'none';
@@ -322,9 +342,21 @@
       if (hls) { hls.destroy(); hls = null; }
       failoverTimer = setTimeout(() => { if (video.readyState < 2) { if (tryNextBackup()) statusText.textContent += ' [ERR_TIMEOUT → Oto-geçiş]'; else statusText.textContent = `❌ ${ch.name} [ERR_TIMEOUT] — Yanıt vermedi.`; } }, 8000);
       if (Hls.isSupported() && (st.url.includes('.m3u8') || !st.url.match(/\.(mp4|mp3|aac)$/i))) {
-        hls = new Hls({ maxBufferLength: bufSec, enableWorker: true }); hls.loadSource(st.url); hls.attachMedia(video);
+        hls = new Hls({ maxBufferLength: bufSec, enableWorker: true, fragLoadingMaxRetry: 4, levelLoadingMaxRetry: 4, manifestLoadingMaxRetry: 3 }); hls.loadSource(st.url); hls.attachMedia(video);
         const updTel = () => { if (!hls) return; const lvl = hls.levels?.[hls.currentLevel]; const buf = video.buffered.length ? Math.max(0, Math.round(video.buffered.end(video.buffered.length - 1) - video.currentTime)) : 0; telemetryBadge.textContent = `${lvl?.height ? lvl.height + 'p' : 'HLS'} • Buf ${buf}s`; telemetryBadge.style.display = 'block'; };
         hls.on(Hls.Events.LEVEL_SWITCHED, updTel); hls.on(Hls.Events.FRAG_BUFFERED, updTel);
+                hls.on(Hls.Events.AUDIO_TRACKS_UPDATED, (_, d) => {
+          if (d.audioTracks && d.audioTracks.length > 1) {
+            audioSel.style.display = 'inline-block';
+            audioSel.innerHTML = d.audioTracks.map((tr, i) => `<option value="${i}">🔊 ${tr.name || tr.lang || 'Ses ' + (i + 1)}</option>`).join('');
+          }
+        });
+        hls.on(Hls.Events.SUBTITLE_TRACKS_UPDATED, (_, d) => {
+          if (d.subtitleTracks && d.subtitleTracks.length > 0) {
+            subSel.style.display = 'inline-block';
+            subSel.innerHTML = '<option value="-1">CC: Kapalı</option>' + d.subtitleTracks.map((tr, i) => `<option value="${i}">CC: ${tr.name || tr.lang || i + 1}</option>`).join('');
+          }
+        });
         hls.on(Hls.Events.MANIFEST_PARSED, () => { clearTimeout(failoverTimer); video.play().catch(() => {}); });
         hls.on(Hls.Events.ERROR, (_, d) => { if (d.fatal) { clearTimeout(failoverTimer); const errCode = d.type === Hls.ErrorTypes.NETWORK_ERROR ? 'ERR_NETWORK' : (d.type === Hls.ErrorTypes.MEDIA_ERROR ? 'ERR_CODEC' : 'ERR_STREAM'); if (!tryNextBackup()) statusText.textContent = `❌ ${ch.name} [${errCode}] — Harici deneyin.`; } });
       } else { video.src = st.url; video.onloadeddata = () => clearTimeout(failoverTimer); video.play().catch(() => {}); }
@@ -332,7 +364,7 @@
     function playChannel(ch) {
       currentChannel = ch; streamIndex = 0; try { history.replaceState(null, '', `?ch=${ch.chno}`); } catch (e) {}
       recents = [ch.name, ...recents.filter(x => x !== ch.name)].slice(0, 6); localStorage.setItem('cp_recents', JSON.stringify(recents));
-      renderRecents(); loadStream(ch, 0); updatePlayerEpg(); updateRdsCard(); refreshCastDrawer(); cycleAmbient(); showOsd(); renderGrid(true);
+      renderRecents(); loadStream(ch, 0); updatePlayerEpg(); updateRdsCard(); updateMediaSession(ch); refreshCastDrawer(); cycleAmbient(); showOsd(); renderGrid(true);
     }
     function zapChannel(d) { if (!filteredList.length) return; const i = currentChannel ? filteredList.findIndex(c => c.name === currentChannel.name) : -1; playChannel(filteredList[i === -1 ? 0 : (i + d + filteredList.length) % filteredList.length]); }
     prevChBtn.onclick = () => zapChannel(-1); nextChBtn.onclick = () => zapChannel(1);
