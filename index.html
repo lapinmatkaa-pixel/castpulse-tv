@@ -10,60 +10,68 @@
     :root[data-theme="light"] { --bg:#f6f8fa; --surface:#fff; --border:#d0d7de; --text:#1f2328; --muted:#656d76; --accent:#0969da; --accent-soft:rgba(9,105,218,.1); --ok:#1a7f37; --warn:#9a6700; }
     * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
     body { background:var(--bg); color:var(--text); display:flex; flex-direction:column; min-height:100vh; }
-    header { position:sticky; top:0; z-index:20; background:var(--surface); border-bottom:1px solid var(--border); padding:10px 14px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
-    .brand { font-weight:700; font-size:1.05rem; display:flex; align-items:center; gap:6px; }
-    .badge { font-size:.72rem; padding:2px 8px; border-radius:99px; background:var(--accent-soft); color:var(--accent); font-weight:600; }
-    .btn, select.btn { background:var(--bg); color:var(--text); border:1px solid var(--border); padding:5px 9px; border-radius:8px; font-size:.75rem; cursor:pointer; text-decoration:none; }
-    .player-wrap { position:sticky; top:49px; z-index:15; background:#000; width:100%; aspect-ratio:16/9; max-height:38vh; display:flex; align-items:center; justify-content:center; border-bottom:1px solid var(--border); }
+    header { position:sticky; top:0; z-index:20; background:var(--surface); border-bottom:1px solid var(--border); padding:9px 12px; display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; }
+    .brand { font-weight:700; font-size:1rem; display:flex; align-items:center; gap:6px; }
+    .badge { font-size:.7rem; padding:2px 7px; border-radius:99px; background:var(--accent-soft); color:var(--accent); font-weight:600; }
+    .btn, select.btn { background:var(--bg); color:var(--text); border:1px solid var(--border); padding:5px 8px; border-radius:8px; font-size:.73rem; cursor:pointer; text-decoration:none; }
+    .btn:active { opacity:.75; }
+    .player-wrap { position:sticky; top:46px; z-index:15; background:#000; width:100%; aspect-ratio:16/9; max-height:36vh; display:flex; align-items:center; justify-content:center; border-bottom:1px solid var(--border); }
     video { width:100%; height:100%; object-fit:contain; }
-    .now-playing { background:var(--surface); padding:8px 14px; border-bottom:1px solid var(--border); display:flex; flex-direction:column; gap:6px; font-size:.8rem; }
+    .now-playing { background:var(--surface); padding:8px 12px; border-bottom:1px solid var(--border); display:flex; flex-direction:column; gap:6px; font-size:.78rem; }
     .np-top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px; }
-    .player-tools { display:flex; gap:5px; align-items:center; flex-wrap:wrap; }
-    .epg-box { display:none; flex-direction:column; gap:4px; padding-top:4px; border-top:1px dashed var(--border); font-size:.76rem; }
+    .player-tools { display:flex; gap:4px; align-items:center; flex-wrap:wrap; }
+    .stats-badge { font-size:.68rem; color:var(--ok); background:rgba(63,185,80,.12); padding:2px 6px; border-radius:6px; display:none; }
+    .epg-box { display:none; flex-direction:column; gap:4px; padding-top:4px; border-top:1px dashed var(--border); font-size:.75rem; }
     .epg-box.show { display:flex; }
     .epg-row { display:flex; justify-content:space-between; gap:8px; }
     .epg-now { color:var(--text); font-weight:600; }
     .epg-next { color:var(--muted); }
     .prog-bar { width:100%; height:4px; background:var(--border); border-radius:99px; overflow:hidden; }
     .prog-fill { height:100%; background:var(--accent); width:0%; transition:width .4s; }
-    .controls { padding:10px 14px; display:flex; flex-direction:column; gap:8px; }
-    input[type="search"], input[type="url"] { flex:1; padding:9px 12px; border-radius:10px; border:1px solid var(--border); background:var(--surface); color:var(--text); font-size:.88rem; outline:none; }
-    .custom-box { display:none; background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px; gap:8px; flex-direction:column; }
-    .custom-box.open { display:flex; }
+    .controls { padding:10px 12px; display:flex; flex-direction:column; gap:8px; }
+    input[type="search"], input[type="url"] { flex:1; padding:8px 11px; border-radius:10px; border:1px solid var(--border); background:var(--surface); color:var(--text); font-size:.86rem; outline:none; }
+    .panel-box { display:none; background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px; gap:8px; flex-direction:column; font-size:.76rem; }
+    .panel-box.open { display:flex; }
     .pills { display:flex; gap:6px; overflow-x:auto; padding-bottom:2px; scrollbar-width:none; }
     .pills::-webkit-scrollbar { display:none; }
-    .pill { padding:5px 11px; border-radius:99px; border:1px solid var(--border); background:var(--surface); color:var(--muted); font-size:.75rem; white-space:nowrap; cursor:pointer; }
+    .pill { padding:5px 10px; border-radius:99px; border:1px solid var(--border); background:var(--surface); color:var(--muted); font-size:.74rem; white-space:nowrap; cursor:pointer; }
     .pill.active { background:var(--accent); color:#fff; border-color:var(--accent); font-weight:600; }
-    .recent-bar { display:none; align-items:center; gap:6px; overflow-x:auto; font-size:.74rem; color:var(--muted); }
+    .pill.hidden-tag { text-decoration:line-through; opacity:.55; }
+    .recent-bar { display:none; align-items:center; gap:6px; overflow-x:auto; font-size:.73rem; color:var(--muted); }
     .recent-bar.show { display:flex; }
-    .grid { padding:0 14px 24px; display:grid; grid-template-columns:repeat(auto-fill,minmax(155px,1fr)); gap:9px; }
-    .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:11px; display:flex; flex-direction:column; justify-content:space-between; gap:6px; cursor:pointer; }
+    .grid { padding:0 12px 24px; display:grid; grid-template-columns:repeat(auto-fill,minmax(152px,1fr)); gap:8px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:10px; display:flex; flex-direction:column; justify-content:space-between; gap:5px; cursor:pointer; }
     .card.active { border-color:var(--accent); background:var(--accent-soft); }
     .card-top { display:flex; align-items:center; justify-content:space-between; gap:6px; }
-    .logo { width:30px; height:30px; object-fit:contain; border-radius:6px; background:rgba(255,255,255,.06); padding:2px; }
+    .logo { width:28px; height:28px; object-fit:contain; border-radius:6px; background:rgba(255,255,255,.06); padding:2px; }
     .dot { width:8px; height:8px; border-radius:50%; }
     .dot.web { background:var(--ok); }
     .dot.ext { background:var(--warn); }
-    .ch-name { font-size:.85rem; font-weight:600; line-height:1.25; }
-    .ch-epg { font-size:.72rem; color:var(--accent); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-    .ch-meta { font-size:.7rem; color:var(--muted); display:flex; justify-content:space-between; }
+    .ch-name { font-size:.84rem; font-weight:600; line-height:1.25; }
+    .ch-epg { font-size:.71rem; color:var(--accent); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .ch-meta { font-size:.69rem; color:var(--muted); display:flex; justify-content:space-between; }
   </style>
 </head>
 <body>
   <header>
     <div class="brand">CastPulse TV <span class="badge" id="countBadge">0</span></div>
-    <div style="display:flex; gap:5px; align-items:center;">
-      <span id="updateTime" style="font-size:.7rem; color:var(--muted);"></span>
+    <div style="display:flex; gap:4px; align-items:center; flex-wrap:wrap;">
       <button class="btn" id="toggleCustomBtn">+ M3U</button>
-      <a href="dist/web_only.m3u8" download class="btn">Web M3U</a>
+      <button class="btn" id="toggleVisBtn">Ülke Gizle</button>
+      <button class="btn" id="exportFavBtn">Favori M3U</button>
       <button class="btn" id="themeBtn">Tema</button>
     </div>
   </header>
   <div class="player-wrap"><video id="video" controls playsinline></video></div>
   <div class="now-playing">
     <div class="np-top">
-      <span id="statusText" style="color:var(--muted);">Bir kanal seçin...</span>
+      <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+        <span id="statusText" style="color:var(--muted);">Bir kanal seçin...</span>
+        <span class="stats-badge" id="statsBadge"></span>
+      </div>
       <div class="player-tools">
+        <button class="btn" id="prevChBtn" style="display:none;">◀ Önceki</button>
+        <button class="btn" id="nextChBtn" style="display:none;">Sonraki ▶</button>
         <select class="btn" id="qualitySelect" style="display:none;"><option value="-1">Oto Kalite</option></select>
         <button class="btn" id="pipBtn" style="display:none;">PiP</button>
         <button class="btn" id="switchBtn" style="display:none;">Yedek</button>
@@ -78,9 +86,13 @@
     </div>
   </div>
   <div class="controls">
-    <div class="custom-box" id="customBox">
+    <div class="panel-box" id="customBox">
       <div style="display:flex; gap:6px;"><input type="url" id="customUrlInput" placeholder="Harici .m3u / .m3u8 URL..." /><button class="btn" id="loadUrlBtn">Ekle</button></div>
-      <div style="display:flex; justify-content:space-between; align-items:center; font-size:.75rem; color:var(--muted);"><span>Veya dosya seçin:</span><input type="file" id="m3uFileInput" accept=".m3u,.m3u8,.txt" style="font-size:.75rem;" /></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; color:var(--muted);"><span>Veya dosya seçin:</span><input type="file" id="m3uFileInput" accept=".m3u,.m3u8,.txt" /></div>
+    </div>
+    <div class="panel-box" id="visBox">
+      <div style="color:var(--muted);">Gizlemek istediğiniz ülkeleri işaretleyin:</div>
+      <div class="pills" id="visCountryPills"></div>
     </div>
     <div class="recent-bar" id="recentBar"></div>
     <div style="display:flex; gap:6px;"><input type="search" id="searchInput" placeholder="Kanal, program veya kategori ara..." /></div>
@@ -95,13 +107,15 @@
   </div>
   <div class="grid" id="channelGrid"></div>
   <script>
-    let allChannels = [], epgData = {}, activeCountry = 'ALL', activeGroup = 'ALL', activeMode = 'ALL', currentChannel = null, streamIndex = 0, hls = null;
+    let allChannels = [], visibleList = [], epgData = {}, activeCountry = 'ALL', activeGroup = 'ALL', activeMode = 'ALL', currentChannel = null, streamIndex = 0, hls = null;
     const favs = new Set(JSON.parse(localStorage.getItem('cp_favs') || '[]'));
+    const hiddenCountries = new Set(JSON.parse(localStorage.getItem('cp_hidden_countries') || '[]'));
     let recents = JSON.parse(localStorage.getItem('cp_recent') || '[]');
-    const video = document.getElementById('video'), statusText = document.getElementById('statusText'), qualitySelect = document.getElementById('qualitySelect'), pipBtn = document.getElementById('pipBtn'), switchBtn = document.getElementById('switchBtn'), copyBtn = document.getElementById('copyBtn'), extBtn = document.getElementById('extBtn');
+    const video = document.getElementById('video'), statusText = document.getElementById('statusText'), statsBadge = document.getElementById('statsBadge'), qualitySelect = document.getElementById('qualitySelect'), pipBtn = document.getElementById('pipBtn'), switchBtn = document.getElementById('switchBtn'), copyBtn = document.getElementById('copyBtn'), extBtn = document.getElementById('extBtn'), prevChBtn = document.getElementById('prevChBtn'), nextChBtn = document.getElementById('nextChBtn');
 
     document.getElementById('themeBtn').onclick = () => { const r = document.documentElement; r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark'; };
     document.getElementById('toggleCustomBtn').onclick = () => document.getElementById('customBox').classList.toggle('open');
+    document.getElementById('toggleVisBtn').onclick = () => document.getElementById('visBox').classList.toggle('open');
     pipBtn.onclick = async () => { try { document.pictureInPictureElement ? await document.exitPictureInPicture() : await video.requestPictureInPicture(); } catch (e) {} };
     qualitySelect.onchange = () => { if (hls) hls.currentLevel = parseInt(qualitySelect.value, 10); };
     document.querySelectorAll('#modePills .pill').forEach(btn => { btn.onclick = () => { document.querySelectorAll('#modePills .pill').forEach(b => b.classList.remove('active')); btn.classList.add('active'); activeMode = btn.dataset.mode; renderGrid(); }; });
@@ -109,16 +123,34 @@
     switchBtn.onclick = () => { if (currentChannel && currentChannel.streams.length > 1) { streamIndex = (streamIndex + 1) % currentChannel.streams.length; loadStream(currentChannel, streamIndex); } };
     copyBtn.onclick = () => { if (currentChannel) { navigator.clipboard.writeText(currentChannel.streams[streamIndex].url); copyBtn.textContent = 'Kopyalandı'; setTimeout(() => copyBtn.textContent = 'Kopyala', 1500); } };
 
+    function zapChannel(delta) {
+      if (!visibleList.length) return;
+      const idx = currentChannel ? visibleList.findIndex(c => c.name === currentChannel.name && c.country === currentChannel.country) : -1;
+      const nextIdx = idx === -1 ? 0 : (idx + delta + visibleList.length) % visibleList.length;
+      playChannel(visibleList[nextIdx]);
+    }
+    prevChBtn.onclick = () => zapChannel(-1);
+    nextChBtn.onclick = () => zapChannel(1);
+
+    document.getElementById('exportFavBtn').onclick = () => {
+      const favChannels = allChannels.filter(c => favs.has(c.name));
+      if (!favChannels.length) { statusText.textContent = 'İndirmek için önce kanallara ★ ile favori ekleyin.'; return; }
+      let m3u = '#EXTM3U\n';
+      favChannels.forEach(ch => {
+        m3u += `#EXTINF:-1 tvg-id="${ch.tvg_id}" tvg-logo="${ch.logo}" group-title="${ch.country} | ${ch.group}",${ch.name}\n${ch.streams[0].url}\n`;
+      });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([m3u], { type: 'application/x-mpegurl' }));
+      a.download = 'castpulse_favoriler.m3u8';
+      a.click();
+    };
+
     function fmtTime(ts) { return new Date(ts * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); }
     function getChannelEpg(tvgId) {
       if (!tvgId || !epgData[tvgId]) return null;
-      const now = Math.floor(Date.now() / 1000);
-      const list = epgData[tvgId];
+      const now = Math.floor(Date.now() / 1000), list = epgData[tvgId];
       const idx = list.findIndex(p => p.s <= now && p.e > now);
-      if (idx === -1) {
-        const upcoming = list.find(p => p.s > now);
-        return upcoming ? { now: null, next: upcoming } : null;
-      }
+      if (idx === -1) { const up = list.find(p => p.s > now); return up ? { now: null, next: up } : null; }
       return { now: list[idx], next: list[idx + 1] || null };
     }
 
@@ -141,7 +173,7 @@
       }
       document.getElementById('epgNextText').textContent = info.next ? `Sonraki (${fmtTime(info.next.s)}): ${info.next.t}` : '';
     }
-    setInterval(() => { updatePlayerEpg(); }, 30000);
+    setInterval(updatePlayerEpg, 30000);
 
     function parseClientM3U(text, label = 'Özel') {
       let meta = null, added = [];
@@ -184,6 +216,8 @@
     function loadStream(ch, idx) {
       const st = ch.streams[idx], total = ch.streams.length;
       statusText.textContent = `${ch.name} • ${idx + 1}/${total} (${st.source})`; statusText.style.color = 'var(--text)';
+      statsBadge.style.display = 'none';
+      prevChBtn.style.display = 'inline-block'; nextChBtn.style.display = 'inline-block';
       copyBtn.style.display = 'inline-block'; extBtn.style.display = 'inline-block'; extBtn.href = st.url;
       pipBtn.style.display = document.pictureInPictureEnabled ? 'inline-block' : 'none';
       switchBtn.style.display = total > 1 ? 'inline-block' : 'none';
@@ -199,6 +233,13 @@
           }
           video.play().catch(() => {});
         });
+        hls.on(Hls.Events.FRAG_LOADED, (_, data) => {
+          if (video.videoHeight) {
+            const mbps = data.frag?.stats?.bwEstimate ? ` • ${(data.frag.stats.bwEstimate / 1e6).toFixed(1)} Mbps` : '';
+            statsBadge.textContent = `${video.videoHeight}p${mbps}`;
+            statsBadge.style.display = 'inline-block';
+          }
+        });
         hls.on(Hls.Events.ERROR, (_, data) => {
           if (data.fatal) {
             if (idx + 1 < total) { streamIndex = idx + 1; loadStream(ch, streamIndex); }
@@ -210,15 +251,31 @@
 
     function toggleFav(e, name) { e.stopPropagation(); favs.has(name) ? favs.delete(name) : favs.add(name); localStorage.setItem('cp_favs', JSON.stringify([...favs])); renderGrid(); }
     function rebuildPills() {
-      const countries = ['ALL', ...new Set(allChannels.map(c => c.country))], cWrap = document.getElementById('countryPills'); cWrap.innerHTML = '';
+      const rawCountries = [...new Set(allChannels.map(c => c.country))];
+      const visWrap = document.getElementById('visCountryPills'); visWrap.innerHTML = '';
+      rawCountries.forEach(c => {
+        const b = document.createElement('button');
+        b.className = 'pill' + (hiddenCountries.has(c) ? ' hidden-tag' : ' active');
+        b.textContent = hiddenCountries.has(c) ? `${c} (Gizli)` : c;
+        b.onclick = () => {
+          hiddenCountries.has(c) ? hiddenCountries.delete(c) : hiddenCountries.add(c);
+          localStorage.setItem('cp_hidden_countries', JSON.stringify([...hiddenCountries]));
+          if (activeCountry === c && hiddenCountries.has(c)) activeCountry = 'ALL';
+          rebuildPills(); renderGrid();
+        };
+        visWrap.appendChild(b);
+      });
+
+      const countries = ['ALL', ...rawCountries.filter(c => !hiddenCountries.has(c))], cWrap = document.getElementById('countryPills'); cWrap.innerHTML = '';
       countries.forEach(c => { const b = document.createElement('button'); b.className = 'pill' + (activeCountry === c ? ' active' : ''); b.textContent = c === 'ALL' ? 'Tüm Ülkeler' : c; b.onclick = () => { activeCountry = c; rebuildPills(); renderGrid(); }; cWrap.appendChild(b); });
-      const groups = ['ALL', ...new Set(allChannels.map(c => c.group))], gWrap = document.getElementById('groupPills'); gWrap.innerHTML = '';
+      const groups = ['ALL', ...new Set(allChannels.filter(c => !hiddenCountries.has(c.country)).map(c => c.group))], gWrap = document.getElementById('groupPills'); gWrap.innerHTML = '';
       groups.forEach(g => { const b = document.createElement('button'); b.className = 'pill' + (activeGroup === g ? ' active' : ''); b.textContent = g === 'ALL' ? 'Tüm Kategoriler' : g; b.onclick = () => { activeGroup = g; rebuildPills(); renderGrid(); }; gWrap.appendChild(b); });
     }
 
     function renderGrid() {
       const q = document.getElementById('searchInput').value.toLowerCase().trim();
-      const filtered = allChannels.filter(ch => {
+      visibleList = allChannels.filter(ch => {
+        if (hiddenCountries.has(ch.country)) return false;
         const epg = getChannelEpg(ch.tvg_id);
         const progTitle = epg?.now?.t?.toLowerCase() || '';
         if (activeCountry !== 'ALL' && ch.country !== activeCountry) return false;
@@ -229,9 +286,9 @@
         if (q && !ch.name.toLowerCase().includes(q) && !ch.group.toLowerCase().includes(q) && !progTitle.includes(q)) return false;
         return true;
       });
-      document.getElementById('countBadge').textContent = filtered.length;
+      document.getElementById('countBadge').textContent = visibleList.length;
       const grid = document.getElementById('channelGrid'); grid.innerHTML = '';
-      filtered.forEach(ch => {
+      visibleList.forEach(ch => {
         const card = document.createElement('div'); card.className = 'card' + (currentChannel?.name === ch.name ? ' active' : ''); card.onclick = () => playChannel(ch);
         const isFav = favs.has(ch.name), stCount = ch.streams.length > 1 ? ` • ${ch.streams.length}x` : '';
         const epg = getChannelEpg(ch.tvg_id);
@@ -242,12 +299,11 @@
     }
 
     Promise.all([
-      fetch('dist/channels.json?v=' + Date.now(), {cache: 'no-store'}).then(r => r.json()),
-      fetch('dist/epg.json?v=' + Date.now(), {cache: 'no-store'}).then(r => r.json()).catch(() => ({}))
+      fetch('dist/channels.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.json()),
+      fetch('dist/epg.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).catch(() => ({}))
     ]).then(([data, epg]) => {
       allChannels = data.channels || [];
       epgData = epg || {};
-      if (data.updated_at) document.getElementById('updateTime').textContent = new Date(data.updated_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
       rebuildPills(); renderRecents(); renderGrid();
     }).catch(() => { statusText.textContent = 'Veri yüklenemedi.'; });
   </script>
