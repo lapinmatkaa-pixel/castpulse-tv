@@ -104,6 +104,32 @@ def load_iptv_org_meta():
         print(f"⚠️ iptv-org API meta uyarı: {e}")
     return ch_map, logo_map
 
+def is_ipv6_stream(url, raw_name=""):
+    u = url.lower()
+    return bool(re.match(r"^https?://\[", u)) or ("ipv6" in raw_name.lower()) or ("ipv6" in u)
+
+def parse_txt_channels(raw_text, source_meta):
+    channels, cur_grp = [], "Ulusal / Genel"
+    for line in raw_text.splitlines():
+        line = line.strip()
+        if not line: continue
+        if "#genre#" in line.lower():
+            cur_grp = normalize_group(line.split(",")[0].strip())
+            continue
+        if "," in line and "http" in line:
+            parts = line.split(",", 1)
+            raw_name, url = parts[0].strip(), parts[1].strip()
+            if not url.startswith("http") or not raw_name: continue
+            if any(b in raw_name.lower() for b in BLACKLIST_PATTERNS): continue
+            channels.append({
+                "name": normalize_name(raw_name) or raw_name,
+                "tvg_id": "", "logo": "", "group": cur_grp,
+                "res": 0, "geo_blocked": False, "ipv6": is_ipv6_stream(url, raw_name), "ipv6": is_ipv6_stream(url, raw_name),
+                "country": infer_country(source_meta["country"], raw_name, cur_grp, url),
+                "source": source_meta["name"], "url": url, "headers": {}, "kodiprops": []
+            })
+    return channels
+
 def parse_m3u(text, source_meta):
     channels, current_meta, vlc_opts, kodi_props = [], {}, {}, []
     for line in text.splitlines():
@@ -128,6 +154,7 @@ def parse_m3u(text, source_meta):
                 "group": normalize_group(grp_raw),
                 "res": int(res_m.group(1)) if res_m else 0,
                 "geo_blocked": ("[geo-blocked]" in raw_name.lower()),
+                "ipv6": is_ipv6_stream("", raw_name),
                 "country": infer_country(raw_c, raw_name, grp_raw, ""),
                 "source": source_meta["name"]
             }
@@ -141,6 +168,7 @@ def parse_m3u(text, source_meta):
                 elif "referrer" in k: vlc_opts["Referer"] = kv[1]
         elif line.startswith("http") and current_meta:
             current_meta["url"] = line
+            current_meta["ipv6"] = current_meta.get("ipv6", False) or is_ipv6_stream(line, current_meta["name"])
             current_meta["headers"] = vlc_opts.copy()
             current_meta["kodiprops"] = kodi_props.copy()
             channels.append(current_meta)
@@ -165,7 +193,7 @@ def parse_json_channels(raw_text, source_meta):
                 "tvg_id": (it.get("tvg_id") or it.get("epgId") or "").strip(),
                 "logo": (it.get("logo") or it.get("img") or it.get("image") or "").strip(),
                 "group": normalize_group(grp_raw),
-                "res": 0, "geo_blocked": False,
+                "res": 0, "geo_blocked": False, "ipv6": is_ipv6_stream(url, raw_name),
                 "country": infer_country(source_meta["country"], raw_name, grp_raw, url),
                 "source": source_meta["name"], "url": url, "headers": {}, "kodiprops": []
             })
@@ -184,7 +212,8 @@ def fetch_repo_sources(owner_repo, default_country="GLB"):
             branch = "main" if "/main?" in r.url else "master"
             for item in r.json().get("tree", []):
                 path = item.get("path", "")
-                if item.get("type") == "blob" and path.lower().endswith((".m3u", ".m3u8", ".json")):
+                if item.get("type") == "blob" and path.lower().endswith((".m3u", ".m3u8", ".json", ".txt")):
+                    if "ipv6" in path.lower() or "readme" in path.lower(): continue
                     if "/." in path or path.startswith(".") or path.lower().endswith(skip_json): continue
                     urls.append({"name": f"{owner_repo.split('/')[-1]}/{path}", "country": default_country, "url": f"https://raw.githubusercontent.com/{owner_repo}/{branch}/{path}"})
     except Exception as e:
@@ -247,14 +276,15 @@ def main():
     os.makedirs("dist", exist_ok=True)
     uptime_hist = load_uptime_history()
     org_ch_map, org_logo_map = load_iptv_org_meta()
-    all_sources = fetch_repo_sources("tufanarel/knl", "TR") + fetch_repo_sources("YosemiteSam6/turkiye-iptv-m3u-m3u8", "TR") + list(SOURCES) + fetch_repo_sources("kegino/iptv-trimestral", "GLB")
+    all_sources = fetch_repo_sources("tufanarel/knl", "TR") + fetch_repo_sources("YosemiteSam6/turkiye-iptv-m3u-m3u8", "TR") + list(SOURCES) + fetch_repo_sources("kegino/iptv-trimestral", "GLB") + fetch_repo_sources("HerbertHe/iptv-sources", "GLB")
     raw_channels, seen_urls = [], set()
     for src in all_sources:
         try:
             print(f"📥 İndiriliyor: {src['name']}...")
             resp = requests.get(src["url"], headers=HEADERS, timeout=15)
             if resp.status_code == 200:
-                parsed = parse_json_channels(resp.text, src) if src["url"].lower().endswith(".json") else parse_m3u(resp.text, src)
+                u_low = src["url"].lower()
+                parsed = parse_json_channels(resp.text, src) if u_low.endswith(".json") else (parse_txt_channels(resp.text, src) if u_low.endswith(".txt") else parse_m3u(resp.text, src))
                 for ch in parsed:
                     cu = canonical_url(ch["url"])
                     if cu not in seen_urls:
@@ -288,7 +318,7 @@ def main():
             if not grouped[key]["logo"] and st["logo"]: grouped[key]["logo"] = st["logo"]
             if not grouped[key]["tvg_id"] and st["tvg_id"]: grouped[key]["tvg_id"] = st["tvg_id"]
             if st["direct_web"]: grouped[key]["direct_web"] = True
-        grouped[key]["streams"].append({"url": st["url"], "direct_web": st["direct_web"], "latency_ms": st.get("latency_ms", 999), "res": st.get("res", 0), "geo_blocked": st.get("geo_blocked", False), "uptime_hits": uptime_hist.get(canonical_url(st["url"]), 1), "source": st["source"], "headers": st.get("headers", {}), "kodiprops": st.get("kodiprops", [])})
+        grouped[key]["streams"].append({"url": st["url"], "direct_web": st["direct_web"], "latency_ms": st.get("latency_ms", 999), "res": st.get("res", 0), "geo_blocked": st.get("geo_blocked", False), "ipv6": st.get("ipv6", False), "uptime_hits": uptime_hist.get(canonical_url(st["url"]), 1), "source": st["source"], "headers": st.get("headers", {}), "kodiprops": st.get("kodiprops", [])})
 
     final_channels = list(grouped.values())
     COUNTRY_PRIO = {"TR": 0, "FI": 1, "US": 2}
@@ -297,7 +327,7 @@ def main():
 
     for idx, ch in enumerate(final_channels, 1):
         ch["chno"] = idx
-        ch["streams"].sort(key=lambda x: (not x["direct_web"], x.get("geo_blocked", False), -x.get("res", 0), -x.get("uptime_hits", 1), x.get("latency_ms", 999)))
+        ch["streams"].sort(key=lambda x: (not x["direct_web"], x.get("ipv6", False), x.get("geo_blocked", False), -x.get("res", 0), -x.get("uptime_hits", 1), x.get("latency_ms", 999)))
 
     epg_data = fetch_epg({c["tvg_id"] for c in final_channels if c["tvg_id"]})
     with open("dist/epg.json", "w", encoding="utf-8") as ef: json.dump(epg_data, ef, ensure_ascii=False)

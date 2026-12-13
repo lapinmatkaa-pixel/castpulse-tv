@@ -467,7 +467,7 @@
       slice.forEach(ch => {
         const isHidden = hiddenSet.has(ch.name), card = document.createElement('div');
         card.className = 'card' + (currentChannel?.name === ch.name ? ' active' : '') + (isHidden ? ' hidden-ch' : ''); card.onclick = () => playChannel(ch);
-        const isFav = favs.has(ch.name), topRes = ch.streams[0]?.res ? ` • ${ch.streams[0].res}p` : '', stCount = ch.streams.length > 1 ? ` • ${ch.streams.length}x` : '', epg = getChannelEpg(ch.tvg_id);
+        const isFav = favs.has(ch.name), topRes = (ch.streams[0]?.res ? ` • ${ch.streams[0].res}p` : '') + (ch.streams[0]?.ipv6 ? ' • IPv6' : ''), stCount = ch.streams.length > 1 ? ` • ${ch.streams.length}x` : '', epg = getChannelEpg(ch.tvg_id);
         const epgHtml = epg?.now ? `<div class="ch-epg">▶ ${epg.now.t}</div>` : (epg?.next ? `<div class="ch-epg" style="color:var(--muted);">⏭ ${epg.next.t}</div>` : '');
         const safeName = ch.name.replace(/'/g, "\\'");
         const actionBtn = editMode ? `<span onclick="toggleHide(event,'${safeName}')" style="font-size:.75rem;color:var(--danger);font-weight:700;">${isHidden ? 'Göster' : 'Gizle'}</span>` : `<span onclick="toggleFav(event,'${safeName}')" style="font-size:1rem;color:${isFav ? '#f1c40f' : 'var(--muted)'};">★</span>`;
