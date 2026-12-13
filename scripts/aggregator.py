@@ -189,16 +189,53 @@ def build_epg_json(channels):
         json.dump(epg_map, ef, ensure_ascii=False, separators=(",", ":"))
     print(f"📺 EPG tamamlandı: {len(epg_map)} kanal için program rehberi yazıldı.")
 
+def fetch_repo_m3us(owner_repo):
+    urls = []
+    try:
+        api = f"https://api.github.com/repos/{owner_repo}/git/trees/main?recursive=1"
+        r = requests.get(api, headers=HEADERS, timeout=10)
+        if r.status_code != 200:
+            r = requests.get(api.replace("/main?", "/master?"), headers=HEADERS, timeout=10)
+        if r.status_code == 200:
+            branch = "main" if "/main?" in r.url else "master"
+            for item in r.json().get("tree", []):
+                path = item.get("path", "")
+                if item.get("type") == "blob" and path.lower().endswith((".m3u", ".m3u8")):
+                    urls.append({"name": f"Trimestral/{path}", "country": "GLB", "url": f"https://raw.githubusercontent.com/{owner_repo}/{branch}/{path}"})
+    except Exception as e:
+        print(f"⚠️ Repo tarama hatası ({owner_repo}): {e}")
+    return urls
+
+def canonical_url(u):
+    return re.sub(r"^http://", "https://", u.strip()).rstrip("/")
+
+def load_uptime_history():
+    hist = {}
+    try:
+        with open("dist/channels.json", "r", encoding="utf-8") as f:
+            old = json.load(f)
+            for ch in old.get("channels", []):
+                for st in ch.get("streams", []):
+                    cu = canonical_url(st.get("url", ""))
+                    if cu:
+                        hist[cu] = st.get("uptime_hits", 1) + 1
+    except Exception:
+        pass
+    return hist
+
 def main():
+    uptime_hist = load_uptime_history()
+    all_sources = list(SOURCES) + fetch_repo_m3us("kegino/iptv-trimestral")
     raw_channels, seen_urls = [], set()
-    for src in SOURCES:
+    for src in all_sources:
         print(f"📥 İndiriliyor: {src['name']}...")
         try:
             resp = requests.get(src["url"], headers=HEADERS, timeout=15)
             if resp.status_code == 200:
                 for ch in parse_m3u(resp.text, src):
-                    if ch["url"] not in seen_urls:
-                        seen_urls.add(ch["url"])
+                    cu = canonical_url(ch["url"])
+                    if cu not in seen_urls:
+                        seen_urls.add(cu)
                         raw_channels.append(ch)
         except Exception as e:
             print(f"⚠️ Kaynak hatası ({src['name']}): {e}")
@@ -215,11 +252,11 @@ def main():
         if key not in grouped:
             grouped[key] = {"name": st["name"], "country": st["country"], "group": st["group"], "logo": st["logo"], "tvg_id": st["tvg_id"], "streams": []}
         if not grouped[key]["logo"] and st["logo"]: grouped[key]["logo"] = st["logo"]
-        grouped[key]["streams"].append({"url": st["url"], "direct_web": st["direct_web"], "latency_ms": st.get("latency_ms", 999), "source": st["source"], "headers": st["headers"], "kodiprops": st.get("kodiprops", [])})
+        grouped[key]["streams"].append({"url": st["url"], "direct_web": st["direct_web"], "latency_ms": st.get("latency_ms", 999), "uptime_hits": uptime_hist.get(canonical_url(st["url"]), 1), "source": st["source"], "headers": st["headers"], "kodiprops": st.get("kodiprops", [])})
 
     final_channels = []
     for ch in grouped.values():
-        ch["streams"].sort(key=lambda x: (not x["direct_web"], x.get("latency_ms", 999)))
+        ch["streams"].sort(key=lambda x: (not x["direct_web"], -x.get("uptime_hits", 1), x.get("latency_ms", 999)))
         ch["direct_web"] = any(s["direct_web"] for s in ch["streams"])
         final_channels.append(ch)
     final_channels.sort(key=lambda x: (x["country"], x["name"]))

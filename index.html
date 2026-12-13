@@ -279,7 +279,7 @@
           if (data.levels && data.levels.length > 1) { data.levels.forEach((lvl, i) => { const opt = document.createElement('option'); opt.value = i; opt.textContent = lvl.height ? `${lvl.height}p` : `Seviye ${i + 1}`; qualitySelect.appendChild(opt); }); qualitySelect.style.display = 'inline-block'; }
           video.play().catch(() => {});
         });
-        hls.on(Hls.Events.LEVEL_SWITCHED, (_, data) => { const lvl = hls.levels[data.level]; if (lvl) { telemetryBadge.textContent = `${lvl.height ? lvl.height + 'p' : 'HLS'}${lvl.bitrate ? ' • ' + (lvl.bitrate / 1e6).toFixed(1) + ' Mbps' : ''}`; telemetryBadge.style.display = 'block'; } });
+        const updateTelemetry = () => { if (!hls) return; const lvl = hls.levels?.[hls.currentLevel]; let buf = 0; if (video.buffered.length) buf = Math.max(0, Math.round(video.buffered.end(video.buffered.length - 1) - video.currentTime)); const res = lvl?.height ? lvl.height + 'p' : 'HLS'; const mbps = lvl?.bitrate ? ' • ' + (lvl.bitrate / 1e6).toFixed(1) + ' Mbps' : ''; telemetryBadge.textContent = `${res}${mbps} • Buf ${buf}s`; telemetryBadge.style.display = 'block'; }; hls.on(Hls.Events.LEVEL_SWITCHED, updateTelemetry); hls.on(Hls.Events.FRAG_BUFFERED, updateTelemetry);
         hls.on(Hls.Events.ERROR, (_, data) => { if (data.fatal) { if (idx + 1 < total) { streamIndex = idx + 1; loadStream(ch, streamIndex); } else { statusText.textContent = `${ch.name} (CORS engeli — Harici Aç veya Kopyala)`; statusText.style.color = 'var(--warn)'; } } });
       } else if (video.canPlayType('application/vnd.apple.mpegurl')) { video.src = st.url; video.play().catch(() => {}); }
     }
