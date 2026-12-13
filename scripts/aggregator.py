@@ -1,3 +1,4 @@
+import time
 import re
 import json
 import gzip
@@ -105,6 +106,7 @@ def validate_stream(ch):
     if "http-user-agent" in ch["headers"]: req_headers["User-Agent"] = ch["headers"]["http-user-agent"]
     if "http-referrer" in ch["headers"]: req_headers["Referer"] = ch["headers"]["http-referrer"]
     try:
+        t0 = time.monotonic()
         r = requests.get(ch["url"], headers=req_headers, timeout=6, stream=True, allow_redirects=True)
         if r.status_code != 200: return None
         chunk = next(r.iter_content(chunk_size=1024), b"").decode("utf-8", errors="ignore")
@@ -121,6 +123,7 @@ def validate_stream(ch):
                 ok = sub_r.status_code == 200
                 sub_r.close()
                 if not ok: return None
+        ch["latency_ms"] = int((time.monotonic() - t0) * 1000)
         ch["direct_web"] = (cors == "*" or "http" in cors) and not bool(ch["headers"])
         return ch
     except Exception:
@@ -206,11 +209,11 @@ def main():
         if key not in grouped:
             grouped[key] = {"name": st["name"], "country": st["country"], "group": st["group"], "logo": st["logo"], "tvg_id": st["tvg_id"], "streams": []}
         if not grouped[key]["logo"] and st["logo"]: grouped[key]["logo"] = st["logo"]
-        grouped[key]["streams"].append({"url": st["url"], "direct_web": st["direct_web"], "source": st["source"], "headers": st["headers"]})
+        grouped[key]["streams"].append({"url": st["url"], "direct_web": st["direct_web"], "latency_ms": st.get("latency_ms", 999), "source": st["source"], "headers": st["headers"]})
 
     final_channels = []
     for ch in grouped.values():
-        ch["streams"].sort(key=lambda x: (not x["direct_web"], x["source"]))
+        ch["streams"].sort(key=lambda x: (not x["direct_web"], x.get("latency_ms", 999)))
         ch["direct_web"] = any(s["direct_web"] for s in ch["streams"])
         final_channels.append(ch)
     final_channels.sort(key=lambda x: (x["country"], x["name"]))

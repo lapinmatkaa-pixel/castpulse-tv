@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-13T12:14:02.958679+00:00",
-  "total_channels": 404,
-  "total_streams": 414,
+  "updated_at": "2026-12-13T12:21:15.138305+00:00",
+  "total_channels": 402,
+  "total_streams": 412,
   "stats": {
     "countries": {
       "ES": 241,
       "FI": 28,
-      "TR": 135
+      "TR": 133
     },
     "groups": {
-      "Ulusal / Genel": 296,
+      "Ulusal / Genel": 295,
       "Haber": 35,
       "Müzik": 23,
-      "Belgesel": 6,
+      "Belgesel": 7,
       "Çocuk": 14,
       "Sinema": 17,
-      "Spor": 13
+      "Spor": 11
     }
   },
   "epg_sources": [
@@ -35,6 +35,7 @@
         {
           "url": "https://liveingesta318.cdnmedia.tv/101weblive/smil:antequera.smil/playlist.m3u8",
           "direct_web": false,
+          "latency_ms": 453,
           "source": "IPTV-Org ES",
           "headers": {
             "http-referrer": "https://player.instantvideocloud.net/",
@@ -55,6 +56,7 @@
         {
           "url": "https://liveingesta318.cdnmedia.tv/101televisionlive/smil:malagaott.smil/playlist.m3u8",
           "direct_web": false,
+          "latency_ms": 480,
           "source": "IPTV-Org ES",
           "headers": {
             "http-referrer": "https://player.instantvideocloud.net/",
@@ -75,6 +77,7 @@
         {
           "url": "https://cloud.streamingconnect.tv/hls/12tv/12tv2.m3u8",
           "direct_web": false,
+          "latency_ms": 2158,
           "source": "IPTV-Org ES",
           "headers": {
             "http-referrer": "https://www.12tv.es/"
@@ -94,6 +97,7 @@
         {
           "url": "https://rtvelivestream.rtve.es/rtvesec/24h/24h_main_dvr.m3u8",
           "direct_web": true,
+          "latency_ms": 329,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -111,6 +115,7 @@
         {
           "url": "https://rtvelivestream.rtve.es/rtvesec/cat/24h_cat_main_dvr.m3u8",
           "direct_web": true,
+          "latency_ms": 561,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -128,6 +133,7 @@
         {
           "url": "https://streaming.28kanala.eus/hls/z.m3u8",
           "direct_web": true,
+          "latency_ms": 610,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -145,6 +151,7 @@
         {
           "url": "https://directes-tv-int.3catdirectes.cat/live-content/beauties-hls/master.m3u8",
           "direct_web": true,
+          "latency_ms": 589,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -162,6 +169,7 @@
         {
           "url": "https://fast-tailor.3catdirectes.cat/v1/channel/ccma-channel2/hls.m3u8",
           "direct_web": true,
+          "latency_ms": 321,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -179,6 +187,7 @@
         {
           "url": "https://directes-tv-int.3catdirectes.cat/live-origin/canal324-hls/master.m3u8",
           "direct_web": true,
+          "latency_ms": 427,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -196,6 +205,7 @@
         {
           "url": "https://especial7tv.gestec-video.com/hls/regional.m3u8",
           "direct_web": true,
+          "latency_ms": 307,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -213,6 +223,7 @@
         {
           "url": "https://streaming004.gestec-video.com/hls/7TVCORDOBA.m3u8",
           "direct_web": true,
+          "latency_ms": 304,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -230,6 +241,7 @@
         {
           "url": "https://streaming004.gestec-video.com/hls/7TVJAEN.m3u8",
           "direct_web": true,
+          "latency_ms": 268,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -247,6 +259,7 @@
         {
           "url": "https://streaming004.gestec-video.com/hls/7TVJEREZ.m3u8",
           "direct_web": true,
+          "latency_ms": 287,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -264,6 +277,7 @@
         {
           "url": "https://streaming004.gestec-video.com/hls/7TVMALAGA.m3u8",
           "direct_web": true,
+          "latency_ms": 272,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -281,6 +295,7 @@
         {
           "url": "https://especial7tv.gestec-video.com/hls/7TVSEVILLA.m3u8",
           "direct_web": true,
+          "latency_ms": 309,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -298,6 +313,7 @@
         {
           "url": "https://streaming005.gestec-video.com/hls/canal24.m3u8",
           "direct_web": false,
+          "latency_ms": 260,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -315,6 +331,7 @@
         {
           "url": "https://cloud.streamingconnect.tv/hls/anove/anove.m3u8",
           "direct_web": true,
+          "latency_ms": 259,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -332,6 +349,7 @@
         {
           "url": "https://fastly.live.brightcove.com/1846756479408303045/eu-central-1/6057955885001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoiZWFxNWh4LmVncmVzcy53YzQ3bTEiLCJhY2NvdW50X2lkIjoiNjA1Nzk1NTg4NTAwMSIsImVobiI6ImZhc3RseS5saXZlLmJyaWdodGNvdmUuY29tIiwiaXNzIjoiYmxpdmUtcGxheWJhY2stc291cmNlLWFwaSIsInN1YiI6InBhdGhtYXB0b2tlbiIsImF1ZCI6WyI2MDU3OTU1ODg1MDAxIl0sImp0aSI6IjE4NDY3NTY0Nzk0MDgzMDMwNDUifQ.o6wb_VA-TVxl3ERgr7FKLlaTjY7smErmsf73QAydySE/playlist-hls-dvr.m3u8",
           "direct_web": true,
+          "latency_ms": 398,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -349,6 +367,7 @@
         {
           "url": "https://streamtv.mediasector.es/hls/activatv/index.m3u8",
           "direct_web": true,
+          "latency_ms": 642,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -366,6 +385,7 @@
         {
           "url": "https://jmp2.uk/plu-67517fae5534bb0008187997.m3u8",
           "direct_web": true,
+          "latency_ms": 587,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -383,6 +403,7 @@
         {
           "url": "https://tv.mediacp.eu/hls/ahoratv/ahoratv.m3u8",
           "direct_web": true,
+          "latency_ms": 377,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -400,6 +421,7 @@
         {
           "url": "https://streaming01.gestec-video.com/hls/artequatreAlacanti.m3u8",
           "direct_web": false,
+          "latency_ms": 6285,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -417,6 +439,7 @@
         {
           "url": "http://217.182.77.27/live/alcarriatv-livestream.m3u8",
           "direct_web": true,
+          "latency_ms": 148,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -434,6 +457,7 @@
         {
           "url": "https://broadcast1.radioponiente.org/almeria24h_aac/index.m3u8",
           "direct_web": false,
+          "latency_ms": 919,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -451,6 +475,7 @@
         {
           "url": "https://jmp2.uk/plu-5f1acce7f17797000718f9be.m3u8",
           "direct_web": true,
+          "latency_ms": 486,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -468,6 +493,7 @@
         {
           "url": "https://janya-digimix.akamaized.net/vglive-sk-351398/spanish/ngrp:angelspanish_all/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 3047,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -485,6 +511,7 @@
         {
           "url": "http://138.59.177.78:9999/play/a08q/index.m3u8",
           "direct_web": true,
+          "latency_ms": 794,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -502,6 +529,7 @@
         {
           "url": "https://streamtv2.elitecomunicacion.cloud:3628/live/arabitv2025live.m3u8",
           "direct_web": true,
+          "latency_ms": 399,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -519,6 +547,7 @@
         {
           "url": "https://jmp2.uk/plu-5f984f4a09e92d0007d74647.m3u8",
           "direct_web": true,
+          "latency_ms": 521,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -536,6 +565,7 @@
         {
           "url": "https://live.atlanticotelevision.com/hls/hi/index.m3u8",
           "direct_web": true,
+          "latency_ms": 607,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -553,6 +583,7 @@
         {
           "url": "http://200.115.120.1:8000/play/ca020/index.m3u8",
           "direct_web": true,
+          "latency_ms": 797,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -570,6 +601,7 @@
         {
           "url": "https://amg00793-amg00793c40-rakuten-es-5444.playouts.now.amagi.tv/playlist.m3u8",
           "direct_web": false,
+          "latency_ms": 508,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -587,6 +619,7 @@
         {
           "url": "https://live1.ovalcast.com:3916/live/bcngospeltvlive.m3u8",
           "direct_web": true,
+          "latency_ms": 395,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -604,6 +637,7 @@
         {
           "url": "https://liveingesta318.cdnmedia.tv/badalonatvlive/smil:live.smil/playlist.m3u8",
           "direct_web": false,
+          "latency_ms": 406,
           "source": "IPTV-Org ES",
           "headers": {
             "http-user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/83.0.4103.97 Safari/537.36 CrKey/1.44.191160"
@@ -623,6 +657,7 @@
         {
           "url": "https://cdn.liveplustv.com/v1/live/btl-tv/master.m3u8",
           "direct_web": true,
+          "latency_ms": 812,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -640,6 +675,7 @@
         {
           "url": "https://cdnapisec.kaltura.com/p/2346171/sp/234617100/playManifest/entryId/1_vfibi2fe/protocol/https/format/applehttp/a.m3u8?referrer=aHR0cHM6Ly9iZXRldmUuY2F0",
           "direct_web": true,
+          "latency_ms": 517,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -657,6 +693,7 @@
         {
           "url": "https://jmp2.uk/plu-5f1aca0b4e448e00075e7c5e.m3u8",
           "direct_web": true,
+          "latency_ms": 498,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -674,6 +711,7 @@
         {
           "url": "https://squirrel.cdn.plenitas.pro/bomcine/hls/master.m3u8",
           "direct_web": true,
+          "latency_ms": 551,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -691,6 +729,7 @@
         {
           "url": "https://directes-tv-int.3catdirectes.cat/live-content/bondia-hls/master.m3u8",
           "direct_web": true,
+          "latency_ms": 537,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -708,6 +747,7 @@
         {
           "url": "https://stream.burrianateve.com:8443/hls/abr_burrianateve/index.m3u8",
           "direct_web": true,
+          "latency_ms": 783,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -725,6 +765,7 @@
         {
           "url": "https://ventdelnord.tv:8080/escala/directe.m3u8",
           "direct_web": false,
+          "latency_ms": 543,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -742,6 +783,7 @@
         {
           "url": "https://avantstreaming.es/hls/canal3.m3u8",
           "direct_web": true,
+          "latency_ms": 314,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -759,6 +801,7 @@
         {
           "url": "https://media2.streambrothers.com:1936/8140/8140/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 1040,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -776,6 +819,7 @@
         {
           "url": "https://5caf24a595d94.streamlock.net:1937/8014/8014/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 1009,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -793,6 +837,7 @@
         {
           "url": "https://5caf24a595d94.streamlock.net:1937/8110/8110/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 989,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -810,6 +855,7 @@
         {
           "url": "https://5924d3ad0efcf.streamlock.net/canal4/canal4live/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 896,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -827,6 +873,7 @@
         {
           "url": "https://videoserver.tmcreativos.com:19360/hkbpjryheu/hkbpjryheu.m3u8",
           "direct_web": true,
+          "latency_ms": 775,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -844,6 +891,7 @@
         {
           "url": "https://nlb1-live.emitstream.com/hls/625csn5et2iszm9oze65/master.m3u8",
           "direct_web": true,
+          "latency_ms": 460,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -861,6 +909,7 @@
         {
           "url": "https://videos.canal56.com/directe/stream/index.m3u8",
           "direct_web": false,
+          "latency_ms": 353,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -878,6 +927,7 @@
         {
           "url": "https://play.cdn.enetres.net/9E9557EFCEBB43A89CEC8FBD3C500247022/028/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 968,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -895,6 +945,7 @@
         {
           "url": "https://canalcoin.garjim.es/hls/directo.m3u8",
           "direct_web": true,
+          "latency_ms": 380,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -912,6 +963,7 @@
         {
           "url": "https://nlb2-live.emitstream.com/hls/5i3pxfuz4az356yu22ij/master.m3u8",
           "direct_web": true,
+          "latency_ms": 501,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -929,6 +981,7 @@
         {
           "url": "https://secure5.todostreaming.es/live/division-alm.m3u8",
           "direct_web": true,
+          "latency_ms": 513,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -946,6 +999,7 @@
         {
           "url": "https://d2ymuyhevki1a1.cloudfront.net/wct-ddd2992e-86fc-4611-a491-7f392259e9ba/continuous/9be76611-d2cd-474d-bf19-ef702ba31b02/index.m3u8",
           "direct_web": true,
+          "latency_ms": 363,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -963,6 +1017,7 @@
         {
           "url": "https://canalmalaga-tv-live.flumotion.com/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 2029,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -980,6 +1035,7 @@
         {
           "url": "https://congresodirecto.akamaized.net/hls/live/2037973/canalparlamento/master.m3u8",
           "direct_web": true,
+          "latency_ms": 498,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -997,6 +1053,7 @@
         {
           "url": "https://cdnlivevlc.codev8.net/aytosanroquelive/smil:channel1.smil/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 451,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -1014,6 +1071,7 @@
         {
           "url": "https://s.emisoras.tv:8081/sierradecadiz/index.m3u8",
           "direct_web": true,
+          "latency_ms": 944,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -1031,6 +1089,7 @@
         {
           "url": "https://cdnlive.codev8.net/rtvalive/smil:channel22.smil/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 510,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -1048,6 +1107,7 @@
         {
           "url": "https://dfk2a268yviz9.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-ddiii1m6jt6of/CanalSurAndaluciaES.m3u8",
           "direct_web": false,
+          "latency_ms": 586,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -1065,6 +1125,7 @@
         {
           "url": "https://cdnlive.codev8.net/rtvalive/smil:channel42.smil/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 343,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -1082,6 +1143,7 @@
         {
           "url": "https://ingest1-video.streaming-pro.com/canaltaronja/anoia/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 785,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -1099,6 +1161,7 @@
         {
           "url": "https://ingest1-video.streaming-pro.com/canaltaronja/central/playlist.m3u8",
           "direct_web": false,
+          "latency_ms": 799,
           "source": "IPTV-Org ES",
           "headers": {
             "http-user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/83.0.4103.97 Safari/537.36 CrKey/1.44.191160"
@@ -1118,6 +1181,7 @@
         {
           "url": "https://ingest1-video.streaming-pro.com/canaltaronja/osona/playlist.m3u8",
           "direct_web": false,
+          "latency_ms": 787,
           "source": "IPTV-Org ES",
           "headers": {
             "http-user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/83.0.4103.97 Safari/537.36 CrKey/1.44.191160"
@@ -1137,6 +1201,7 @@
         {
           "url": "https://ingest2-video.streaming-pro.com/canalterrassa/stream/playlist.m3u8",
           "direct_web": false,
+          "latency_ms": 11853,
           "source": "IPTV-Org ES",
           "headers": {
             "http-user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/83.0.4103.97 Safari/537.36 CrKey/1.44.191160"
@@ -1156,6 +1221,7 @@
         {
           "url": "http://player.cetelmon.tv/protecteddfd43c2f3a8b41f3f28582bf8993aca6/992_high.m3u8",
           "direct_web": true,
+          "latency_ms": 265,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -1173,6 +1239,7 @@
         {
           "url": "https://d2mr4fu91mjx9m.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-rb0tx75ojbc5u/CineFriki_ES.m3u8",
           "direct_web": false,
+          "latency_ms": 412,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -1190,6 +1257,7 @@
         {
           "url": "https://d2nq34q0i1r3la.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-awohw8g217ho8/CineWestern_ES.m3u8",
           "direct_web": false,
+          "latency_ms": 1396,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -1207,6 +1275,7 @@
         {
           "url": "https://lge-lgla2.otteravision.com/lge/lgcla/lgcla.m3u8",
           "direct_web": false,
+          "latency_ms": 447,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -1224,6 +1293,7 @@
         {
           "url": "https://jmp2.uk/plu-68de3db35fc0afe85de0b843.m3u8",
           "direct_web": true,
+          "latency_ms": 476,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -1241,6 +1311,7 @@
         {
           "url": "https://limited31.todostreaming.es/live/noroestetv-livestream.m3u8",
           "direct_web": true,
+          "latency_ms": 6334,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -1258,6 +1329,7 @@
         {
           "url": "https://jmp2.uk/plu-64ddcbb14c5ed80008fad416.m3u8",
           "direct_web": true,
+          "latency_ms": 655,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -1275,6 +1347,7 @@
         {
           "url": "https://jmp2.uk/plu-5f1acd36779de70007a680d1.m3u8",
           "direct_web": true,
+          "latency_ms": 469,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -1292,6 +1365,7 @@
         {
           "url": "http://90.163.85.113:8093/stream/51/index.m3u8",
           "direct_web": false,
+          "latency_ms": 246,
           "source": "IPTV-Org ES",
           "headers": {
             "http-user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
@@ -1311,6 +1385,7 @@
         {
           "url": "https://limited44.todostreaming.es/live/dejatedeh-livestream.m3u8",
           "direct_web": true,
+          "latency_ms": 362,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -1328,6 +1403,7 @@
         {
           "url": "https://jmp2.uk/plu-629a066860ef810008267b70.m3u8",
           "direct_web": true,
+          "latency_ms": 457,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -1345,6 +1421,7 @@
         {
           "url": "https://streaming.cloud.innovasur.es/mmj2/index.m3u8",
           "direct_web": true,
+          "latency_ms": 835,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -1362,6 +1439,7 @@
         {
           "url": "https://streaming.cloud.innovasur.es/mmj/index.m3u8",
           "direct_web": true,
+          "latency_ms": 898,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -1379,6 +1457,7 @@
         {
           "url": "https://nlb2-live.emitstream.com/hls/3mn7wpcv7hbmxmdzaxap/master.m3u8",
           "direct_web": true,
+          "latency_ms": 506,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -1396,6 +1475,7 @@
         {
           "url": "https://nlb2-live.emitstream.com/hls/5f9asjsehd7gmyxsdpzu/master.m3u8",
           "direct_web": true,
+          "latency_ms": 460,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -1413,6 +1493,7 @@
         {
           "url": "https://cdn1.etbon.eus/etb1/index.m3u8",
           "direct_web": true,
+          "latency_ms": 527,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -1430,6 +1511,7 @@
         {
           "url": "https://cdn1.etbon.eus/etb2/index.m3u8",
           "direct_web": true,
+          "latency_ms": 518,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -1447,6 +1529,7 @@
         {
           "url": "https://cdn1.etbon.eus/oc1/index.m3u8",
           "direct_web": true,
+          "latency_ms": 497,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -1464,6 +1547,7 @@
         {
           "url": "https://cdn1.etbon.eus/etb1on/index.m3u8",
           "direct_web": true,
+          "latency_ms": 489,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -1481,6 +1565,7 @@
         {
           "url": "https://cdn1.etbon.eus/etb2on/index.m3u8",
           "direct_web": true,
+          "latency_ms": 508,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -1498,6 +1583,7 @@
         {
           "url": "https://1211313014.rsc.cdn77.org/1211313014/index.m3u8",
           "direct_web": true,
+          "latency_ms": 566,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -1515,6 +1601,7 @@
         {
           "url": "https://directes-tv-int.3catdirectes.cat/live-content/c33-super3-hls/master.m3u8",
           "direct_web": true,
+          "latency_ms": 577,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -1532,6 +1619,7 @@
         {
           "url": "https://jmp2.uk/plu-60c343007bcabe0007242aa6.m3u8",
           "direct_web": true,
+          "latency_ms": 453,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -1549,6 +1637,7 @@
         {
           "url": "https://jmp2.uk/plu-690dd10a37b131228d76d5b1.m3u8",
           "direct_web": true,
+          "latency_ms": 548,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -1566,6 +1655,7 @@
         {
           "url": "https://streaming-1.eltorotv.com/lb0/eltorotv-streaming-web/index.m3u8",
           "direct_web": true,
+          "latency_ms": 913,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -1583,6 +1673,7 @@
         {
           "url": "https://jmp2.uk/plu-60e45687313c5f0007bc8e94.m3u8",
           "direct_web": true,
+          "latency_ms": 434,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -1600,6 +1691,7 @@
         {
           "url": "https://elche7tv.gestec-video.com/hls/canal2.m3u8",
           "direct_web": false,
+          "latency_ms": 421,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -1617,6 +1709,7 @@
         {
           "url": "https://jmp2.uk/plu-60218baa464ef900073168c1.m3u8",
           "direct_web": true,
+          "latency_ms": 409,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -1634,6 +1727,7 @@
         {
           "url": "https://video3.lhdserver.es/empordatv2/live.m3u8",
           "direct_web": true,
+          "latency_ms": 304,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -1651,6 +1745,7 @@
         {
           "url": "https://jmp2.uk/plu-61922be835f3910007fc58f6.m3u8",
           "direct_web": true,
+          "latency_ms": 418,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -1668,6 +1763,7 @@
         {
           "url": "https://cloud.streamingconnect.tv/hls/estutele/estutele.m3u8",
           "direct_web": false,
+          "latency_ms": 293,
           "source": "IPTV-Org ES",
           "headers": {
             "http-referrer": "https://player.streamingconnect.com/"
@@ -1687,6 +1783,7 @@
         {
           "url": "https://directes-tv-int.3catdirectes.cat/live-content/esport3-hls/master.m3u8",
           "direct_web": true,
+          "latency_ms": 705,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -1704,6 +1801,7 @@
         {
           "url": "https://d63fabad.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWVzX0ZJRkFQbHVzU3BhbmlzaF9ITFM/playlist.m3u8",
           "direct_web": false,
+          "latency_ms": 965,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -1721,6 +1819,7 @@
         {
           "url": "https://live.france24.com/hls/live/2037220-b/F24_ES_HI_HLS/master_5000.m3u8",
           "direct_web": true,
+          "latency_ms": 327,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -1738,6 +1837,7 @@
         {
           "url": "https://streaming004.gestec-video.com/hls/FTV.m3u8",
           "direct_web": true,
+          "latency_ms": 334,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -1755,6 +1855,7 @@
         {
           "url": "https://crtvg-europa.flumotion.cloud/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 536,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -1772,6 +1873,7 @@
         {
           "url": "https://zuzenean.goienamedia.eus/goiena-telebista.m3u8",
           "direct_web": true,
+          "latency_ms": 385,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -1789,6 +1891,7 @@
         {
           "url": "https://streaming.gitb.eus/hls/z.m3u8",
           "direct_web": true,
+          "latency_ms": 668,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -1806,6 +1909,7 @@
         {
           "url": "https://cloud.streamingconnect.tv/hls/guadatv/guadatv.m3u8",
           "direct_web": true,
+          "latency_ms": 910,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -1823,6 +1927,7 @@
         {
           "url": "https://cdn3.wowza.com/1/RERMR282dnU5eE5Z/OHY0dVFs/hls/live/playlist.m3u8",
           "direct_web": false,
+          "latency_ms": 530,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -1838,14 +1943,16 @@
       "tvg_id": "Historia.es@SD",
       "streams": [
         {
-          "url": "https://d1k3vzh2ivy22k.cloudfront.net/Historia.m3u8",
+          "url": "https://d1k3vzh2ivy22k.cloudfront.net/Historia1080.m3u8",
           "direct_web": false,
+          "latency_ms": 302,
           "source": "IPTV-Org ES",
           "headers": {}
         },
         {
-          "url": "https://d1k3vzh2ivy22k.cloudfront.net/Historia1080.m3u8",
+          "url": "https://d1k3vzh2ivy22k.cloudfront.net/Historia.m3u8",
           "direct_web": false,
+          "latency_ms": 586,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -1863,6 +1970,7 @@
         {
           "url": "https://jmp2.uk/plu-67517f923a61d40008c451f0.m3u8",
           "direct_web": true,
+          "latency_ms": 551,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -1880,6 +1988,7 @@
         {
           "url": "https://directo.huelvatv.com/memfs/fea7d645-d064-45ca-ae1e-31e4fdde255c.m3u8",
           "direct_web": false,
+          "latency_ms": 777,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -1897,6 +2006,7 @@
         {
           "url": "https://secure3.todostreaming.es/live/imastv-livestream.m3u8",
           "direct_web": true,
+          "latency_ms": 407,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -1914,6 +2024,7 @@
         {
           "url": "https://interalmeria.tv/directo/live.m3u8",
           "direct_web": true,
+          "latency_ms": 389,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -1931,6 +2042,7 @@
         {
           "url": "https://streamingtvi.gestec-video.com/hls/tvixa.m3u8",
           "direct_web": false,
+          "latency_ms": 326,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -1948,6 +2060,7 @@
         {
           "url": "https://rtvelivestream.rtve.es/rtvesec/la1/la1_main_dvr.m3u8",
           "direct_web": true,
+          "latency_ms": 366,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -1965,6 +2078,7 @@
         {
           "url": "https://rtvelivestream.rtve.es/rtvesec/can/la1_can_main.m3u8",
           "direct_web": true,
+          "latency_ms": 338,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -1982,6 +2096,7 @@
         {
           "url": "https://rtvelivestream.rtve.es/rtvesec/cat/la1_cat_main.m3u8",
           "direct_web": true,
+          "latency_ms": 462,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -1999,6 +2114,7 @@
         {
           "url": "https://rtvelivestream.rtve.es/rtvesec/la2/la2_main.m3u8",
           "direct_web": true,
+          "latency_ms": 300,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -2016,6 +2132,7 @@
         {
           "url": "https://ztnr.rtve.es/ztnr/5468585.m3u8",
           "direct_web": true,
+          "latency_ms": 826,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -2033,6 +2150,7 @@
         {
           "url": "https://ztnr.rtve.es/ztnr/3987218.m3u8",
           "direct_web": true,
+          "latency_ms": 555,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -2050,6 +2168,7 @@
         {
           "url": "https://newscript.gestec-video.com/hls/8TVEVENTOS.m3u8",
           "direct_web": true,
+          "latency_ms": 291,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -2067,6 +2186,7 @@
         {
           "url": "https://cloud2.streaminglivehd.com:1936/liratv/liratv/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 1070,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -2084,6 +2204,7 @@
         {
           "url": "https://liveingesta318.cdnmedia.tv/lleidatvlive/smil:live.smil/playlist.m3u8?DVR=",
           "direct_web": false,
+          "latency_ms": 400,
           "source": "IPTV-Org ES",
           "headers": {
             "http-user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/83.0.4103.97 Safari/537.36 CrKey/1.44.191160"
@@ -2103,6 +2224,7 @@
         {
           "url": "https://jmp2.uk/plu-5f1aca8310a30e00074fab92.m3u8",
           "direct_web": true,
+          "latency_ms": 1728,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -2120,6 +2242,7 @@
         {
           "url": "https://jmp2.uk/plu-5f1acbed25948a0007ffbe65.m3u8",
           "direct_web": true,
+          "latency_ms": 2962,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -2137,6 +2260,7 @@
         {
           "url": "https://limited2.todostreaming.es/live/m95-livestream.m3u8",
           "direct_web": true,
+          "latency_ms": 369,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -2154,6 +2278,7 @@
         {
           "url": "https://jmp2.uk/plu-5f98537a5a4341000733aefe.m3u8",
           "direct_web": true,
+          "latency_ms": 1537,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -2171,6 +2296,7 @@
         {
           "url": "https://jmp2.uk/plu-62ac3d7dc23b400008ae5b5a.m3u8",
           "direct_web": true,
+          "latency_ms": 1570,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -2188,6 +2314,7 @@
         {
           "url": "https://jmp2.uk/plu-5f1aadf373bed3000794d1d7.m3u8",
           "direct_web": true,
+          "latency_ms": 1498,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -2205,6 +2332,7 @@
         {
           "url": "https://jmp2.uk/plu-63eb9495a8b227000841bf64.m3u8",
           "direct_web": true,
+          "latency_ms": 1589,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -2222,6 +2350,7 @@
         {
           "url": "https://jmp2.uk/plu-6578808014fbe400086e21bc.m3u8",
           "direct_web": true,
+          "latency_ms": 443,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -2239,6 +2368,7 @@
         {
           "url": "https://streaming004.gestec-video.com/hls/MIJAS.m3u8",
           "direct_web": true,
+          "latency_ms": 259,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -2256,6 +2386,7 @@
         {
           "url": "https://stream-us-east-1.getpublica.com/playlist.m3u8?network_id=13696&live=1",
           "direct_web": false,
+          "latency_ms": 1015,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -2273,6 +2404,7 @@
         {
           "url": "https://ventdelnord.tv:8080/mola/directe.m3u8",
           "direct_web": false,
+          "latency_ms": 627,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -2290,12 +2422,31 @@
         {
           "url": "https://appletree-mytimespain-rakuten.amagi.tv/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 863,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": true,
       "chno": 132
+    },
+    {
+      "name": "NatureTime",
+      "country": "ES",
+      "group": "Belgesel",
+      "logo": "https://i.imgur.com/72JmyjM.png",
+      "tvg_id": "NatureTime.ca@ES",
+      "streams": [
+        {
+          "url": "https://shls-live-ak.akamaized.net/out/v1/b06a89a463764d3688cda337d40dc5bf/index.m3u8",
+          "direct_web": true,
+          "latency_ms": 282,
+          "source": "IPTV-Org ES",
+          "headers": {}
+        }
+      ],
+      "direct_web": true,
+      "chno": 133
     },
     {
       "name": "Negocios TV",
@@ -2307,12 +2458,13 @@
         {
           "url": "https://streaming013.gestec-video.com/hls/negociostv.m3u8",
           "direct_web": true,
+          "latency_ms": 272,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 133
+      "chno": 134
     },
     {
       "name": "Nortevision",
@@ -2324,12 +2476,13 @@
         {
           "url": "http://amaru.dyndns.org:8870/1.m3u8",
           "direct_web": true,
+          "latency_ms": 519,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 134
+      "chno": 135
     },
     {
       "name": "OcioNews TV",
@@ -2341,12 +2494,13 @@
         {
           "url": "https://stream.ocionews.com/ocionews/index.m3u8",
           "direct_web": true,
+          "latency_ms": 650,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 135
+      "chno": 136
     },
     {
       "name": "Oizmendi Telebista",
@@ -2358,12 +2512,13 @@
         {
           "url": "https://zuzenean.oizmendi.eus/hls/z.m3u8",
           "direct_web": true,
+          "latency_ms": 568,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 136
+      "chno": 137
     },
     {
       "name": "Onda Algeciras",
@@ -2375,12 +2530,13 @@
         {
           "url": "https://cloudtv.provideo.es/live/algecirastv-livestream.m3u8",
           "direct_web": true,
+          "latency_ms": 676,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 137
+      "chno": 138
     },
     {
       "name": "Onda Cadiz",
@@ -2392,12 +2548,13 @@
         {
           "url": "https://ondacadiztv.es:30443/octv/24h/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 1508,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 138
+      "chno": 139
     },
     {
       "name": "Onda Madrid",
@@ -2409,12 +2566,13 @@
         {
           "url": "https://live.telemadrid.cross-media.es/6389769037112/eu-central-1/6416060453001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoiajI5YjgyLmVncmVzcy5haGc3NmwiLCJhY2NvdW50X2lkIjoiNjQxNjA2MDQ1MzAwMSIsImVobiI6ImxpdmUudGVsZW1hZHJpZC5jcm9zcy1tZWRpYS5lcyIsImlzcyI6ImJsaXZlLXBsYXliYWNrLXNvdXJjZS1hcGkiLCJzdWIiOiJwYXRobWFwdG9rZW4iLCJhdWQiOlsiNjQxNjA2MDQ1MzAwMSJdLCJqdGkiOiI2Mzg5NzY5MDM3MTEyIn0.mSEPQICNIKBAWWzolDpDk6cERGe7k93rkqQunSc6cG4/playlist-hls.m3u8",
           "direct_web": false,
+          "latency_ms": 1907,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": false,
-      "chno": 139
+      "chno": 140
     },
     {
       "name": "One Piece Spain",
@@ -2426,12 +2584,13 @@
         {
           "url": "https://jmp2.uk/plu-680ba8992472a7200a183eb5.m3u8",
           "direct_web": true,
+          "latency_ms": 1527,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 140
+      "chno": 141
     },
     {
       "name": "Penedes Televisio",
@@ -2443,6 +2602,7 @@
         {
           "url": "https://liveingesta318.cdnmedia.tv/rtvvilafrancalive/smil:live.smil/playlist.m3u8?DVR=",
           "direct_web": false,
+          "latency_ms": 421,
           "source": "IPTV-Org ES",
           "headers": {
             "http-user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/83.0.4103.97 Safari/537.36 CrKey/1.44.191160"
@@ -2450,7 +2610,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 141
+      "chno": 142
     },
     {
       "name": "Platzi TV",
@@ -2462,12 +2622,13 @@
         {
           "url": "https://mdstrm.com/live-stream-playlist/629a63ae8df27c082901f78b.m3u8",
           "direct_web": true,
+          "latency_ms": 1729,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 142
+      "chno": 143
     },
     {
       "name": "Pluto TV Animales",
@@ -2479,12 +2640,13 @@
         {
           "url": "https://jmp2.uk/plu-600ae6a78d801e0007117d21.m3u8",
           "direct_web": true,
+          "latency_ms": 1536,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 143
+      "chno": 144
     },
     {
       "name": "Pluto TV Catastrofes",
@@ -2496,12 +2658,13 @@
         {
           "url": "https://jmp2.uk/plu-645a309c5a0cd5000873f609.m3u8",
           "direct_web": true,
+          "latency_ms": 1513,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 144
+      "chno": 145
     },
     {
       "name": "Pluto TV Cine Comedia",
@@ -2513,12 +2676,13 @@
         {
           "url": "https://jmp2.uk/plu-5f1ac8099c49f600076579b2.m3u8",
           "direct_web": true,
+          "latency_ms": 1634,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 145
+      "chno": 146
     },
     {
       "name": "Pluto TV Cine Romantico",
@@ -2530,12 +2694,13 @@
         {
           "url": "https://jmp2.uk/plu-5f1ac9a2d3611d0007a844bb.m3u8",
           "direct_web": true,
+          "latency_ms": 2501,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 146
+      "chno": 147
     },
     {
       "name": "Pluto TV Cine de autor",
@@ -2547,12 +2712,13 @@
         {
           "url": "https://jmp2.uk/plu-60cc807324d60a0007708dc8.m3u8",
           "direct_web": true,
+          "latency_ms": 1651,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 147
+      "chno": 148
     },
     {
       "name": "Pluto TV Cocina",
@@ -2564,12 +2730,13 @@
         {
           "url": "https://jmp2.uk/plu-5f1acdaa8ba90f0007d5e760.m3u8",
           "direct_web": true,
+          "latency_ms": 1604,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 148
+      "chno": 149
     },
     {
       "name": "Pluto TV Comedia made in Spain",
@@ -2581,12 +2748,13 @@
         {
           "url": "https://jmp2.uk/plu-5f1abce155a03d0007718834.m3u8",
           "direct_web": true,
+          "latency_ms": 515,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 149
+      "chno": 150
     },
     {
       "name": "Pluto TV Comedias Romanticas",
@@ -2598,12 +2766,13 @@
         {
           "url": "https://jmp2.uk/plu-655b5d865812e80008843bd1.m3u8",
           "direct_web": true,
+          "latency_ms": 483,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 150
+      "chno": 151
     },
     {
       "name": "Pluto TV Diseno",
@@ -2615,12 +2784,13 @@
         {
           "url": "https://jmp2.uk/plu-64db2e0835425100080f2f5a.m3u8",
           "direct_web": true,
+          "latency_ms": 2554,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 151
+      "chno": 152
     },
     {
       "name": "Pluto TV Gasolina",
@@ -2632,12 +2802,13 @@
         {
           "url": "https://jmp2.uk/plu-65bd0f53dc10a40008e68b96.m3u8",
           "direct_web": true,
+          "latency_ms": 1635,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 152
+      "chno": 153
     },
     {
       "name": "Pluto TV Gore & Slasher",
@@ -2649,12 +2820,13 @@
         {
           "url": "https://jmp2.uk/plu-66b0dfa1d512590008bfa7fd.m3u8",
           "direct_web": true,
+          "latency_ms": 2636,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 153
+      "chno": 154
     },
     {
       "name": "Pluto TV Historia",
@@ -2666,12 +2838,13 @@
         {
           "url": "https://jmp2.uk/plu-61cd7b49543066000713b620.m3u8",
           "direct_web": true,
+          "latency_ms": 1565,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 154
+      "chno": 155
     },
     {
       "name": "Pluto TV Impacto",
@@ -2683,12 +2856,13 @@
         {
           "url": "https://jmp2.uk/plu-68adc697116b783a33f99e6c.m3u8",
           "direct_web": true,
+          "latency_ms": 563,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 155
+      "chno": 156
     },
     {
       "name": "Pluto TV Invasion Alien",
@@ -2700,12 +2874,13 @@
         {
           "url": "https://jmp2.uk/plu-654a35ce346f420008d5c36e.m3u8",
           "direct_web": true,
+          "latency_ms": 1524,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 156
+      "chno": 157
     },
     {
       "name": "Pluto TV K-Drama",
@@ -2717,12 +2892,13 @@
         {
           "url": "https://jmp2.uk/plu-6475bfec536e0c0008858e9f.m3u8",
           "direct_web": true,
+          "latency_ms": 533,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 157
+      "chno": 158
     },
     {
       "name": "Pluto TV Kids Classics",
@@ -2734,12 +2910,13 @@
         {
           "url": "https://jmp2.uk/plu-609e7e423e9173000706a681.m3u8",
           "direct_web": true,
+          "latency_ms": 1625,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 158
+      "chno": 159
     },
     {
       "name": "Pluto TV Melrose Place",
@@ -2751,12 +2928,13 @@
         {
           "url": "https://jmp2.uk/plu-6245c03922d9d4000760d205.m3u8",
           "direct_web": true,
+          "latency_ms": 1575,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 159
+      "chno": 160
     },
     {
       "name": "Pluto TV Motor",
@@ -2768,12 +2946,13 @@
         {
           "url": "https://jmp2.uk/plu-6080345ebb49b90007ce0baf.m3u8",
           "direct_web": true,
+          "latency_ms": 1543,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 160
+      "chno": 161
     },
     {
       "name": "Pluto TV Psycho",
@@ -2785,12 +2964,13 @@
         {
           "url": "https://jmp2.uk/plu-65ce480a78df2200131c597b.m3u8",
           "direct_web": true,
+          "latency_ms": 1540,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 161
+      "chno": 162
     },
     {
       "name": "Pluto TV Series criminales",
@@ -2802,12 +2982,13 @@
         {
           "url": "https://jmp2.uk/plu-65cf6ab58145cb0008129ca8.m3u8",
           "direct_web": true,
+          "latency_ms": 503,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 162
+      "chno": 163
     },
     {
       "name": "Pluto TV Teen",
@@ -2819,12 +3000,13 @@
         {
           "url": "https://jmp2.uk/plu-63eb944dc111bc0008fe7021.m3u8",
           "direct_web": true,
+          "latency_ms": 1522,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 163
+      "chno": 164
     },
     {
       "name": "Pluto TV Telenovelas Clasicas",
@@ -2836,12 +3018,13 @@
         {
           "url": "https://jmp2.uk/plu-662a69daa0a74e00087a1c72.m3u8",
           "direct_web": true,
+          "latency_ms": 927,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 164
+      "chno": 165
     },
     {
       "name": "Pluto TV Western",
@@ -2853,12 +3036,13 @@
         {
           "url": "https://jmp2.uk/plu-6385e82900ab2e000768a058.m3u8",
           "direct_web": true,
+          "latency_ms": 1574,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 165
+      "chno": 166
     },
     {
       "name": "Pluto TV Zombies",
@@ -2870,12 +3054,13 @@
         {
           "url": "https://jmp2.uk/plu-65786888b228b7000843ad9a.m3u8",
           "direct_web": true,
+          "latency_ms": 485,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 166
+      "chno": 167
     },
     {
       "name": "Popular TV Cantabria",
@@ -2887,12 +3072,13 @@
         {
           "url": "https://limited12.todostreaming.es/live/ptvcantabria-livestream.m3u8",
           "direct_web": true,
+          "latency_ms": 326,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 167
+      "chno": 168
     },
     {
       "name": "Popular TV Murcia",
@@ -2904,6 +3090,7 @@
         {
           "url": "https://cloud.fastchannel.es/mic/manifiest/populartvrm.m3u8",
           "direct_web": false,
+          "latency_ms": 1177,
           "source": "IPTV-Org ES",
           "headers": {
             "http-referrer": "https://player.streamingconnect.com/"
@@ -2911,7 +3098,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 168
+      "chno": 169
     },
     {
       "name": "Punt 3",
@@ -2923,12 +3110,13 @@
         {
           "url": "https://bit.controlstreams.com:5443/LiveApp/streams/punt3.m3u8",
           "direct_web": true,
+          "latency_ms": 419,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 169
+      "chno": 170
     },
     {
       "name": "RNE para todos",
@@ -2940,12 +3128,13 @@
         {
           "url": "https://rtvelivestream.rtve.es/rtvesec/rne/rne_para_todos_main.m3u8",
           "direct_web": true,
+          "latency_ms": 375,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 170
+      "chno": 171
     },
     {
       "name": "ROTV Valencia",
@@ -2957,12 +3146,13 @@
         {
           "url": "https://rotv.romediavalencia.com:3839/live/rotvlive.m3u8",
           "direct_web": true,
+          "latency_ms": 311,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 171
+      "chno": 172
     },
     {
       "name": "RTV Manilva",
@@ -2974,6 +3164,7 @@
         {
           "url": "https://stream.castr.com/627a72d21914543be01c1720/live_e2ae1780dc2a11eca660b7b17b7952a5/index.m3u8",
           "direct_web": false,
+          "latency_ms": 589,
           "source": "IPTV-Org ES",
           "headers": {
             "http-referrer": "https://player.castr.com/live_e2ae1780dc2a11eca660b7b17b7952a5"
@@ -2981,7 +3172,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 172
+      "chno": 173
     },
     {
       "name": "RTV Vida",
@@ -2993,12 +3184,13 @@
         {
           "url": "https://vidartv2.todostreaming.es/live/radiovida-emisiontvhd.m3u8",
           "direct_web": true,
+          "latency_ms": 6463,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 173
+      "chno": 174
     },
     {
       "name": "Radio 3",
@@ -3010,12 +3202,13 @@
         {
           "url": "https://rtvelivestream.rtve.es/rtvesec/rne/rne3_main.m3u8",
           "direct_web": true,
+          "latency_ms": 473,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 174
+      "chno": 175
     },
     {
       "name": "Radio Bocairent TV",
@@ -3027,12 +3220,13 @@
         {
           "url": "http://185.81.77.4/BocairentTV/index.m3u8",
           "direct_web": true,
+          "latency_ms": 364,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 175
+      "chno": 176
     },
     {
       "name": "Radio Carnaval TV",
@@ -3044,12 +3238,13 @@
         {
           "url": "https://eu1.servers10.com:8081/8116/index.m3u8",
           "direct_web": true,
+          "latency_ms": 663,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 176
+      "chno": 177
     },
     {
       "name": "Radio Television Marbella",
@@ -3061,12 +3256,13 @@
         {
           "url": "https://streaming.rtvmarbella.tv/hls/streamingweb.m3u8",
           "direct_web": true,
+          "latency_ms": 414,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 177
+      "chno": 178
     },
     {
       "name": "Real Madrid TV",
@@ -3078,6 +3274,7 @@
         {
           "url": "http://90.163.85.113:8093/stream/26/index.m3u8",
           "direct_web": false,
+          "latency_ms": 246,
           "source": "IPTV-Org ES",
           "headers": {
             "http-user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
@@ -3085,7 +3282,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 178
+      "chno": 179
     },
     {
       "name": "Real Madrid TV English",
@@ -3097,12 +3294,13 @@
         {
           "url": "http://88.212.15.50/live/real_madrid_tv/index.m3u8",
           "direct_web": true,
+          "latency_ms": 185,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 179
+      "chno": 180
     },
     {
       "name": "Red Bull TV",
@@ -3114,12 +3312,13 @@
         {
           "url": "https://886bd3fbc782459f8de7555d32d7e9ce.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-957-WORBLATAMESFAST-WHALETVPLUS/957/whaletvplus/hls/master/playlist.m3u8",
           "direct_web": false,
+          "latency_ms": 1456,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": false,
-      "chno": 180
+      "chno": 181
     },
     {
       "name": "Ribera TV",
@@ -3131,12 +3330,13 @@
         {
           "url": "https://common01.todostreaming.es/live/ribera-livestream.m3u8",
           "direct_web": true,
+          "latency_ms": 390,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 181
+      "chno": 182
     },
     {
       "name": "Sal Television Cadiz",
@@ -3148,12 +3348,13 @@
         {
           "url": "https://nimble.tuyapro.es/saltv/tv/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 383,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 182
+      "chno": 183
     },
     {
       "name": "SensaCine TV x Pluto",
@@ -3165,12 +3366,13 @@
         {
           "url": "https://jmp2.uk/plu-676e7b4a4bd636000819c6a7.m3u8",
           "direct_web": true,
+          "latency_ms": 548,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 183
+      "chno": 184
     },
     {
       "name": "Sol Musica",
@@ -3182,12 +3384,13 @@
         {
           "url": "https://d2glyu450vvghm.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-21u4g5cjglv02/sm.m3u8",
           "direct_web": false,
+          "latency_ms": 469,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": false,
-      "chno": 184
+      "chno": 185
     },
     {
       "name": "South Park Version Original",
@@ -3199,12 +3402,13 @@
         {
           "url": "https://jmp2.uk/plu-63d7a8e5a9957100086bfc23.m3u8",
           "direct_web": true,
+          "latency_ms": 855,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 185
+      "chno": 186
     },
     {
       "name": "Squirrel",
@@ -3216,12 +3420,13 @@
         {
           "url": "https://squirrel.cdn.plenitas.pro/squirrel-es/hls/master.m3u8",
           "direct_web": true,
+          "latency_ms": 458,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 186
+      "chno": 187
     },
     {
       "name": "Squirrel 2",
@@ -3233,12 +3438,13 @@
         {
           "url": "https://squirrel.cdn.plenitas.pro/squirreldos/hls/master.m3u8",
           "direct_web": true,
+          "latency_ms": 425,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 187
+      "chno": 188
     },
     {
       "name": "TBN Espana",
@@ -3250,12 +3456,13 @@
         {
           "url": "https://edge.xn--tbnespaa-j3a.es/LiveApp/streams/tbnlive.m3u8",
           "direct_web": false,
+          "latency_ms": 250,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": false,
-      "chno": 188
+      "chno": 189
     },
     {
       "name": "TEF Eivissa i Formentera",
@@ -3267,12 +3474,13 @@
         {
           "url": "https://tef.servertv.online:3268/live/teflive.m3u8",
           "direct_web": true,
+          "latency_ms": 492,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 189
+      "chno": 190
     },
     {
       "name": "TV Almassora",
@@ -3284,28 +3492,12 @@
         {
           "url": "https://play.turesportmedia.com/hls/abr_tvalmassora/index.m3u8",
           "direct_web": true,
+          "latency_ms": 847,
           "source": "IPTV-Org ES",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 190
-    },
-    {
-      "name": "TV BRICS Spanish",
-      "country": "ES",
-      "group": "Ulusal / Genel",
-      "logo": "https://i.imgur.com/vLpm8tN.png",
-      "tvg_id": "TVBRICSSpanish.es@HD",
-      "streams": [
-        {
-          "url": "https://espbrics.mediacdn.ru/cdn/brics/spanish/playlist.m3u8",
-          "direct_web": false,
-          "source": "IPTV-Org ES",
-          "headers": {}
-        }
-      ],
-      "direct_web": false,
       "chno": 191
     },
     {
@@ -3318,6 +3510,7 @@
         {
           "url": "https://liveingesta318.cdnmedia.tv/costabravatvlive/smil:live.smil/playlist.m3u8",
           "direct_web": false,
+          "latency_ms": 491,
           "source": "IPTV-Org ES",
           "headers": {
             "http-user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/83.0.4103.97 Safari/537.36 CrKey/1.44.191160"
@@ -3337,6 +3530,7 @@
         {
           "url": "https://liveingesta318.cdnmedia.tv/tvhospitaletlive/smil:tvhospitalet.smil/playlist.m3u8?DVR=",
           "direct_web": false,
+          "latency_ms": 481,
           "source": "IPTV-Org ES",
           "headers": {
             "http-user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/83.0.4103.97 Safari/537.36 CrKey/1.44.191160"
@@ -3356,6 +3550,7 @@
         {
           "url": "https://ingest1-video.streaming-pro.com/canaltaronja/sabadell/playlist.m3u8",
           "direct_web": false,
+          "latency_ms": 882,
           "source": "IPTV-Org ES",
           "headers": {
             "http-user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/83.0.4103.97 Safari/537.36 CrKey/1.44.191160"
@@ -3375,6 +3570,7 @@
         {
           "url": "https://valldeuxo.gestec-video.com/hls/lavall.m3u8",
           "direct_web": false,
+          "latency_ms": 336,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -3392,6 +3588,7 @@
         {
           "url": "https://streaming007.gestec-video.com/hls/artequatreTVA.m3u8",
           "direct_web": false,
+          "latency_ms": 420,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -3409,12 +3606,14 @@
         {
           "url": "https://rtvelivestream-rtveplayplus.rtve.es/rtvesec/int/tvei_eu_main_1080.m3u8",
           "direct_web": true,
+          "latency_ms": 436,
           "source": "IPTV-Org ES",
           "headers": {}
         },
         {
           "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/tve/live.livx/playlist.m3u8",
           "direct_web": false,
+          "latency_ms": 967,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -3430,14 +3629,16 @@
       "tvg_id": "TVEStar.es@SD",
       "streams": [
         {
-          "url": "https://rtvelivestream-rtveplayplus.rtve.es/rtvesec/int/star_main_576.m3u8",
+          "url": "https://rtvelivestream-rtveplayplus.rtve.es/rtvesec/int/star_main_1080.m3u8",
           "direct_web": true,
+          "latency_ms": 325,
           "source": "IPTV-Org ES",
           "headers": {}
         },
         {
-          "url": "https://rtvelivestream-rtveplayplus.rtve.es/rtvesec/int/star_main_1080.m3u8",
+          "url": "https://rtvelivestream-rtveplayplus.rtve.es/rtvesec/int/star_main_576.m3u8",
           "direct_web": true,
+          "latency_ms": 378,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -3455,6 +3656,7 @@
         {
           "url": "https://crtvg-xabarinr2-schlive.flumotion.cloud/crtvglive/smil:channel7PRG.smil/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 577,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -3472,6 +3674,7 @@
         {
           "url": "https://crtvg-infantil-schlive.flumotion.cloud/crtvglive/smil:channel5PRG.smil/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 576,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -3489,6 +3692,7 @@
         {
           "url": "https://crtvg-mirarg-schlive.flumotion.cloud/crtvglive/smil:channel1PRG.smil/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 506,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -3506,6 +3710,7 @@
         {
           "url": "https://crtvg-xabarinr3-schlive.flumotion.cloud/crtvglive/smil:channel8PRG.smil/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 465,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -3523,6 +3728,7 @@
         {
           "url": "https://crtvg-xabarinr1-schlive.flumotion.cloud/crtvglive/smil:channel6PRG.smil/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 439,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -3540,6 +3746,7 @@
         {
           "url": "https://crtvg-tvg2.flumotion.cloud/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 694,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -3557,6 +3764,7 @@
         {
           "url": "https://cloud.tvomix.com/TVOJESUS/index.m3u8",
           "direct_web": true,
+          "latency_ms": 688,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -3574,6 +3782,7 @@
         {
           "url": "https://cloud.tvomix.com/TVOMIX/index.m3u8",
           "direct_web": true,
+          "latency_ms": 526,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -3591,6 +3800,7 @@
         {
           "url": "https://eu1.servers10.com:8081/8166/index.m3u8",
           "direct_web": true,
+          "latency_ms": 774,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -3608,6 +3818,7 @@
         {
           "url": "https://ingest3-video.streaming-pro.com/tac12_ABR/stream/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 1700,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -3625,6 +3836,7 @@
         {
           "url": "https://5d2733224ac48.streamlock.net/taroteame/tarot_web/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 834,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -3642,6 +3854,7 @@
         {
           "url": "https://ingest2-video.streaming-pro.com/tele7_ABR/stream/playlist.m3u8",
           "direct_web": false,
+          "latency_ms": 12386,
           "source": "IPTV-Org ES",
           "headers": {
             "http-user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/83.0.4103.97 Safari/537.36 CrKey/1.44.191160"
@@ -3661,6 +3874,7 @@
         {
           "url": "https://tvdirecto.teleelx.es/stream/teleelx.m3u8",
           "direct_web": false,
+          "latency_ms": 299,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -3678,6 +3892,7 @@
         {
           "url": "https://video.telesafor.com/hls/video.m3u8",
           "direct_web": true,
+          "latency_ms": 597,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -3695,6 +3910,7 @@
         {
           "url": "https://cloud.fastchannel.es/mic/manifiest/hls/televigo/televigo.m3u8",
           "direct_web": false,
+          "latency_ms": 1160,
           "source": "IPTV-Org ES",
           "headers": {
             "http-referrer": "http://www.televigo.com"
@@ -3714,6 +3930,7 @@
         {
           "url": "https://rtvelivestream.rtve.es/rtvesec/tdp/tdp_main.m3u8",
           "direct_web": true,
+          "latency_ms": 341,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -3731,6 +3948,7 @@
         {
           "url": "https://live.telemadrid.cross-media.es/6389770581112/eu-central-1/6416060453001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoiajI5YjgyLmVncmVzcy5haGc3NmwiLCJhY2NvdW50X2lkIjoiNjQxNjA2MDQ1MzAwMSIsImVobiI6ImxpdmUudGVsZW1hZHJpZC5jcm9zcy1tZWRpYS5lcyIsImlzcyI6ImJsaXZlLXBsYXliYWNrLXNvdXJjZS1hcGkiLCJzdWIiOiJwYXRobWFwdG9rZW4iLCJhdWQiOlsiNjQxNjA2MDQ1MzAwMSJdLCJqdGkiOiI2Mzg5NzcwNTgxMTEyIn0.kqriAMUkHT6m0V6wkCHJum_EUyL4PAi1zJMKlfmYHEU/playlist-hls.m3u8",
           "direct_web": false,
+          "latency_ms": 465,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -3748,6 +3966,7 @@
         {
           "url": "https://live.telemadrid.cross-media.es/6389768804112/eu-central-1/6416060453001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoiajI5YjgyLmVncmVzcy5haGc3NmwiLCJhY2NvdW50X2lkIjoiNjQxNjA2MDQ1MzAwMSIsImVobiI6ImxpdmUudGVsZW1hZHJpZC5jcm9zcy1tZWRpYS5lcyIsImlzcyI6ImJsaXZlLXBsYXliYWNrLXNvdXJjZS1hcGkiLCJzdWIiOiJwYXRobWFwdG9rZW4iLCJhdWQiOlsiNjQxNjA2MDQ1MzAwMSJdLCJqdGkiOiI2Mzg5NzY4ODA0MTEyIn0.BFiWvnDeEhA-nK2xb_GTgSA9SW3E72vcdXuGHYkLx2U/playlist-hls.m3u8",
           "direct_web": false,
+          "latency_ms": 433,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -3765,6 +3984,7 @@
         {
           "url": "https://laregionlive.flumotion.cloud/laregionlive/smil:channel1.smil/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 527,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -3782,6 +4002,7 @@
         {
           "url": "https://cloud.streamingconnect.tv/hls/telearanda/telearanda.m3u8",
           "direct_web": true,
+          "latency_ms": 920,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -3799,6 +4020,7 @@
         {
           "url": "https://rtvclive.flumotion.cloud/rtvc1live/smil:channel1PRG.smil/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 502,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -3816,6 +4038,7 @@
         {
           "url": "https://cdn318.fractalmedia.es/318/live/hls/tvc/master.m3u8",
           "direct_web": true,
+          "latency_ms": 6375,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -3833,6 +4056,7 @@
         {
           "url": "https://k20.usastreams.com:8081/tenerifeplus/index.m3u8",
           "direct_web": true,
+          "latency_ms": 1155,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -3850,6 +4074,7 @@
         {
           "url": "https://the-pet-collective-international-es.samsung.wurl.tv/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 682,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -3867,6 +4092,7 @@
         {
           "url": "https://cloud.tvomix.com/TITOTV/index.m3u8",
           "direct_web": true,
+          "latency_ms": 642,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -3884,6 +4110,7 @@
         {
           "url": "https://dtsszjrztq9ti.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-yshah5p4v45g1/ToDoNovelas_ES.m3u8",
           "direct_web": false,
+          "latency_ms": 496,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -3901,6 +4128,7 @@
         {
           "url": "https://cdnlivevlc.codev8.net/canaltorremolinoslive/smil:channel1.smil/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 393,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -3918,6 +4146,7 @@
         {
           "url": "https://play.cdn.enetres.net/091DB7AFBD77442B9BA2F141DCC182F5021/live.smil/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 990,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -3935,6 +4164,7 @@
         {
           "url": "https://nimble.tuyapro.es/app/tv/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 736,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -3952,6 +4182,7 @@
         {
           "url": "https://streamingtvi.gestec-video.com/hls/unesd.m3u8",
           "direct_web": false,
+          "latency_ms": 363,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -3969,6 +4200,7 @@
         {
           "url": "https://jmp2.uk/plu-61bb2814ac085a00074309a6.m3u8",
           "direct_web": true,
+          "latency_ms": 3775,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -3986,6 +4218,7 @@
         {
           "url": "https://cloud2.streaminglivehd.com:1936/universfaller/universfaller/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 1173,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -4003,6 +4236,7 @@
         {
           "url": "https://5940924978228.streamlock.net/j_Directo2/mp4:j_Directo2/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 562,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -4020,6 +4254,7 @@
         {
           "url": "https://ingest2-video.streaming-pro.com/votv/streaming_web/playlist.m3u8",
           "direct_web": false,
+          "latency_ms": 12198,
           "source": "IPTV-Org ES",
           "headers": {
             "http-user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/83.0.4103.97 Safari/537.36 CrKey/1.44.191160"
@@ -4039,6 +4274,7 @@
         {
           "url": "https://jmp2.uk/plu-5f28009b150b2500077766b8.m3u8",
           "direct_web": true,
+          "latency_ms": 1715,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -4056,6 +4292,7 @@
         {
           "url": "https://ventdelnord.tv:8080/hls/directe.m3u8",
           "direct_web": false,
+          "latency_ms": 726,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -4073,6 +4310,7 @@
         {
           "url": "https://live.enfoque.media:5443/live/streams/vinxtv.m3u8",
           "direct_web": true,
+          "latency_ms": 2300,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -4090,6 +4328,7 @@
         {
           "url": "https://streaming.proceso.info:8888/vision6-web/stream.m3u8",
           "direct_web": false,
+          "latency_ms": 482,
           "source": "IPTV-Org ES",
           "headers": {
             "http-user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36"
@@ -4109,6 +4348,7 @@
         {
           "url": "https://janus.xpbroadcasting.com:8443/hls/xptvUS.m3u8",
           "direct_web": true,
+          "latency_ms": 449,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -4126,6 +4366,7 @@
         {
           "url": "https://janus.xpbroadcasting.com:8443/hls/xptv1.m3u8",
           "direct_web": true,
+          "latency_ms": 498,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -4143,6 +4384,7 @@
         {
           "url": "https://janus.xpbroadcasting.com:8443/hls/xptv2.m3u8",
           "direct_web": true,
+          "latency_ms": 506,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -4160,6 +4402,7 @@
         {
           "url": "https://streaming.mediacast.pro/live/xaloa/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 1361,
           "source": "IPTV-Org ES",
           "headers": {}
         }
@@ -4177,6 +4420,7 @@
         {
           "url": "https://liveingesta318.cdnmedia.tv/tvetvlive/smil:rtmp01.smil/playlist.m3u8",
           "direct_web": false,
+          "latency_ms": 440,
           "source": "IPTV-Org ES",
           "headers": {
             "http-user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/83.0.4103.97 Safari/537.36 CrKey/1.44.191160"
@@ -4196,6 +4440,7 @@
         {
           "url": "https://irrtv2.digitacdn.net/live/ott/irrtv/playlist.m3u8?organizationId=229401409&suiteItemId=230439940",
           "direct_web": true,
+          "latency_ms": 491,
           "source": "Free-TV FI",
           "headers": {}
         }
@@ -4213,6 +4458,7 @@
         {
           "url": "https://live-fi.tvkaista.net/eveo/live.m3u8?hd=true",
           "direct_web": true,
+          "latency_ms": 257,
           "source": "IPTV-Org FI",
           "headers": {}
         }
@@ -4230,6 +4476,7 @@
         {
           "url": "https://live-fi.tvkaista.net/frii/live.m3u8?src=freetv",
           "direct_web": true,
+          "latency_ms": 188,
           "source": "Free-TV FI",
           "headers": {}
         }
@@ -4247,6 +4494,7 @@
         {
           "url": "https://vod.tv7.fi/tv7-se/_definst_/smil:tv7-se.smil/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 331,
           "source": "Free-TV FI",
           "headers": {}
         }
@@ -4264,6 +4512,7 @@
         {
           "url": "https://streamer.radiotaajuus.fi/memfs/47f113bf-04ea-493b-a9d4-52945fd9db31.m3u8",
           "direct_web": false,
+          "latency_ms": 423,
           "source": "IPTV-Org FI",
           "headers": {}
         }
@@ -4279,15 +4528,17 @@
       "tvg_id": "Jim.fi@SD",
       "streams": [
         {
-          "url": "https://live-fi.tvkaista.net/jim/live.m3u8?src=freetv",
+          "url": "https://live-fi.tvkaista.net/jim/live.m3u8?hd=true",
           "direct_web": true,
-          "source": "Free-TV FI",
+          "latency_ms": 189,
+          "source": "IPTV-Org FI",
           "headers": {}
         },
         {
-          "url": "https://live-fi.tvkaista.net/jim/live.m3u8?hd=true",
+          "url": "https://live-fi.tvkaista.net/jim/live.m3u8?src=freetv",
           "direct_web": true,
-          "source": "IPTV-Org FI",
+          "latency_ms": 256,
+          "source": "Free-TV FI",
           "headers": {}
         }
       ],
@@ -4304,6 +4555,7 @@
         {
           "url": "https://live-fi.tvkaista.net/kutonen/live.m3u8?src=freetv",
           "direct_web": true,
+          "latency_ms": 225,
           "source": "Free-TV FI",
           "headers": {}
         }
@@ -4319,15 +4571,17 @@
       "tvg_id": "Liv.fi@SD",
       "streams": [
         {
-          "url": "https://live-fi.tvkaista.net/liv/live.m3u8?src=freetv",
+          "url": "https://live-fi.tvkaista.net/liv/live.m3u8?hd=true",
           "direct_web": true,
-          "source": "Free-TV FI",
+          "latency_ms": 196,
+          "source": "IPTV-Org FI",
           "headers": {}
         },
         {
-          "url": "https://live-fi.tvkaista.net/liv/live.m3u8?hd=true",
+          "url": "https://live-fi.tvkaista.net/liv/live.m3u8?src=freetv",
           "direct_web": true,
-          "source": "IPTV-Org FI",
+          "latency_ms": 228,
+          "source": "Free-TV FI",
           "headers": {}
         }
       ],
@@ -4344,6 +4598,7 @@
         {
           "url": "https://live-fi.tvkaista.net/ava/live.m3u8?src=freetv",
           "direct_web": true,
+          "latency_ms": 210,
           "source": "Free-TV FI",
           "headers": {}
         }
@@ -4361,6 +4616,7 @@
         {
           "url": "https://live-fi.tvkaista.net/sub/live.m3u8?src=freetv",
           "direct_web": true,
+          "latency_ms": 178,
           "source": "Free-TV FI",
           "headers": {}
         }
@@ -4378,6 +4634,7 @@
         {
           "url": "https://live.streaming.a2d.tv/content/channels/uutiset/cmaf.m3u8",
           "direct_web": false,
+          "latency_ms": 347,
           "source": "Free-TV FI",
           "headers": {}
         }
@@ -4395,6 +4652,7 @@
         {
           "url": "https://live-fi.tvkaista.net/mtv3/live.m3u8?src=freetv",
           "direct_web": true,
+          "latency_ms": 219,
           "source": "Free-TV FI",
           "headers": {}
         }
@@ -4412,6 +4670,7 @@
         {
           "url": "https://streaming.nartv.fi/live/ngrp:NAR_TV.stream_all/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 437,
           "source": "IPTV-Org FI",
           "headers": {}
         }
@@ -4429,6 +4688,7 @@
         {
           "url": "https://live-fi.tvkaista.net/national-geographic/live.m3u8?hd=true",
           "direct_web": true,
+          "latency_ms": 201,
           "source": "IPTV-Org FI",
           "headers": {}
         }
@@ -4446,6 +4706,7 @@
         {
           "url": "https://live-fi.tvkaista.net/national-geographic/live.m3u8?src=freetv",
           "direct_web": true,
+          "latency_ms": 195,
           "source": "Free-TV FI",
           "headers": {}
         }
@@ -4463,6 +4724,7 @@
         {
           "url": "https://hls.navahang.live/hls/stream.m3u8",
           "direct_web": true,
+          "latency_ms": 310,
           "source": "IPTV-Org FI",
           "headers": {}
         }
@@ -4480,12 +4742,14 @@
         {
           "url": "https://live-fi.tvkaista.net/nelonen/live.m3u8?src=freetv",
           "direct_web": true,
+          "latency_ms": 138,
           "source": "Free-TV FI",
           "headers": {}
         },
         {
           "url": "https://live-fi.tvkaista.net/nelonen/live.m3u8",
           "direct_web": true,
+          "latency_ms": 214,
           "source": "IPTV-Org FI",
           "headers": {}
         }
@@ -4503,6 +4767,7 @@
         {
           "url": "https://onnitv.digitacdn.net/live/ott/onnitv/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 452,
           "source": "IPTV-Org FI",
           "headers": {}
         }
@@ -4520,6 +4785,7 @@
         {
           "url": "https://onnitv.digitacdn.net/live/ott/onnitv/playlist.m3u8?organizationId=83459409&suiteItemId=83459780",
           "direct_web": true,
+          "latency_ms": 342,
           "source": "Free-TV FI",
           "headers": {}
         }
@@ -4537,6 +4803,7 @@
         {
           "url": "https://live-fi.tvkaista.net/star-channel/live.m3u8",
           "direct_web": true,
+          "latency_ms": 240,
           "source": "IPTV-Org FI",
           "headers": {}
         }
@@ -4554,6 +4821,7 @@
         {
           "url": "https://live-fi.tvkaista.net/star-channel/live.m3u8?src=freetv",
           "direct_web": true,
+          "latency_ms": 168,
           "source": "Free-TV FI",
           "headers": {}
         }
@@ -4571,6 +4839,7 @@
         {
           "url": "https://live-fi.tvkaista.net/tlc/live.m3u8?src=freetv",
           "direct_web": true,
+          "latency_ms": 242,
           "source": "Free-TV FI",
           "headers": {}
         }
@@ -4588,6 +4857,7 @@
         {
           "url": "https://live-fi.tvkaista.net/tv5/live.m3u8?src=freetv",
           "direct_web": true,
+          "latency_ms": 195,
           "source": "Free-TV FI",
           "headers": {}
         }
@@ -4605,12 +4875,14 @@
         {
           "url": "https://vod.tv7.fi/tv7-fi/_definst_/smil:tv7-fi.smil/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 349,
           "source": "Free-TV FI",
           "headers": {}
         },
         {
           "url": "https://vod.tv7.fi/tv7-fi/smil:tv7-fi.smil/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 403,
           "source": "IPTV-Org FI",
           "headers": {}
         }
@@ -4628,6 +4900,7 @@
         {
           "url": "https://live-fi.tvkaista.net/tapahtumatv-eveo/live.m3u8?src=freetv",
           "direct_web": true,
+          "latency_ms": 250,
           "source": "Free-TV FI",
           "headers": {}
         }
@@ -4645,12 +4918,14 @@
         {
           "url": "https://yletv.akamaized.net/hls/live/622365/yletv1fin/index.m3u8",
           "direct_web": true,
+          "latency_ms": 377,
           "source": "Free-TV FI",
           "headers": {}
         },
         {
           "url": "https://yletvworld.akamaized.net/hls/live/622540/yletv1w/index.m3u8",
           "direct_web": true,
+          "latency_ms": 435,
           "source": "IPTV-Org FI",
           "headers": {}
         }
@@ -4668,12 +4943,14 @@
         {
           "url": "https://yletv.akamaized.net/hls/live/622366/yletv2fin/index.m3u8",
           "direct_web": true,
+          "latency_ms": 143,
           "source": "Free-TV FI",
           "headers": {}
         },
         {
           "url": "https://yletvworld.akamaized.net/hls/live/622541/yletv2w/index.m3u8",
           "direct_web": true,
+          "latency_ms": 529,
           "source": "IPTV-Org FI",
           "headers": {}
         }
@@ -4689,15 +4966,17 @@
       "tvg_id": "YleTeemaFem.fi@SD",
       "streams": [
         {
-          "url": "https://yletv.akamaized.net/hls/live/622367/yletvteemafemfin/index.m3u8",
+          "url": "https://yletvworld.akamaized.net/hls/live/622547/yletvteemafemw/index.m3u8",
           "direct_web": true,
-          "source": "Free-TV FI",
+          "latency_ms": 409,
+          "source": "IPTV-Org FI",
           "headers": {}
         },
         {
-          "url": "https://yletvworld.akamaized.net/hls/live/622547/yletvteemafemw/index.m3u8",
+          "url": "https://yletv.akamaized.net/hls/live/622367/yletvteemafemfin/index.m3u8",
           "direct_web": true,
-          "source": "IPTV-Org FI",
+          "latency_ms": 490,
+          "source": "Free-TV FI",
           "headers": {}
         }
       ],
@@ -4714,6 +4993,7 @@
         {
           "url": "https://kanal24-live.lg.mncdn.com/kanal24_turkmedya/live.m3u8",
           "direct_web": true,
+          "latency_ms": 558,
           "source": "IPTV-Org TR",
           "headers": {}
         }
@@ -4731,6 +5011,7 @@
         {
           "url": "https://360tv-live.lg.mncdn.com/tv360_turkmedya/live.m3u8",
           "direct_web": true,
+          "latency_ms": 553,
           "source": "IPTV-Org TR",
           "headers": {}
         }
@@ -4748,6 +5029,7 @@
         {
           "url": "https://hls.4utv.live/hls/stream.m3u8",
           "direct_web": true,
+          "latency_ms": 275,
           "source": "IPTV-Org TR",
           "headers": {}
         }
@@ -4765,6 +5047,7 @@
         {
           "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/ahaber/ahaber.m3u8",
           "direct_web": false,
+          "latency_ms": 2231,
           "source": "IPTV-Org TR",
           "headers": {}
         }
@@ -4782,6 +5065,7 @@
         {
           "url": "https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/anewshd.m3u8",
           "direct_web": true,
+          "latency_ms": 433,
           "source": "IPTV-Org TR",
           "headers": {}
         }
@@ -4799,46 +5083,13 @@
         {
           "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/apara/apara.m3u8",
           "direct_web": false,
+          "latency_ms": 1337,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": false,
       "chno": 275
-    },
-    {
-      "name": "A Spor",
-      "country": "TR",
-      "group": "Spor",
-      "logo": "https://i.imgur.com/ZhkZzLf.png",
-      "tvg_id": "ASpor.tr@SD",
-      "streams": [
-        {
-          "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/aspor/aspor.m3u8",
-          "direct_web": false,
-          "source": "IPTV-Org TR",
-          "headers": {}
-        }
-      ],
-      "direct_web": false,
-      "chno": 276
-    },
-    {
-      "name": "A2TV",
-      "country": "TR",
-      "group": "Ulusal / Genel",
-      "logo": "https://iatv.tmgrup.com.tr/site/v2/a2tv/i/a2tv-logo.png",
-      "tvg_id": "A2TV.tr@SD",
-      "streams": [
-        {
-          "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/a2tv/a2tv.m3u8",
-          "direct_web": false,
-          "source": "IPTV-Org TR",
-          "headers": {}
-        }
-      ],
-      "direct_web": false,
-      "chno": 277
     },
     {
       "name": "AS TV",
@@ -4850,12 +5101,13 @@
         {
           "url": "https://live.artidijitalmedya.com/artidijital_astv/astv/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 1247,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 278
+      "chno": 276
     },
     {
       "name": "ATV Alanya",
@@ -4867,12 +5119,13 @@
         {
           "url": "https://cdn-alanyatv.yayin.com.tr/alanyatv/alanyatv/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 566,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 279
+      "chno": 277
     },
     {
       "name": "Agro TV",
@@ -4884,12 +5137,13 @@
         {
           "url": "https://agro.fatihdemirsoy.com:8181/memfs/master.m3u8",
           "direct_web": false,
+          "latency_ms": 777,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": false,
-      "chno": 280
+      "chno": 278
     },
     {
       "name": "Aksu TV",
@@ -4901,12 +5155,13 @@
         {
           "url": "https://live.artidijitalmedya.com/artidijital_aksutv/aksutv/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 1202,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 281
+      "chno": 279
     },
     {
       "name": "Al-Zahra TV Turkic",
@@ -4918,12 +5173,13 @@
         {
           "url": "https://live.al-zahratv.com/live/playlist.m3u8",
           "direct_web": false,
+          "latency_ms": 419,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": false,
-      "chno": 282
+      "chno": 280
     },
     {
       "name": "Almahriah TV",
@@ -4935,12 +5191,13 @@
         {
           "url": "https://starmenajo.com/hls/almahriah/index.m3u8",
           "direct_web": true,
+          "latency_ms": 298,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 283
+      "chno": 281
     },
     {
       "name": "Anadolu Net TV",
@@ -4952,12 +5209,13 @@
         {
           "url": "https://live.artidijitalmedya.com/artidijital_anadolunet/anadolunet/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 1303,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 284
+      "chno": 282
     },
     {
       "name": "BBC First Turkiye",
@@ -4969,6 +5227,7 @@
         {
           "url": "http://88.212.7.14/live/bbc_first/index.m3u8",
           "direct_web": false,
+          "latency_ms": 132,
           "source": "IPTV-Org TR",
           "headers": {
             "http-user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
@@ -4976,7 +5235,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 285
+      "chno": 283
     },
     {
       "name": "BRTV",
@@ -4988,12 +5247,13 @@
         {
           "url": "https://live.artidijitalmedya.com/artidijital_brtv/brtv/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 1205,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 286
+      "chno": 284
     },
     {
       "name": "Beyaz TV",
@@ -5005,12 +5265,13 @@
         {
           "url": "https://beyaztv-live.daioncdn.net/beyaztv/beyaztv.m3u8",
           "direct_web": false,
+          "latency_ms": 421,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": false,
-      "chno": 287
+      "chno": 285
     },
     {
       "name": "Bi Kanal",
@@ -5022,12 +5283,13 @@
         {
           "url": "https://bikanal-live.ercdn.net/bikanal/bikanal.m3u8",
           "direct_web": true,
+          "latency_ms": 616,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 288
+      "chno": 286
     },
     {
       "name": "Bir TV",
@@ -5039,12 +5301,13 @@
         {
           "url": "https://edge.taksimbilisim.com/birtv/bant1/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 716,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 289
+      "chno": 287
     },
     {
       "name": "Bric ve Satranc TV",
@@ -5056,12 +5319,13 @@
         {
           "url": "http://139.162.182.79/live/test/index.m3u8",
           "direct_web": true,
+          "latency_ms": 98,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 290
+      "chno": 288
     },
     {
       "name": "CNBC-e",
@@ -5073,12 +5337,13 @@
         {
           "url": "https://hnpsechtsc.turknet.ercdn.net/xpnvudnlsv/cnbc-e/cnbc-e.m3u8",
           "direct_web": false,
+          "latency_ms": 1760,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": false,
-      "chno": 291
+      "chno": 289
     },
     {
       "name": "CNN Türk",
@@ -5090,12 +5355,13 @@
         {
           "url": "http://85.117.61.84/cnnturk/index.m3u8",
           "direct_web": true,
+          "latency_ms": 425,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 292
+      "chno": 290
     },
     {
       "name": "Cartoon Network",
@@ -5107,12 +5373,13 @@
         {
           "url": "http://176.65.153.40:6002/play/a013/index.m3u8",
           "direct_web": true,
+          "latency_ms": 1705,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 293
+      "chno": 291
     },
     {
       "name": "Ciftci TV",
@@ -5124,12 +5391,13 @@
         {
           "url": "https://live.artidijitalmedya.com/artidijital_ciftcitv/ciftcitv/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 1173,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 294
+      "chno": 292
     },
     {
       "name": "Cine 1",
@@ -5141,12 +5409,13 @@
         {
           "url": "https://canliyayin.cine1.com.tr/memfs/cbaef080-a742-4644-9e9e-2b9f6a5103c3.m3u8",
           "direct_web": false,
+          "latency_ms": 551,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": false,
-      "chno": 295
+      "chno": 293
     },
     {
       "name": "DHA",
@@ -5158,12 +5427,13 @@
         {
           "url": "https://603c568fccdf5.streamlock.net/live/dhaweb1_C5efC/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 847,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 296
+      "chno": 294
     },
     {
       "name": "DMAX",
@@ -5175,12 +5445,13 @@
         {
           "url": "https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/dmaxhd.m3u8",
           "direct_web": true,
+          "latency_ms": 395,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 297
+      "chno": 295
     },
     {
       "name": "Deniz Postasi TV",
@@ -5192,12 +5463,13 @@
         {
           "url": "https://live.artidijitalmedya.com/artidijital_denizpostasi/denizpostasi/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 1181,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 298
+      "chno": 296
     },
     {
       "name": "Diyanet TV",
@@ -5209,12 +5481,13 @@
         {
           "url": "https://eustr73.mediatriple.net/videoonlylive/mtikoimxnztxlive/broadcast_5e3bf95a47e07.smil/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 693,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 299
+      "chno": 297
     },
     {
       "name": "Diyar TV",
@@ -5226,12 +5499,13 @@
         {
           "url": "https://live.artidijitalmedya.com/artidijital_diyartv/diyartv/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 1074,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 300
+      "chno": 298
     },
     {
       "name": "Dost TV",
@@ -5243,12 +5517,13 @@
         {
           "url": "https://dost.stream.emsal.im/tv/live.m3u8",
           "direct_web": true,
+          "latency_ms": 355,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 301
+      "chno": 299
     },
     {
       "name": "Dream Turk",
@@ -5260,12 +5535,13 @@
         {
           "url": "https://live.duhnet.tv/S2/HLS_LIVE/dreamturknp/playlist.m3u8",
           "direct_web": false,
+          "latency_ms": 429,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": false,
-      "chno": 302
+      "chno": 300
     },
     {
       "name": "ERTV",
@@ -5277,12 +5553,13 @@
         {
           "url": "https://live.artidijitalmedya.com/artidijital_ertv_new/ertv/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 1169,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 303
+      "chno": 301
     },
     {
       "name": "ETV Kayseri",
@@ -5294,12 +5571,13 @@
         {
           "url": "https://live.artidijitalmedya.com/artidijital_etv/etv/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 1228,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 304
+      "chno": 302
     },
     {
       "name": "Edessa TV",
@@ -5311,12 +5589,13 @@
         {
           "url": "https://canli.edessatv.com/hls/stream.m3u8",
           "direct_web": true,
+          "latency_ms": 490,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 305
+      "chno": 303
     },
     {
       "name": "Ekoturk",
@@ -5328,12 +5607,13 @@
         {
           "url": "https://cdn.ekoturk.net/hls/master.m3u8",
           "direct_web": true,
+          "latency_ms": 727,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 306
+      "chno": 304
     },
     {
       "name": "Elsharq TV",
@@ -5345,12 +5625,13 @@
         {
           "url": "https://mn-nl.mncdn.com/elsharq_live/live/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 609,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 307
+      "chno": 305
     },
     {
       "name": "Euro D",
@@ -5362,12 +5643,13 @@
         {
           "url": "https://live.duhnet.tv/S2/HLS_LIVE/eurodnp/playlist.m3u8",
           "direct_web": false,
+          "latency_ms": 378,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": false,
-      "chno": 308
+      "chno": 306
     },
     {
       "name": "EuroStar",
@@ -5379,12 +5661,13 @@
         {
           "url": "https://parsa-tv.ya267961.workers.dev/Euro-Star",
           "direct_web": true,
+          "latency_ms": 948,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 309
+      "chno": 307
     },
     {
       "name": "FB TV",
@@ -5396,12 +5679,13 @@
         {
           "url": "http://1hskrdto.rocketcdn.com/fenerbahcetv.smil/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 408,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 310
+      "chno": 308
     },
     {
       "name": "Finans Turk TV",
@@ -5413,12 +5697,13 @@
         {
           "url": "https://yayin30.haber100.com/live/finansturk/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 972,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 311
+      "chno": 309
     },
     {
       "name": "Flash Haber TV",
@@ -5430,12 +5715,13 @@
         {
           "url": "https://b01c02nl.mediatriple.net/videoonlylive/mtyycglqauzjhlive/broadcast_67c053c48829f.smil/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 825,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 312
+      "chno": 310
     },
     {
       "name": "HTSpor TV",
@@ -5447,12 +5733,13 @@
         {
           "url": "https://ciner.daioncdn.net/ht-spor/ht-spor.m3u8?app=web",
           "direct_web": false,
+          "latency_ms": 1003,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": false,
-      "chno": 313
+      "chno": 311
     },
     {
       "name": "Haber Global",
@@ -5464,12 +5751,13 @@
         {
           "url": "https://tv.ensonhaber.com/haberglobal/haberglobal.m3u8",
           "direct_web": true,
+          "latency_ms": 478,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 314
+      "chno": 312
     },
     {
       "name": "Haber61 TV",
@@ -5481,12 +5769,13 @@
         {
           "url": "https://cdn-haber61tv.yayin.com.tr/haber61tv/smil:haber61tv.smil/index.m3u8",
           "direct_web": true,
+          "latency_ms": 467,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 315
+      "chno": 313
     },
     {
       "name": "Haberturk TV",
@@ -5498,12 +5787,13 @@
         {
           "url": "https://tv.ensonhaber.com/haberturk/haberturk.m3u8",
           "direct_web": true,
+          "latency_ms": 448,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 316
+      "chno": 314
     },
     {
       "name": "Halk TV",
@@ -5515,12 +5805,13 @@
         {
           "url": "https://halktv-live.daioncdn.net/halktv/halktv.m3u8",
           "direct_web": false,
+          "latency_ms": 433,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": false,
-      "chno": 317
+      "chno": 315
     },
     {
       "name": "Ilke TV",
@@ -5532,12 +5823,13 @@
         {
           "url": "https://stream.ilketv.com.tr/hls/ilkecanli.m3u8",
           "direct_web": true,
+          "latency_ms": 222,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 318
+      "chno": 316
     },
     {
       "name": "KRT",
@@ -5549,12 +5841,13 @@
         {
           "url": "https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/krthd.m3u8",
           "direct_web": true,
+          "latency_ms": 374,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 319
+      "chno": 317
     },
     {
       "name": "Kanal 12",
@@ -5566,12 +5859,13 @@
         {
           "url": "https://live.artidijitalmedya.com/artidijital_kanal12/kanal12/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 1235,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 320
+      "chno": 318
     },
     {
       "name": "Kanal 15",
@@ -5583,12 +5877,13 @@
         {
           "url": "https://live.artidijitalmedya.com/artidijital_kanal15/kanal15/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 1082,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 321
+      "chno": 319
     },
     {
       "name": "Kanal 23",
@@ -5600,12 +5895,13 @@
         {
           "url": "https://cdn-kanal23.yayin.com.tr/kanal23/index.m3u8",
           "direct_web": true,
+          "latency_ms": 495,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 322
+      "chno": 320
     },
     {
       "name": "Kanal 26",
@@ -5617,12 +5913,13 @@
         {
           "url": "https://live.artidijitalmedya.com/artidijital_kanal26/kanal26/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 1163,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 323
+      "chno": 321
     },
     {
       "name": "Kanal 58",
@@ -5634,12 +5931,13 @@
         {
           "url": "https://live.artidijitalmedya.com/artidijital_kanal58/kanal58/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 1090,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 324
+      "chno": 322
     },
     {
       "name": "Kanal 7 Avrupa",
@@ -5651,12 +5949,13 @@
         {
           "url": "https://livetv.radyotvonline.net/kanal7live/kanal7avr/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 712,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 325
+      "chno": 323
     },
     {
       "name": "Kanal D",
@@ -5668,12 +5967,13 @@
         {
           "url": "https://demiroren.daioncdn.net/kanald/kanald.m3u8?app=kanald_web&ce=3",
           "direct_web": false,
+          "latency_ms": 949,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": false,
-      "chno": 326
+      "chno": 324
     },
     {
       "name": "Kanal Firat",
@@ -5685,12 +5985,13 @@
         {
           "url": "https://live.artidijitalmedya.com/artidijital_kanalfirat/kanalfirat/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 1133,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 327
+      "chno": 325
     },
     {
       "name": "Kanal V",
@@ -5702,12 +6003,13 @@
         {
           "url": "https://live.artidijitalmedya.com/artidijital_kanalv/kanalv/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 1105,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 328
+      "chno": 326
     },
     {
       "name": "Kay TV",
@@ -5719,12 +6021,13 @@
         {
           "url": "https://live.artidijitalmedya.com/artidijital_kaytv/kaytv/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 1150,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 329
+      "chno": 327
     },
     {
       "name": "Kayi TV",
@@ -5736,12 +6039,13 @@
         {
           "url": "https://mediaserver1.castpin.com/hls/kayitv/index.m3u8",
           "direct_web": true,
+          "latency_ms": 291,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 330
+      "chno": 328
     },
     {
       "name": "Kent Turk",
@@ -5753,12 +6057,13 @@
         {
           "url": "https://live.artidijitalmedya.com/artidijital_kentturktv/kentturktv/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 1067,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 331
+      "chno": 329
     },
     {
       "name": "Kocaeli TV",
@@ -5770,12 +6075,13 @@
         {
           "url": "https://edge.taksimbilisim.com/kocaelitv/bant1/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 673,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 332
+      "chno": 330
     },
     {
       "name": "Konya Olay TV",
@@ -5787,12 +6093,13 @@
         {
           "url": "https://live.artidijitalmedya.com/artidijital_konyaolaytv/konyaolaytv/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 1168,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 333
+      "chno": 331
     },
     {
       "name": "Lalegul TV",
@@ -5804,12 +6111,13 @@
         {
           "url": "https://lbl.netmedya.net/hls/lalegultv.m3u8",
           "direct_web": true,
+          "latency_ms": 555,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 334
+      "chno": 332
     },
     {
       "name": "Life TV",
@@ -5821,12 +6129,13 @@
         {
           "url": "https://live.artidijitalmedya.com/artidijital_lifetv/lifetv/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 1137,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 335
+      "chno": 333
     },
     {
       "name": "Luys TV",
@@ -5838,12 +6147,13 @@
         {
           "url": "https://b01c02nl.mediatriple.net/videoonlylive/mtpayqrfkgirxelive/broadcast_5e91c5ac96898.smil/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 738,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 336
+      "chno": 334
     },
     {
       "name": "MaviKaradeniz TV",
@@ -5855,12 +6165,13 @@
         {
           "url": "https://live.artidijitalmedya.com/artidijital_mavikaradeniz/mavikaradeniz/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 1120,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 337
+      "chno": 335
     },
     {
       "name": "Med Muzik",
@@ -5872,12 +6183,13 @@
         {
           "url": "http://54.36.110.140/live3/live3.m3u8",
           "direct_web": true,
+          "latency_ms": 140,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 338
+      "chno": 336
     },
     {
       "name": "Mekameleen TV",
@@ -5889,12 +6201,31 @@
         {
           "url": "https://mn-nl.mncdn.com/mekameleen/smil:mekameleentv.smil/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 453,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 339
+      "chno": 337
+    },
+    {
+      "name": "Meltem TV",
+      "country": "TR",
+      "group": "Ulusal / Genel",
+      "logo": "https://i.imgur.com/C3m6w5S.png",
+      "tvg_id": "MeltemTV.tr@SD",
+      "streams": [
+        {
+          "url": "https://vhxyrsly.rocketcdn.com/meltemtv/playlist.m3u8",
+          "direct_web": true,
+          "latency_ms": 874,
+          "source": "IPTV-Org TR",
+          "headers": {}
+        }
+      ],
+      "direct_web": true,
+      "chno": 338
     },
     {
       "name": "Mercan TV",
@@ -5906,12 +6237,13 @@
         {
           "url": "https://live.artidijitalmedya.com/artidijital_mercantv/mercantv/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 1166,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 340
+      "chno": 339
     },
     {
       "name": "Minika Cocuk",
@@ -5923,12 +6255,13 @@
         {
           "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/minikago_cocuk/minikago_cocuk.m3u8",
           "direct_web": false,
+          "latency_ms": 2624,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": false,
-      "chno": 341
+      "chno": 340
     },
     {
       "name": "Moj TV",
@@ -5940,12 +6273,13 @@
         {
           "url": "https://mojhls.wns.live/hls/stream.m3u8",
           "direct_web": true,
+          "latency_ms": 235,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 342
+      "chno": 341
     },
     {
       "name": "NTV",
@@ -5957,12 +6291,13 @@
         {
           "url": "https://dogus.daioncdn.net/ntv/ntv.m3u8?app=ntv_web",
           "direct_web": false,
+          "latency_ms": 925,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": false,
-      "chno": 343
+      "chno": 342
     },
     {
       "name": "Number 1 Ask",
@@ -5974,12 +6309,13 @@
         {
           "url": "https://b01c02nl.mediatriple.net/videoonlylive/mtkgeuihrlfwlive/u_stream_5c9e18f9cea15_1/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 553,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 344
+      "chno": 343
     },
     {
       "name": "Number 1 Damar",
@@ -5991,12 +6327,13 @@
         {
           "url": "https://b01c02nl.mediatriple.net/videoonlylive/mtkgeuihrlfwlive/u_stream_5c9e198784bdc_1/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 529,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 345
+      "chno": 344
     },
     {
       "name": "Number 1 Dance",
@@ -6008,12 +6345,13 @@
         {
           "url": "https://b01c02nl.mediatriple.net/videoonlylive/mtkgeuihrlfwlive/u_stream_5c9e2aa8acf44_1/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 539,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 346
+      "chno": 345
     },
     {
       "name": "Number 1 TV",
@@ -6025,12 +6363,13 @@
         {
           "url": "https://b01c02nl.mediatriple.net/videoonlylive/mtkgeuihrlfwlive/broadcast_5c9e17cd59e8b.smil/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 482,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 347
+      "chno": 346
     },
     {
       "name": "OBB TV",
@@ -6042,12 +6381,13 @@
         {
           "url": "https://api-tv33.yayin.com.tr/ordubeltv/video.m3u8",
           "direct_web": true,
+          "latency_ms": 590,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 348
+      "chno": 347
     },
     {
       "name": "OlayTurk TV",
@@ -6059,12 +6399,13 @@
         {
           "url": "https://live.artidijitalmedya.com/artidijital_olayturk/olayturk/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 1149,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 349
+      "chno": 348
     },
     {
       "name": "Pati TV",
@@ -6076,12 +6417,13 @@
         {
           "url": "https://patitv.radyotelekomtv.com:3958/live/patitvlive.m3u8",
           "direct_web": true,
+          "latency_ms": 250,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 350
+      "chno": 349
     },
     {
       "name": "Persiana Turkiye",
@@ -6093,12 +6435,13 @@
         {
           "url": "https://turkhls.persiana.live/hls/stream.m3u8",
           "direct_web": true,
+          "latency_ms": 271,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 351
+      "chno": 350
     },
     {
       "name": "Power Dance",
@@ -6110,12 +6453,13 @@
         {
           "url": "https://livetv.powerapp.com.tr/dance/dance.smil/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 1249,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 352
+      "chno": 351
     },
     {
       "name": "Power Love",
@@ -6127,12 +6471,13 @@
         {
           "url": "https://livetv.powerapp.com.tr/plove/love.smil/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 1187,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 353
+      "chno": 352
     },
     {
       "name": "Power TV",
@@ -6144,12 +6489,13 @@
         {
           "url": "https://livetv.powerapp.com.tr/powerTV/powerhd.smil/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 1309,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 354
+      "chno": 353
     },
     {
       "name": "PowerTurk Akustik",
@@ -6161,12 +6507,13 @@
         {
           "url": "https://livetv.powerapp.com.tr/pturkakustik/akustik.smil/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 1263,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 355
+      "chno": 354
     },
     {
       "name": "PowerTurk Slow",
@@ -6178,12 +6525,13 @@
         {
           "url": "https://livetv.powerapp.com.tr/pturkslow/slow.smil/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 1203,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 356
+      "chno": 355
     },
     {
       "name": "PowerTurk TV",
@@ -6195,12 +6543,13 @@
         {
           "url": "https://live.artidijitalmedya.com/artidijital_powerturktv/powerturktv/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 1201,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 357
+      "chno": 356
     },
     {
       "name": "PowerTurk Taptaze",
@@ -6212,12 +6561,13 @@
         {
           "url": "https://livetv.powerapp.com.tr/pturktaptaze/taptaze.smil/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 1332,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 358
+      "chno": 357
     },
     {
       "name": "Saban TV",
@@ -6229,6 +6579,7 @@
         {
           "url": "https://radyotelekomtv.com/player/m3u8/f602c115ad39b05b388785cd07bb0027/f602c115ad39b05b388785cd07bb0027.m3u8",
           "direct_web": false,
+          "latency_ms": 377,
           "source": "IPTV-Org TR",
           "headers": {
             "http-referrer": "https://www.sabantv.net/"
@@ -6236,7 +6587,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 359
+      "chno": 358
     },
     {
       "name": "Sat 7 Turk",
@@ -6248,12 +6599,13 @@
         {
           "url": "https://live.artidijitalmedya.com/artidijital_sat7turk/sat7turk/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 1093,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 360
+      "chno": 359
     },
     {
       "name": "Semerkand TV",
@@ -6265,12 +6617,13 @@
         {
           "url": "https://b01c02nl.mediatriple.net/videoonlylive/mtisvwurbfcyslive/broadcast_58d915bd40efc.smil/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 709,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 361
+      "chno": 360
     },
     {
       "name": "Sercem TV",
@@ -6282,29 +6635,13 @@
         {
           "url": "https://canli.sercemtv.com.tr/hls/0/stream.m3u8",
           "direct_web": true,
+          "latency_ms": 310,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 362
-    },
-    {
-      "name": "Show TV",
-      "country": "TR",
-      "group": "Ulusal / Genel",
-      "logo": "https://i.imgur.com/1l7SCCu.png",
-      "tvg_id": "ShowTV.tr@SD",
-      "streams": [
-        {
-          "url": "https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showtv/showtv_1080p.m3u8",
-          "direct_web": false,
-          "source": "IPTV-Org TR",
-          "headers": {}
-        }
-      ],
-      "direct_web": false,
-      "chno": 363
+      "chno": 361
     },
     {
       "name": "Show Turk",
@@ -6316,12 +6653,13 @@
         {
           "url": "https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showturk/showturk.m3u8",
           "direct_web": false,
+          "latency_ms": 1235,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": false,
-      "chno": 364
+      "chno": 362
     },
     {
       "name": "Spacetoon Turkey",
@@ -6333,6 +6671,7 @@
         {
           "url": "https://live-tr-next.spacetoongo.com/ST_TR_NEXT/hls/h7qefeiwfbjn1.m3u8",
           "direct_web": false,
+          "latency_ms": 1182,
           "source": "IPTV-Org TR",
           "headers": {
             "http-referrer": "https://spacetoon.com.tr/"
@@ -6340,7 +6679,7 @@
         }
       ],
       "direct_web": false,
-      "chno": 365
+      "chno": 363
     },
     {
       "name": "Star TV",
@@ -6352,12 +6691,13 @@
         {
           "url": "https://dogus.daioncdn.net/startv/startv_720p.m3u8?app=a20ac41e-bdc3-4aa1-934d-26b484480ac9&ce=3&sid=8l4w3lst4co5",
           "direct_web": false,
+          "latency_ms": 352,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": false,
-      "chno": 366
+      "chno": 364
     },
     {
       "name": "Sun RTV",
@@ -6369,12 +6709,13 @@
         {
           "url": "https://live.artidijitalmedya.com/artidijital_sunrtv/sunrtv/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 1052,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 367
+      "chno": 365
     },
     {
       "name": "Sözcü TV",
@@ -6386,12 +6727,13 @@
         {
           "url": "https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/szchd.m3u8",
           "direct_web": true,
+          "latency_ms": 373,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 368
+      "chno": 366
     },
     {
       "name": "TBMM TV",
@@ -6403,12 +6745,13 @@
         {
           "url": "https://meclistv-live.ercdn.net/meclistv/meclistv.m3u8",
           "direct_web": true,
+          "latency_ms": 497,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 369
+      "chno": 367
     },
     {
       "name": "TGRT Haber",
@@ -6420,29 +6763,13 @@
         {
           "url": "https://canli.tgrthaber.com/tgrt.m3u8",
           "direct_web": true,
+          "latency_ms": 260,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 370
-    },
-    {
-      "name": "TJK TV",
-      "country": "TR",
-      "group": "Spor",
-      "logo": "https://i.imgur.com/3zHdkYG.png",
-      "tvg_id": "TJKTV.tr@SD",
-      "streams": [
-        {
-          "url": "https://tjktv-live.tjk.org/tjktv.m3u8",
-          "direct_web": true,
-          "source": "IPTV-Org TR",
-          "headers": {}
-        }
-      ],
-      "direct_web": true,
-      "chno": 371
+      "chno": 368
     },
     {
       "name": "TRT 1",
@@ -6454,12 +6781,13 @@
         {
           "url": "https://tv-trt1.medya.trt.com.tr/master.m3u8",
           "direct_web": true,
+          "latency_ms": 659,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 372
+      "chno": 369
     },
     {
       "name": "TRT Arabi",
@@ -6471,12 +6799,13 @@
         {
           "url": "https://tv-trtarabi.medya.trt.com.tr/master.m3u8",
           "direct_web": true,
+          "latency_ms": 489,
           "source": "Free-TV TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 373
+      "chno": 370
     },
     {
       "name": "TRT Avaz",
@@ -6488,12 +6817,13 @@
         {
           "url": "https://tv-trtavaz.medya.trt.com.tr/master.m3u8",
           "direct_web": true,
+          "latency_ms": 341,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 374
+      "chno": 371
     },
     {
       "name": "TRT Belgesel",
@@ -6505,12 +6835,13 @@
         {
           "url": "https://tv-trtbelgesel-dai.medya.trt.com.tr/master.m3u8",
           "direct_web": true,
+          "latency_ms": 634,
           "source": "Free-TV TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 375
+      "chno": 372
     },
     {
       "name": "TRT Diyanet Cocuk",
@@ -6522,12 +6853,13 @@
         {
           "url": "https://tv-trtdiyanetcocuk.medya.trt.com.tr/master.m3u8",
           "direct_web": true,
+          "latency_ms": 708,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 376
+      "chno": 373
     },
     {
       "name": "TRT EBA",
@@ -6539,12 +6871,13 @@
         {
           "url": "https://tv-e-okul01.medya.trt.com.tr/master.m3u8",
           "direct_web": true,
+          "latency_ms": 464,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 377
+      "chno": 374
     },
     {
       "name": "TRT EBA Ilkokul",
@@ -6556,12 +6889,13 @@
         {
           "url": "https://tv-e-okul00.medya.trt.com.tr/master.m3u8",
           "direct_web": true,
+          "latency_ms": 852,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 378
+      "chno": 375
     },
     {
       "name": "TRT EBA Lise",
@@ -6573,12 +6907,13 @@
         {
           "url": "https://tv-e-okul02.medya.trt.com.tr/master.m3u8",
           "direct_web": true,
+          "latency_ms": 2201,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 379
+      "chno": 376
     },
     {
       "name": "TRT Genc",
@@ -6590,12 +6925,13 @@
         {
           "url": "https://tv-trtgenc.medya.trt.com.tr/master.m3u8",
           "direct_web": true,
+          "latency_ms": 784,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 380
+      "chno": 377
     },
     {
       "name": "TRT Haber",
@@ -6607,12 +6943,13 @@
         {
           "url": "https://tv-trthaber.medya.trt.com.tr/master.m3u8",
           "direct_web": true,
+          "latency_ms": 812,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 381
+      "chno": 378
     },
     {
       "name": "TRT Kurdi",
@@ -6624,12 +6961,13 @@
         {
           "url": "https://tv-trtkurdi.medya.trt.com.tr/master.m3u8",
           "direct_web": true,
+          "latency_ms": 632,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 382
+      "chno": 379
     },
     {
       "name": "TRT Müzik",
@@ -6641,12 +6979,13 @@
         {
           "url": "https://tv-trtmuzik.medya.trt.com.tr/master.m3u8",
           "direct_web": true,
+          "latency_ms": 531,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 383
+      "chno": 380
     },
     {
       "name": "TRT Spor Yildiz",
@@ -6658,12 +6997,13 @@
         {
           "url": "https://trt.daioncdn.net/trtspor-yildiz/master.m3u8?app=web&platform=trtspor",
           "direct_web": false,
+          "latency_ms": 947,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": false,
-      "chno": 384
+      "chno": 381
     },
     {
       "name": "TRT Turk",
@@ -6675,12 +7015,13 @@
         {
           "url": "https://tv-trtturk.medya.trt.com.tr/master.m3u8",
           "direct_web": true,
+          "latency_ms": 772,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 385
+      "chno": 382
     },
     {
       "name": "TRT World",
@@ -6692,12 +7033,13 @@
         {
           "url": "https://tv-trtworld.medya.trt.com.tr/master.m3u8",
           "direct_web": true,
+          "latency_ms": 637,
           "source": "Free-TV TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 386
+      "chno": 383
     },
     {
       "name": "TRT Çocuk",
@@ -6709,12 +7051,13 @@
         {
           "url": "https://tv-trtcocuk.medya.trt.com.tr/master.m3u8",
           "direct_web": true,
+          "latency_ms": 597,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 387
+      "chno": 384
     },
     {
       "name": "TV",
@@ -6726,12 +7069,13 @@
         {
           "url": "https://live.artidijitalmedya.com/artidijital_estv/estv/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 1239,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 388
+      "chno": 385
     },
     {
       "name": "TV 264",
@@ -6743,12 +7087,13 @@
         {
           "url": "https://b01c02nl.mediatriple.net/videoonlylive/mtdxkkitgbrckilive/broadcast_5ee244263fd6d.smil/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 904,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 389
+      "chno": 386
     },
     {
       "name": "TV 4",
@@ -6760,12 +7105,13 @@
         {
           "url": "https://tv4-live.lg.mncdn.com/tv4_turkmedya/live.m3u8",
           "direct_web": true,
+          "latency_ms": 697,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 390
+      "chno": 387
     },
     {
       "name": "TV 42",
@@ -6777,12 +7123,13 @@
         {
           "url": "https://canliyayin.tv42.com.tr/memfs/0c8c4bc7-550a-4239-8e3d-6f4d768391bb.m3u8",
           "direct_web": false,
+          "latency_ms": 651,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": false,
-      "chno": 391
+      "chno": 388
     },
     {
       "name": "TV Den",
@@ -6794,12 +7141,13 @@
         {
           "url": "http://canli.tvden.com.tr/hls/live.m3u8",
           "direct_web": true,
+          "latency_ms": 536,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 392
+      "chno": 389
     },
     {
       "name": "TV8",
@@ -6811,12 +7159,31 @@
         {
           "url": "https://tv8.daioncdn.net/tv8/tv8.m3u8?app=7ddc255a-ef47-4e81-ab14-c0e5f2949788&ce=3",
           "direct_web": false,
+          "latency_ms": 1077,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": false,
-      "chno": 393
+      "chno": 390
+    },
+    {
+      "name": "Tele 1",
+      "country": "TR",
+      "group": "Ulusal / Genel",
+      "logo": "https://upload.wikimedia.org/wikipedia/tr/4/43/Tele1_logosu.png",
+      "tvg_id": "Tele1.tr@SD",
+      "streams": [
+        {
+          "url": "https://tele1-live.ercdn.net/tele1/tele1.m3u8",
+          "direct_web": true,
+          "latency_ms": 529,
+          "source": "IPTV-Org TR",
+          "headers": {}
+        }
+      ],
+      "direct_web": true,
+      "chno": 391
     },
     {
       "name": "Tempo TV",
@@ -6828,12 +7195,13 @@
         {
           "url": "https://live.artidijitalmedya.com/artidijital_tempotv/tempotv/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 1086,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 394
+      "chno": 392
     },
     {
       "name": "Thaqalayn TV",
@@ -6845,12 +7213,13 @@
         {
           "url": "http://62.60.207.173:8080/hls/thaqalayn/index.m3u8",
           "direct_web": true,
+          "latency_ms": 1364,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 395
+      "chno": 393
     },
     {
       "name": "Tivi 6",
@@ -6862,12 +7231,13 @@
         {
           "url": "https://live.artidijitalmedya.com/artidijital_tivi6/tivi6/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 1250,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 396
+      "chno": 394
     },
     {
       "name": "Tivibu Spor",
@@ -6879,12 +7249,13 @@
         {
           "url": "https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/tivibusporhd.m3u8",
           "direct_web": true,
+          "latency_ms": 261,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 397
+      "chno": 395
     },
     {
       "name": "Ton TV",
@@ -6896,12 +7267,13 @@
         {
           "url": "https://live.artidijitalmedya.com/artidijital_tontv/tontv/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 1076,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 398
+      "chno": 396
     },
     {
       "name": "Trabzon Buyuksehir Belediyesi TV",
@@ -6913,12 +7285,13 @@
         {
           "url": "https://tv191.radyotelekom.com.tr:3612/stream/play.m3u8",
           "direct_web": true,
+          "latency_ms": 382,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 399
+      "chno": 397
     },
     {
       "name": "Urfa Natik TV",
@@ -6930,12 +7303,13 @@
         {
           "url": "https://live.artidijitalmedya.com/artidijital_urfanatiktv/urfanatiktv/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 1224,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 400
+      "chno": 398
     },
     {
       "name": "Van 65 TV",
@@ -6947,12 +7321,13 @@
         {
           "url": "https://live.artidijitalmedya.com/artidijital_van65/van65/playlist.m3u8",
           "direct_web": true,
+          "latency_ms": 1190,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 401
+      "chno": 399
     },
     {
       "name": "Vav TV",
@@ -6964,12 +7339,13 @@
         {
           "url": "https://playlist.fasttvcdn.com/pl/rfrk9821hdy9dayo8wfyha/kltr-sanat-tv/playlist.m3u8",
           "direct_web": false,
+          "latency_ms": 609,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": false,
-      "chno": 402
+      "chno": 400
     },
     {
       "name": "YOL TV",
@@ -6981,12 +7357,13 @@
         {
           "url": "https://live.yoltv.com/hls/stream.m3u8",
           "direct_web": true,
+          "latency_ms": 618,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 403
+      "chno": 401
     },
     {
       "name": "Zarok TV",
@@ -6998,12 +7375,13 @@
         {
           "url": "https://zindikurmanci.zaroktv.com.tr/hls/stream.m3u8",
           "direct_web": true,
+          "latency_ms": 509,
           "source": "IPTV-Org TR",
           "headers": {}
         }
       ],
       "direct_web": true,
-      "chno": 404
+      "chno": 402
     }
   ]
 }
