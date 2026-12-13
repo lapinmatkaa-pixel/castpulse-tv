@@ -1,0 +1,35 @@
+name: CastPulse TV Auto-Updater
+
+on:
+  schedule:
+    - cron: '0 */6 * * *' # Her 6 saatte bir otomatik çalışır
+  workflow_dispatch:       # GitHub üzerinden manuel tetikleme izni
+
+permissions:
+  contents: write
+
+jobs:
+  build-playlist:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu Çek
+        uses: actions/checkout@v4
+
+      - name: Python Kurulumu
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Bağımlılıkları Yükle
+        run: pip install requests
+
+      - name: Akışları Topla ve Doğrula
+        run: python scripts/aggregator.py
+
+      - name: Güncel Listeleri Depoya İşle (Commit & Push)
+        run: |
+          git config user.name "CastPulse Bot"
+          git config user.email "bot@castpulse.local"
+          git add dist/channels.json dist/playlist.m3u8
+          git commit -m "chore(streams): yayın listesi güncellendi [skip ci]" || exit 0
+          git push
