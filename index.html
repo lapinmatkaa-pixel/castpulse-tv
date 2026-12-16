@@ -84,6 +84,15 @@
     .num-disp { background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:8px; text-align:center; font-size:1.2rem; font-weight:700; min-height:40px; }
     .num-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
     .num-key { background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:10px; font-size:.95rem; font-weight:600; cursor:pointer; }
+    .modal-card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:14px; width:min(520px,100%); max-height:75dvh; display:flex; flex-direction:column; gap:10px; }
+    .modal-head { display:flex; align-items:center; justify-content:space-between; gap:8px; font-weight:700; font-size:.85rem; }
+    .health-table-wrap { overflow:auto; border:1px solid var(--border); border-radius:8px; }
+    .health-table { width:100%; border-collapse:collapse; font-size:.72rem; }
+    .health-table th, .health-table td { padding:6px 8px; text-align:left; border-bottom:1px solid var(--border); }
+    .health-table th { background:var(--bg); color:var(--muted); position:sticky; top:0; }
+    .health-table th:nth-child(2), .health-table th:nth-child(3), .health-table td:nth-child(2), .health-table td:nth-child(3) { text-align:right; font-variant-numeric:tabular-nums; }
+    .health-table tr:last-child td { border-bottom:none; }
+    .health-note { color:var(--muted); font-size:.68rem; }
   </style>
 </head>
 <body>
@@ -92,6 +101,7 @@
     <div class="hdr-actions">
       <button class="btn" id="pinLockBtn">🔓 PIN</button>
       <button class="btn" id="autoResumeBtn">Oto-Başlat</button>
+      <button class="btn" id="sourcesBtn">Kaynaklar</button>
       <button class="btn" id="editPanelBtn">Düzenle</button>
       <button class="btn" id="customToggleBtn">+ M3U</button>
       <button class="btn" id="themeBtn">Tema</button>
@@ -129,6 +139,7 @@
           <button class="btn" id="recBtn" style="display:none;">⏺ Kayıt</button>
           <button class="btn" id="bufBtn" title="Tampon Süresi">Buf:20s</button>
           <button class="btn" id="pipBtn" style="display:none;">PiP</button>
+          <button class="btn" id="sleepBtn" title="Uyku Zamanlayıcısı">Uyku</button>
           <select class="btn" id="streamSelect" style="display:none;"></select>
           <select class="btn" id="audioTrackSelect" style="display:none;" title="Ses Dili"></select>
           <select class="btn" id="subTrackSelect" style="display:none;" title="Altyazı"></select>
@@ -147,6 +158,7 @@
         <div style="display:flex; gap:6px;"><input type="url" id="customUrlInput" placeholder="Harici .m3u / .m3u8 / .xspf URL..." /><button class="btn" id="loadUrlBtn">Yükle</button></div>
         <div style="display:flex; gap:6px; align-items:center;"><input type="file" id="customFileInput" accept=".m3u,.m3u8,.xspf,.xml,.txt" style="font-size:.74rem;" /><button class="btn" id="exportM3uBtn">Dışa Aktar</button></div>
         <div style="display:flex; gap:6px;"><input type="url" id="udpxyInput" placeholder="udpxy Proxy (ör. http://192.168.1.1:4022)" /><button class="btn" id="saveUdpxyBtn">Proxy Kaydet</button></div>
+        <div style="display:flex; gap:6px; align-items:center;"><button class="btn" id="backupExportBtn">⬇ Yedek İndir</button><label class="btn" style="cursor:pointer;">⬆ Yedek Yükle<input type="file" id="backupFileInput" accept=".json,application/json" style="display:none;" /></label></div>
         <div id="urlHistBar" style="display:flex; gap:5px; flex-wrap:wrap;"></div>
       </div>
       <div class="pills" id="recentBar" style="display:none;"></div>
@@ -164,6 +176,13 @@
     </div>
     <div class="grid" id="channelGrid"></div>
     <div class="sentinel" id="scrollSentinel"></div>
+  </div>
+  <div class="modal-bg" id="healthModal">
+    <div class="modal-card">
+      <div class="modal-head"><span>📡 Kaynak Sağlık Raporu</span><button class="btn" id="healthCloseBtn">Kapat</button></div>
+      <div class="health-note" id="healthNote"></div>
+      <div class="health-table-wrap" id="healthTableWrap"></div>
+    </div>
   </div>
   <div class="modal-bg" id="numpadModal"><div class="numpad"><div class="num-disp" id="numDisp">—</div><div class="num-grid" id="numKeys"></div></div></div>
   <script>
@@ -466,6 +485,106 @@
     document.getElementById('customFileInput').onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = ev => { const b = ev.target.result; b.trim().startsWith('<') && b.includes('<playlist') ? parseClientXSPF(b, 'XSPF') : parseClientM3U(b, 'Dosya'); }; r.readAsText(f); };
     document.getElementById('exportM3uBtn').onclick = () => { let out = '#EXTM3U\n'; filteredList.forEach(c => { out += `#EXTINF:-1 tvg-chno="${c.chno}" tvg-logo="${c.logo}" group-title="${c.country} | ${c.group}",${c.name}\n${c.streams[0].url}\n`; }); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([out], { type: 'audio/x-mpegurl' })); a.download = 'castpulse_custom.m3u8'; a.click(); };
     function applyDataset(chData, epgObj) { allChannels = chData.channels || []; epgData = epgObj || {}; rebuildPills(); renderRecents(); renderGrid(true); const qCh = new URLSearchParams(location.search).get('ch'); if (qCh && !currentChannel) { const f = allChannels.find(c => String(c.chno) === qCh || c.name.toLowerCase() === qCh.toLowerCase()); if (f && (!hiddenSet.has(f.name) || (editMode && (!parentalPin || pinUnlocked)))) playChannel(f); } else if (autoResume && !currentChannel && recents.length) { const l = allChannels.find(c => c.name === recents[0]); if (l) playChannel(l); } }
+    let sleepMinutes = 0, sleepEndAt = 0, sleepTick = null;
+    const sleepBtn = document.getElementById('sleepBtn');
+    const fmtRemaining = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+    const updateSleepBtn = () => {
+      if (!sleepMinutes) { sleepBtn.textContent = 'Uyku'; sleepBtn.classList.remove('active-on'); return; }
+      sleepBtn.textContent = `Uyku ${fmtRemaining(sleepEndAt - Date.now())}`;
+      sleepBtn.classList.add('active-on');
+    };
+    const stopSleepTimer = (expired = false) => {
+      clearInterval(sleepTick); sleepTick = null; sleepMinutes = 0; sleepEndAt = 0;
+      if (expired) {
+        video.pause();
+        if (hls) hls.stopLoad();
+        if (embedFrame.style.display !== 'none') embedFrame.src = '';
+        statusText.textContent = '⏰ Uyku zamanlayıcısı doldu; oynatıcı duraklatıldı.';
+      }
+      updateSleepBtn();
+    };
+    sleepBtn.onclick = () => {
+      const next = sleepMinutes === 0 ? 15 : (sleepMinutes === 15 ? 30 : (sleepMinutes === 30 ? 60 : 0));
+      stopSleepTimer(false);
+      if (!next) { statusText.textContent = '⏰ Uyku zamanlayıcısı kapatıldı.'; return; }
+      sleepMinutes = next; sleepEndAt = Date.now() + next * 60000;
+      updateSleepBtn();
+      statusText.textContent = `⏰ Uyku zamanlayıcısı: ${next} dakika.`;
+      sleepTick = setInterval(() => { if (Date.now() >= sleepEndAt) stopSleepTimer(true); else updateSleepBtn(); }, 1000);
+    };
+    const healthModal = document.getElementById('healthModal');
+    const closeHealthModal = () => healthModal.classList.remove('open');
+    document.getElementById('healthCloseBtn').onclick = closeHealthModal;
+    healthModal.onclick = e => { if (e.target === healthModal) closeHealthModal(); };
+    document.getElementById('sourcesBtn').onclick = async () => {
+      const note = document.getElementById('healthNote'), wrap = document.getElementById('healthTableWrap');
+      healthModal.classList.add('open');
+      note.textContent = 'Yükleniyor...';
+      wrap.innerHTML = '';
+      try {
+        const r = await fetch('./dist/health.json?t=' + Date.now());
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        const data = await r.json();
+        const srcObj = data && typeof data === 'object' && data.sources && typeof data.sources === 'object' && !Array.isArray(data.sources) ? data.sources : null;
+        if (!srcObj) throw new Error('Geçersiz veri');
+        const rows = Object.entries(srcObj).map(([name, v]) => {
+          const ok = Number(v?.ok), avg = v?.avg_latency_ms == null ? null : Number(v.avg_latency_ms);
+          return { name, ok: Number.isFinite(ok) ? ok : 0, avg: avg != null && Number.isFinite(avg) ? avg : null };
+        }).sort((a, b) => (b.ok - a.ok) || ((a.avg ?? Infinity) - (b.avg ?? Infinity)) || a.name.localeCompare(b.name, 'tr'));
+        const upd = data.updated_at && !Number.isNaN(new Date(data.updated_at).getTime()) ? new Date(data.updated_at).toLocaleString('tr-TR') : '?';
+        note.textContent = `${rows.length} kaynak • Güncelleme: ${upd}`;
+        if (!rows.length) { wrap.innerHTML = '<div class="health-note" style="padding:10px;">Kaynak verisi yok.</div>'; return; }
+        wrap.innerHTML = `<table class="health-table"><thead><tr><th>Kaynak</th><th>Aktif Kanal</th><th>Ort. Gecikme</th></tr></thead><tbody>${rows.map(row => `<tr><td>${esc(row.name)}</td><td>${esc(row.ok)}</td><td>${row.avg == null ? '—' : esc(Math.round(row.avg)) + ' ms'}</td></tr>`).join('')}</tbody></table>`;
+      } catch (e) {
+        note.textContent = 'Kaynak sağlık verisi yüklenemedi.';
+        wrap.innerHTML = '<div class="health-note" style="padding:10px;">dist/health.json okunamadı veya geçersiz.</div>';
+      }
+    };
+    const cleanStringList = (v, max = 5000) => Array.isArray(v) ? v.filter(x => typeof x === 'string').map(x => x.trim()).filter(x => x && x.length <= 500).slice(0, max) : [];
+    const cleanUrlList = v => Array.isArray(v) ? v.filter(x => typeof x === 'string' && /^https?:\/\//i.test(x.trim())).map(x => x.trim()).slice(0, 5) : [];
+    document.getElementById('backupExportBtn').onclick = () => {
+      const backup = { app: 'CastPulse TV', version: 1, exported_at: new Date().toISOString(), favs: [...favs], hidden: [...hiddenSet], url_history: [...urlHistory].slice(0, 5), udpxy: udpxyBase };
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' }));
+      a.download = `castpulse_yedek_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      statusText.textContent = '💾 Yedek dosyası indirildi.';
+    };
+    const backupFileInput = document.getElementById('backupFileInput');
+    backupFileInput.onchange = e => {
+      const f = e.target.files[0]; if (!f) return;
+      e.target.value = '';
+      if (f.size > 2 * 1024 * 1024) { alert('Yedek dosyası çok büyük.'); return; }
+      const r = new FileReader();
+      r.onload = ev => {
+        try {
+          const b = JSON.parse(String(ev.target.result || ''));
+          if (!b || typeof b !== 'object' || Array.isArray(b)) throw new Error('Geçersiz yedek');
+          const nextFavs = cleanStringList(b.favs), nextHidden = cleanStringList(b.hidden), nextHist = cleanUrlList(b.url_history);
+          let nextUdpxy = '';
+          if (typeof b.udpxy === 'string' && b.udpxy.trim()) {
+            const u = new URL(b.udpxy.trim());
+            if (!/^https?:$/.test(u.protocol)) throw new Error('Geçersiz udpxy adresi');
+            nextUdpxy = b.udpxy.trim().replace(/\/$/, '');
+          } else if (b.udpxy != null && typeof b.udpxy !== 'string') throw new Error('Geçersiz udpxy adresi');
+          if (!confirm(`Yedek yüklenecek:\n${nextFavs.length} favori, ${nextHidden.length} gizli kanal, ${nextHist.length} M3U geçmişi.\nMevcut ayarlar değiştirilecek. Devam edilsin mi?`)) return;
+          favs.clear(); nextFavs.forEach(x => favs.add(x));
+          hiddenSet.clear(); nextHidden.forEach(x => hiddenSet.add(x));
+          urlHistory = nextHist; udpxyBase = nextUdpxy; udpxyInput.value = udpxyBase;
+          localStorage.setItem('cp_favs', JSON.stringify([...favs]));
+          localStorage.setItem('cp_hidden', JSON.stringify([...hiddenSet]));
+          localStorage.setItem('cp_url_hist', JSON.stringify(urlHistory));
+          localStorage.setItem('cp_udpxy', udpxyBase);
+          renderUrlHistory(); renderGrid(true);
+          statusText.textContent = '✅ Yedek içe aktarıldı.';
+        } catch (err) {
+          alert('Yedek dosyası geçersiz: ' + (err instanceof Error ? err.message : 'okunamadı'));
+        }
+      };
+      r.onerror = () => alert('Yedek dosyası okunamadı.');
+      r.readAsText(f);
+    };
     (async function init() { try { const c = localStorage.getItem('cp_cache_ch'); if (c) applyDataset(JSON.parse(c), JSON.parse(localStorage.getItem('cp_cache_epg') || '{}')); } catch (e) {} try { const [cr, er] = await Promise.all([fetch('./dist/channels.json?t=' + Date.now()), fetch('./dist/epg.json?t=' + Date.now())]); const cj = await cr.json(), ej = er.ok ? await er.json() : {}; try { localStorage.setItem('cp_cache_ch', JSON.stringify(cj)); localStorage.setItem('cp_cache_epg', JSON.stringify(ej)); } catch (e) {} applyDataset(cj, ej); } catch (e) { if (!allChannels.length) statusText.textContent = 'Kanal listesi yüklenemedi.'; } })();
   </script>
 </body>
