@@ -2,15 +2,20 @@ name: CastPulse TV Auto-Updater
 
 on:
   schedule:
-    - cron: '0 */6 * * *' # Her 6 saatte bir otomatik çalışır
-  workflow_dispatch:       # GitHub üzerinden manuel tetikleme izni
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: "update-streams"
+  cancel-in-progress: true
+
 jobs:
   build-playlist:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - name: Depoyu Çek
         uses: actions/checkout@v4
@@ -19,6 +24,7 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+          cache: 'pip'
 
       - name: Bağımlılıkları Yükle
         run: pip install requests
@@ -31,5 +37,8 @@ jobs:
           git config user.name "CastPulse Bot"
           git config user.email "bot@castpulse.local"
           git add dist/
-          git commit -m "chore(streams): yayın listesi güncellendi [skip ci]" || exit 0
-          git push
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(streams): yayın listesi güncellendi [skip ci]"
+            git pull --rebase origin main
+            git push origin main
+          fi
