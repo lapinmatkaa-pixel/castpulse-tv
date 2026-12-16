@@ -1,8 +1,36 @@
 #!/usr/bin/env python3
-import gzip, json, os, re, time, xml.etree.ElementTree as ET
+import gzip, json, os, re, threading, time, xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 import requests
+from requests.adapters import HTTPAdapter
+
+_THREAD_LOCAL = threading.local()
+MANIFEST_SAMPLE_LIMIT = 16384
+
+def get_session():
+    sess = getattr(_THREAD_LOCAL, "session", None)
+    if sess is None:
+        sess = requests.Session()
+        adapter = HTTPAdapter(pool_connections=32, pool_maxsize=32, max_retries=0)
+        sess.mount("http://", adapter)
+        sess.mount("https://", adapter)
+        _THREAD_LOCAL.session = sess
+    return sess
+
+def cors_allows_web(headers):
+    acao = (headers.get("Access-Control-Allow-Origin") or "").strip()
+    return acao == "*" or bool(re.match(r"^https?://[^\s,]+$", acao, flags=re.I))
+
+def read_sample(resp, limit=MANIFEST_SAMPLE_LIMIT):
+    buf = bytearray()
+    for chunk in resp.iter_content(chunk_size=4096):
+        if not chunk:
+            continue
+        buf.extend(chunk)
+        if len(buf) >= limit:
+            break
+    return bytes(buf[:limit]).decode("utf-8", errors="ignore")
 
 HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36"}
 
@@ -240,34 +268,50 @@ def fetch_repo_sources(owner_repo, default_country="GLB"):
 
 def validate_stream(ch):
     req_headers = {**HEADERS, **ch.get("headers", {})}
+    sess = get_session()
+    r, r2 = None, None
     try:
         t0 = time.monotonic()
-        r = requests.get(ch["url"], headers=req_headers, timeout=4, stream=True, allow_redirects=True)
-        if r.status_code not in (200, 206): return None
+        r = sess.get(ch["url"], headers=req_headers, timeout=(3, 4), stream=True, allow_redirects=True)
+        if r.status_code not in (200, 206):
+            return None
         ctype = r.headers.get("Content-Type", "").lower()
-        cors = r.headers.get("Access-Control-Allow-Origin", "")
-        chunk = next(r.iter_content(chunk_size=1024), b"").decode("utf-8", errors="ignore")
+        cors_ok = cors_allows_web(r.headers)
+        final_url = r.url
+        chunk = read_sample(r)
         r.close()
-        is_hls = "#EXTM3U" in chunk or "mpegurl" in ctype or ch["url"].lower().endswith(".m3u8")
+        r = None
+        is_hls = "#EXTM3U" in chunk or "mpegurl" in ctype or ch["url"].lower().split("?")[0].endswith(".m3u8")
         is_media = any(t in ctype for t in ["video/", "audio/", "octet-stream"])
-        if not (is_hls or is_media): return None
+        if not (is_hls or is_media):
+            return None
         if "#EXT-X-STREAM-INF" in chunk:
             sub = next((l.strip() for l in chunk.splitlines() if l.strip() and not l.startswith("#")), "")
             if sub:
-                sub_url = sub if sub.startswith("http") else requests.compat.urljoin(r.url, sub)
-                r2 = requests.get(sub_url, headers=req_headers, timeout=4, stream=True)
-                if r2.status_code not in (200, 206): return None
-                c2 = next(r2.iter_content(chunk_size=1024), b"").decode("utf-8", errors="ignore")
+                sub_url = sub if sub.startswith("http") else requests.compat.urljoin(final_url, sub)
+                r2 = sess.get(sub_url, headers=req_headers, timeout=(3, 4), stream=True, allow_redirects=True)
+                if r2.status_code not in (200, 206):
+                    return None
+                c2 = read_sample(r2)
                 r2.close()
-                if "#EXTINF" not in c2 and not any(ext in c2.lower() for ext in [".ts", ".m4s", ".mp4", ".aac"]): return None
+                r2 = None
+                if "#EXTINF" not in c2 and not any(ext in c2.lower() for ext in [".ts", ".m4s", ".mp4", ".aac"]):
+                    return None
         elif is_hls and "#EXTINF" not in chunk and not any(ext in chunk.lower() for ext in [".ts", ".m4s", ".mp4", ".aac"]):
             return None
-        ch["final_url"] = r.url
+        ch["final_url"] = final_url
         ch["latency_ms"] = int((time.monotonic() - t0) * 1000)
-        ch["direct_web"] = (cors == "*" or "http" in cors) and not bool(ch.get("headers"))
+        ch["direct_web"] = cors_ok and not bool(ch.get("headers"))
         return ch
     except Exception:
         return None
+    finally:
+        for resp in (r, r2):
+            if resp is not None:
+                try:
+                    resp.close()
+                except Exception:
+                    pass
 
 def fetch_epg(valid_ids):
     now_ts = int(datetime.now(timezone.utc).timestamp())
