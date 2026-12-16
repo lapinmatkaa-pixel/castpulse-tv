@@ -339,26 +339,46 @@ def fetch_epg(valid_ids):
     for cid in epg_map: epg_map[cid].sort(key=lambda x: x["s"])
     return epg_map
 
+def fetch_source_channels(src):
+    resp = None
+    try:
+        print(f"📥 İndiriliyor: {src['name']}...")
+        resp = requests.get(src["url"], headers=HEADERS, timeout=15)
+        if resp.status_code != 200:
+            return []
+        u_low = src["url"].lower()
+        if u_low.endswith(".json"):
+            return parse_json_channels(resp.text, src)
+        if u_low.endswith(".txt"):
+            return parse_txt_channels(resp.text, src)
+        if u_low.endswith((".html", ".js")):
+            return parse_embedded_streams(resp.text, src)
+        return parse_m3u(resp.text, src)
+    except Exception as e:
+        print(f"⚠️ Kaynak hatası ({src['name']}): {e}")
+        return []
+    finally:
+        if resp is not None:
+            try:
+                resp.close()
+            except Exception:
+                pass
+
 def main():
     os.makedirs("dist", exist_ok=True)
     uptime_hist = load_uptime_history()
     org_ch_map, org_logo_map = load_iptv_org_meta()
     all_sources = fetch_repo_sources("tufanarel/knl", "TR") + fetch_repo_sources("YosemiteSam6/turkiye-iptv-m3u-m3u8", "TR") + list(SOURCES) + fetch_repo_sources("kegino/iptv-trimestral", "GLB") + fetch_repo_sources("HerbertHe/iptv-sources", "GLB") + fetch_repo_sources("selcuksports247/selcuksports", "TR") + fetch_repo_sources("hayatiptv/iptv", "TR") + fetch_repo_sources("oguzhan18/canl-tv-izle", "TR") + fetch_repo_sources("BL4st16/World_IPTV", "GLB") + fetch_repo_sources("Koodattu/suomiwow.vaarattu.tv", "FI") + fetch_repo_sources("konsensus-llc/plebflix-tv", "GLB") + fetch_repo_sources("kedegurpitmopix/natitjs", "TR") + fetch_repo_sources("sherkux/ujstjs", "TR")
     raw_channels, seen_urls = [], set()
-    for src in all_sources:
-        try:
-            print(f"📥 İndiriliyor: {src['name']}...")
-            resp = requests.get(src["url"], headers=HEADERS, timeout=15)
-            if resp.status_code == 200:
-                u_low = src["url"].lower()
-                parsed = parse_json_channels(resp.text, src) if u_low.endswith(".json") else (parse_txt_channels(resp.text, src) if u_low.endswith(".txt") else (parse_embedded_streams(resp.text, src) if u_low.endswith((".html", ".js")) else parse_m3u(resp.text, src)))
-                for ch in parsed:
-                    cu = canonical_url(ch["url"])
-                    if cu not in seen_urls:
-                        seen_urls.add(cu)
-                        raw_channels.append(ch)
-        except Exception as e:
-            print(f"⚠️ Kaynak hatası ({src['name']}): {e}")
+    with ThreadPoolExecutor(max_workers=12) as pool:
+        futures = [pool.submit(fetch_source_channels, src) for src in all_sources]
+        source_results = [fut.result() for fut in futures]
+    for parsed in source_results:
+        for ch in parsed:
+            cu = canonical_url(ch["url"])
+            if cu not in seen_urls:
+                seen_urls.add(cu)
+                raw_channels.append(ch)
 
     print(f"🔍 Toplam {len(raw_channels)} benzersiz yayın bulundu. 2-Adımlı HLS ve CORS taraması başlıyor...")
     valid_channels = []
@@ -419,20 +439,26 @@ def main():
     epg_line = f'#EXTM3U url-tvg="{epg_joined}" x-tvg-url="{epg_joined}"\n'
     files = {"all": open("dist/playlist.m3u8", "w", encoding="utf-8"), "web": open("dist/web_only.m3u8", "w", encoding="utf-8"), "TR": open("dist/tr.m3u8", "w", encoding="utf-8"), "FI": open("dist/fi.m3u8", "w", encoding="utf-8"), "US": open("dist/us.m3u8", "w", encoding="utf-8"), "sports": open("dist/sports.m3u8", "w", encoding="utf-8"), "news": open("dist/news.m3u8", "w", encoding="utf-8")}
     counts = {k: 0 for k in files}
-    for f in files.values(): f.write(epg_line)
-    for ch in final_channels:
-        for idx, st in enumerate(ch["streams"], 1):
-            suffix = f" (Yedek {idx})" if idx > 1 else ""
-            entry = f'#EXTINF:-1 tvg-chno="{ch["chno"]}" tvg-id="{ch["tvg_id"]}" tvg-logo="{ch["logo"]}" group-title="{ch["country"]} | {ch["group"]}",{ch["name"]}{suffix}\n'
-            for kp in st.get("kodiprops", []): entry += f"{kp}\n"
-            for k, v in st["headers"].items(): entry += f"#EXTVLCOPT:{k}={v}\n"
-            entry += f'{st["url"]}\n'
-            files["all"].write(entry); counts["all"] += 1
-            if st["direct_web"]: files["web"].write(entry); counts["web"] += 1
-            if ch["country"] in files: files[ch["country"]].write(entry); counts[ch["country"]] += 1
-            if ch["group"] == "Spor": files["sports"].write(entry); counts["sports"] += 1
-            if ch["group"] == "Haber": files["news"].write(entry); counts["news"] += 1
-    for f in files.values(): f.close()
+    try:
+        for f in files.values(): f.write(epg_line)
+        for ch in final_channels:
+            for idx, st in enumerate(ch["streams"], 1):
+                suffix = f" (Yedek {idx})" if idx > 1 else ""
+                entry = f'#EXTINF:-1 tvg-chno="{ch["chno"]}" tvg-id="{ch["tvg_id"]}" tvg-logo="{ch["logo"]}" group-title="{ch["country"]} | {ch["group"]}",{ch["name"]}{suffix}\n'
+                for kp in st.get("kodiprops", []): entry += f"{kp}\n"
+                for k, v in st["headers"].items(): entry += f"#EXTVLCOPT:{k}={v}\n"
+                entry += f'{st["url"]}\n'
+                files["all"].write(entry); counts["all"] += 1
+                if st["direct_web"]: files["web"].write(entry); counts["web"] += 1
+                if ch["country"] in files: files[ch["country"]].write(entry); counts[ch["country"]] += 1
+                if ch["group"] == "Spor": files["sports"].write(entry); counts["sports"] += 1
+                if ch["group"] == "Haber": files["news"].write(entry); counts["news"] += 1
+    finally:
+        for f in files.values():
+            try:
+                f.close()
+            except Exception:
+                pass
 
     catalog = [
         {"id": "all", "title": "Tüm Kanallar (Yedekli)", "path": "dist/playlist.m3u8", "count": counts["all"]},
