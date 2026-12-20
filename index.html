@@ -106,19 +106,125 @@
       header { padding:6px 8px; gap:4px; }
       .brand { font-size:.84rem; gap:4px; }
     }
+    /* ---- Modern mobil öncelikli arayüz ---- */
+    :root { --bg:#0b0f14; --surface:#151b23; --surface2:#1e2733; --border:#2a3340; --text:#eef2f7; --muted:#8b98a9; --accent:#3b82f6; --accent-soft:rgba(59,130,246,.14); --ok:#3fb950; --warn:#d29922; --bad:#f85149; --shadow:0 8px 24px rgba(0,0,0,.28); }
+    body.light { --bg:#f2f5f9; --surface:#ffffff; --surface2:#eef2f7; --border:#d7dee8; --text:#111827; --muted:#5b6577; --accent:#0969da; --accent-soft:rgba(9,105,218,.10); --shadow:0 8px 24px rgba(15,23,42,.08); }
+    html, body { overflow-x:hidden; }
+    img { max-width:100%; }
+    header { padding:9px 12px; gap:8px; }
+    .brand { font-weight:800; font-size:.98rem; gap:6px; min-width:0; letter-spacing:.2px; }
+    .badge { font-weight:700; padding:2px 7px; }
+    .clock { display:none; }
+    .hdr-icons { display:flex; align-items:center; gap:6px; flex-shrink:0; }
+    .icon-btn { width:36px; height:36px; display:inline-flex; align-items:center; justify-content:center; background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:12px; font-size:1rem; line-height:1; cursor:pointer; flex-shrink:0; }
+    .icon-btn:active { transform:scale(.94); }
+    body.light .icon-btn { background:var(--surface2); }
+    #themeBtn { padding:0; font-size:1rem; line-height:1; }
+    .btn, select.btn { background:var(--bg); color:var(--text); border:1px solid var(--border); padding:7px 11px; border-radius:10px; font-size:.76rem; line-height:1.15; }
+    body.light .btn, body.light select.btn { background:var(--surface2); }
+    .btn:active { transform:scale(.97); }
+    .scroll-pane { padding-bottom:calc(86px + env(safe-area-inset-bottom)); }
+    .cast-drawer { margin:8px 10px 0; padding:10px; border-radius:14px; }
+    .now-playing { margin:8px 10px 0; padding:9px 10px; border:1px solid var(--border); border-radius:14px; gap:6px; max-width:calc(100% - 20px); box-shadow:var(--shadow); }
+    .np-row { display:flex; align-items:center; gap:6px; min-width:0; }
+    .np-info { flex:1 1 auto; min-width:0; display:flex; align-items:center; gap:5px; overflow:hidden; }
+    #statusText { flex:1 1 auto; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-weight:600; font-size:.76rem; }
+    .epg-box { background:none; border:none; border-radius:0; padding:0; display:none; flex-direction:row; align-items:center; gap:4px; flex:0 1 auto; min-width:0; max-width:50%; white-space:nowrap; overflow:hidden; font-size:.66rem; color:var(--accent); }
+    .epg-box #epgNowTitle, .epg-box #epgNextTitle { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; }
+    .epg-box #epgNextTitle { color:var(--muted); font-size:.62rem; }
+    .epg-box #epgNowTime, .epg-box .epg-bar { display:none !important; }
+    .np-controls { display:flex; align-items:center; gap:4px; flex-shrink:0; }
+    .np-controls .btn, .np-controls select.btn { padding:6px 8px; font-size:.72rem; border-radius:9px; }
+    .np-controls select.btn { width:56px; min-width:0; max-width:56px; padding:6px 2px; text-align:center; text-overflow:ellipsis; overflow:hidden; }
+    .controls { padding:8px 10px 6px; }
+    .search-row { gap:8px; align-items:center; }
+    .search-row input { flex:1; min-width:0; }
+    #filterBtn { padding:10px 12px; border-radius:12px; font-size:.78rem; display:inline-flex; align-items:center; gap:5px; background:var(--surface); flex-shrink:0; }
+    #filterCount { color:var(--accent); font-weight:700; }
+    input[type="search"], input[type="url"], input[type="text"] { background:var(--surface); border-radius:12px; padding:10px 12px; font-size:.84rem; }
+    input:focus { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
+    .custom-box { background:var(--bg); border-radius:14px; padding:10px; gap:8px; margin-top:2px; }
+    .custom-box input { min-width:0; flex:1; }
+    .custom-box input[type="file"] { flex:1; min-width:0; max-width:100%; font-size:.7rem; }
+    .custom-box .btn, .custom-box label.btn { flex-shrink:0; }
+    .pills { gap:6px; padding:2px 0; }
+    .pill { background:var(--surface2); padding:6px 12px; font-size:.73rem; flex-shrink:0; }
+    .pill.active { font-weight:700; }
+    .grid { padding:6px 10px 16px; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:9px; }
+    .grid.view-list { gap:7px; }
+    .grid.view-list .card { padding:9px 12px; gap:9px; }
+    .grid.view-tile { grid-template-columns:repeat(auto-fill,minmax(108px,1fr)); gap:7px; }
+    .card { border-radius:14px; padding:10px; gap:6px; min-width:0; }
+    .card:active { transform:scale(.985); }
+    .card.active { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent), var(--shadow); }
+    .chno { padding:2px 6px; border-radius:6px; }
+    .logo { width:26px; height:26px; border-radius:7px; }
+    .dot { flex-shrink:0; }
+    .fav { font-size:1rem; line-height:1; padding:2px; }
+    .ch-name { font-weight:700; font-size:.82rem; line-height:1.25; overflow:hidden; text-overflow:ellipsis; }
+    .ch-epg { font-size:.68rem; }
+    .ch-meta { font-size:.66rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .modal-bg { z-index:70; backdrop-filter:blur(2px); }
+    .numpad { border-radius:18px; padding:16px; width:min(260px,100%); gap:10px; box-shadow:var(--shadow); }
+    .num-disp { border-radius:12px; }
+    .num-key { border-radius:12px; padding:12px; }
+    .modal-card { border-radius:18px; padding:16px; box-shadow:var(--shadow); }
+    .health-table-wrap { border-radius:12px; }
+    .fav-wrap { padding:8px 10px 0; }
+    .epg-view { padding:8px 10px 16px; display:flex; flex-direction:column; gap:8px; }
+    .epg-item { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:10px 12px; display:flex; flex-direction:column; gap:4px; cursor:pointer; min-width:0; }
+    .epg-item:active { transform:scale(.99); }
+    .epg-item.active { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
+    .epg-ch { font-weight:700; font-size:.82rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .epg-prog { display:flex; justify-content:space-between; gap:8px; font-size:.76rem; color:var(--accent); min-width:0; }
+    .epg-prog .epg-now-t { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; }
+    .epg-prog .epg-time { color:var(--muted); font-variant-numeric:tabular-nums; flex-shrink:0; }
+    .epg-next-t { font-size:.68rem; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .epg-empty { padding:28px 12px; text-align:center; color:var(--muted); font-size:.82rem; }
+    .bottom-nav { position:fixed; left:0; right:0; bottom:0; z-index:40; display:flex; gap:4px; background:var(--surface); border-top:1px solid var(--border); padding:6px 8px calc(6px + env(safe-area-inset-bottom)); box-shadow:0 -4px 20px rgba(0,0,0,.22); }
+    .nav-btn { flex:1; display:flex; flex-direction:column; align-items:center; gap:2px; background:none; border:none; color:var(--muted); padding:6px 4px; border-radius:12px; cursor:pointer; font-size:.66rem; font-weight:600; }
+    .nav-btn .nav-ico { font-size:1.05rem; line-height:1; }
+    .nav-btn.active { color:var(--accent); background:var(--accent-soft); }
+    .sheet-bg { display:none; position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:75; align-items:flex-end; justify-content:center; backdrop-filter:blur(2px); }
+    .sheet-bg.open { display:flex; }
+    .sheet { width:100%; max-width:560px; background:var(--surface); border:1px solid var(--border); border-bottom:none; border-radius:20px 20px 0 0; padding:8px 14px calc(18px + env(safe-area-inset-bottom)); max-height:82dvh; overflow-y:auto; overflow-x:hidden; display:flex; flex-direction:column; gap:10px; box-shadow:0 -8px 30px rgba(0,0,0,.35); animation:sheetUp .22s ease; }
+    .sheet-handle { width:38px; height:4px; border-radius:99px; background:var(--border); margin:2px auto 4px; flex-shrink:0; }
+    .sheet-head { display:flex; align-items:center; justify-content:space-between; gap:8px; font-weight:800; font-size:.9rem; }
+    .sheet-grid { display:flex; flex-wrap:wrap; gap:8px; }
+    .sheet-grid .btn, .sheet-grid select.btn, .sheet-grid a.btn { padding:9px 12px; border-radius:11px; font-size:.78rem; max-width:100%; }
+    .filter-body { display:flex; flex-direction:column; gap:8px; min-width:0; }
+    .filter-label { font-size:.66rem; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.5px; margin-top:2px; }
+    .drawer-bg { display:none; position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:80; backdrop-filter:blur(2px); }
+    .drawer-bg.open { display:block; }
+    .drawer { position:absolute; top:0; right:0; bottom:0; width:min(340px,88vw); background:var(--surface); border-left:1px solid var(--border); border-radius:18px 0 0 18px; padding:14px 14px calc(18px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; gap:12px; overflow-y:auto; overflow-x:hidden; box-shadow:-8px 0 30px rgba(0,0,0,.35); animation:drawerIn .22s ease; }
+    .drawer-head { display:flex; align-items:center; justify-content:space-between; gap:8px; font-weight:800; font-size:.95rem; }
+    .drawer-section { font-size:.66rem; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.5px; }
+    .drawer-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .drawer-grid .btn { padding:10px 8px; border-radius:12px; font-size:.78rem; text-align:center; }
+    .drawer-note { font-size:.68rem; color:var(--muted); line-height:1.45; }
+    @keyframes sheetUp { from { transform:translateY(24px); opacity:0; } to { transform:translateY(0); opacity:1; } }
+    @keyframes drawerIn { from { transform:translateX(30px); opacity:0; } to { transform:translateX(0); opacity:1; } }
+    @media (max-width:520px) {
+      header { padding:8px 10px; }
+      .brand { font-size:.9rem; }
+      .icon-btn { width:34px; height:34px; font-size:.95rem; }
+      .now-playing { margin:6px 8px 0; padding:8px; }
+      .cast-drawer { margin:6px 8px 0; }
+      .controls { padding:6px 8px 4px; }
+      .grid { padding:6px 8px 16px; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:8px; }
+      .fav-wrap, .epg-view { padding-left:8px; padding-right:8px; }
+      .np-controls .btn, .np-controls select.btn { padding:6px 7px; }
+    }
   </style>
 </head>
 <body>
   <header>
     <div class="brand">📺 CastPulse TV <span class="badge" id="totalCount">0</span> <span class="clock" id="clockEl"></span></div>
-    <div class="hdr-actions">
-      <button class="btn" id="pinLockBtn">🔓 PIN</button>
-      <button class="btn" id="autoResumeBtn">Oto-Başlat</button>
-      <button class="btn" id="sourcesBtn">Kaynaklar</button>
-      <button class="btn" id="editPanelBtn">Düzenle</button>
-      <button class="btn" id="customToggleBtn">+ M3U</button>
+    <div class="hdr-icons">
+      <button class="icon-btn" id="searchBtn" title="Ara" aria-label="Ara">🔍</button>
+      <button class="icon-btn" id="themeBtn" title="Tema" aria-label="Tema">☀️</button>
+      <button class="icon-btn" id="menuBtn" title="Menü ve Ayarlar" aria-label="Menü">☰</button>
     </div>
-    <button class="btn" id="themeBtn" title="Tema" aria-label="Tema">☀️</button>
   </header>
   <div class="player-wrap">
     <div class="ambient-layer show" id="ambientLayer"><span class="ambient-meta" id="ambientInfo">CastPulse TV • Hazır</span><span class="ambient-meta" id="ambientClock"></span></div>
@@ -139,19 +245,73 @@
       <div class="qr-box"><img id="castQrImg" src="" alt="QR" /><div><div style="font-weight:700;">Akıllı TV Hızlı Geçiş</div><div style="color:var(--muted);font-size:.66rem;">TV tarayıcısından okutun</div></div></div>
     </div>
     <div class="now-playing">
-      <div class="np-top">
-        <span id="statusText">Bir kanal seçin...</span>
+      <div class="np-row">
+        <div class="np-info">
+          <span id="statusText">Bir kanal seçin...</span>
+          <div class="epg-box" id="epgBox">
+            <span id="epgNowTitle"></span>
+            <span id="epgNowTime"></span>
+            <div class="epg-bar"><div class="epg-fill" id="epgFill"></div></div>
+            <span id="epgNextTitle"></span>
+          </div>
+        </div>
+        <div class="np-controls">
+          <button class="btn" id="prevChBtn" style="display:none;" title="Önceki Kanal">CH−</button>
+          <button class="btn" id="nextChBtn" style="display:none;" title="Sonraki Kanal">CH+</button>
+          <select class="btn" id="streamSelect" style="display:none;" title="Kaynak Seç"></select>
+          <button class="btn" id="fsBtn" style="display:none;" title="Tam Ekran">⛶</button>
+          <button class="btn" id="moreBtn" title="Diğer İşlemler" aria-label="Diğer">⋯</button>
+        </div>
       </div>
-      <div class="player-main" id="playerMainRow">
-        <button class="btn" id="prevChBtn" style="display:none;">CH−</button>
-        <button class="btn" id="nextChBtn" style="display:none;">CH+</button>
-        <select class="btn" id="streamSelect" style="display:none;"></select>
-        <button class="btn" id="fsBtn" style="display:none;" title="Tam Ekran">⛶</button>
+    </div>
+    <div class="controls" id="listToolbar">
+      <div class="search-row">
+        <input type="search" id="searchInput" placeholder="Kanal no (#12), ad veya program ara..." />
+        <button class="btn" id="filterBtn" aria-label="Filtrele">⚙ Filtre <span id="filterCount"></span></button>
       </div>
-      <div class="stream-tools" id="playerToolsRow">
+    </div>
+    <div class="fav-wrap" id="favWrap" style="display:none;">
+      <div class="pills" id="recentBar" style="display:none;"></div>
+    </div>
+    <div class="epg-view" id="epgView" style="display:none;"></div>
+    <div class="grid" id="channelGrid"></div>
+    <div class="sentinel" id="scrollSentinel"></div>
+  </div>
+  <nav class="bottom-nav" id="bottomNav" aria-label="Alt gezinme">
+    <button class="nav-btn active" data-tab="channels"><span class="nav-ico">📺</span><span>Kanallar</span></button>
+    <button class="nav-btn" data-tab="favs"><span class="nav-ico">★</span><span>Favoriler</span></button>
+    <button class="nav-btn" data-tab="epg"><span class="nav-ico">🗓️</span><span>EPG</span></button>
+    <button class="nav-btn" data-tab="settings"><span class="nav-ico">⚙️</span><span>Ayarlar</span></button>
+  </nav>
+  <div class="drawer-bg" id="settingsDrawer">
+    <aside class="drawer" role="dialog" aria-label="Ayarlar">
+      <div class="drawer-head"><span>⚙️ Ayarlar</span><button class="icon-btn" id="drawerCloseBtn" title="Kapat" aria-label="Kapat">✕</button></div>
+      <div class="drawer-section">Yönetim</div>
+      <div class="drawer-grid">
+        <button class="btn" id="pinLockBtn">🔓 PIN</button>
+        <button class="btn" id="autoResumeBtn">Oto-Başlat</button>
+        <button class="btn" id="sourcesBtn">Kaynaklar</button>
+        <button class="btn" id="editPanelBtn">Düzenle</button>
+        <button class="btn" id="customToggleBtn">+ M3U</button>
+      </div>
+      <div class="custom-box" id="customBox">
+        <div style="display:flex; gap:6px;"><input type="url" id="customUrlInput" placeholder="Harici .m3u / .m3u8 / .xspf URL..." /><button class="btn" id="loadUrlBtn">Yükle</button></div>
+        <div style="display:flex; gap:6px; align-items:center;"><input type="file" id="customFileInput" accept=".m3u,.m3u8,.xspf,.xml,.txt" style="font-size:.74rem;" /><button class="btn" id="exportM3uBtn">Dışa Aktar</button></div>
+        <div style="display:flex; gap:6px;"><input type="url" id="udpxyInput" placeholder="udpxy Proxy (ör. http://192.168.1.1:4022)" /><button class="btn" id="saveUdpxyBtn">Proxy Kaydet</button></div>
+        <div style="display:flex; gap:6px; align-items:center;"><button class="btn" id="backupExportBtn">⬇ Yedek İndir</button><label class="btn" style="cursor:pointer;">⬆ Yedek Yükle<input type="file" id="backupFileInput" accept=".json,application/json" style="display:none;" /></label></div>
+        <div id="urlHistBar" style="display:flex; gap:5px; flex-wrap:wrap;"></div>
+      </div>
+      <div class="drawer-note">Liste, kaynak ve yedekleme araçları burada. Değişiklikler cihazınızda saklanır.</div>
+    </aside>
+  </div>
+  <div class="sheet-bg" id="moreSheet">
+    <div class="sheet" role="dialog" aria-label="Diğer İşlemler">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head"><span>Diğer İşlemler</span><button class="icon-btn" id="moreCloseBtn" title="Kapat" aria-label="Kapat">✕</button></div>
+      <div class="sheet-grid">
         <button class="btn" id="numpadOpenBtn">123</button>
         <button class="btn" id="theaterBtn">Tiyatro</button>
-        <button class="btn" id="reloadStreamBtn" style="display:none;" title="Yenile">↻</button>
+        <button class="btn" id="reloadStreamBtn" style="display:none;" title="Yenile">↻ Yenile</button>
         <button class="btn" id="castBtn">Cast</button>
         <button class="btn" id="recBtn" style="display:none;">⏺ Kayıt</button>
         <button class="btn" id="bufBtn" title="Tampon Süresi">Buf:20s</button>
@@ -162,35 +322,30 @@
         <select class="btn" id="audioTrackSelect" style="display:none;" title="Ses Dili"></select>
         <select class="btn" id="subTrackSelect" style="display:none;" title="Altyazı"></select>
       </div>
-      <div class="epg-box" id="epgBox">
-        <div class="epg-now"><span id="epgNowTitle"></span><span id="epgNowTime"></span></div>
-        <div class="epg-bar"><div class="epg-fill" id="epgFill"></div></div>
-        <div class="epg-next" id="epgNextTitle"></div>
+    </div>
+  </div>
+  <div class="sheet-bg" id="filterSheet">
+    <div class="sheet" role="dialog" aria-label="Filtrele">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head"><span>Filtrele</span><button class="icon-btn" id="filterCloseBtn" title="Kapat" aria-label="Kapat">✕</button></div>
+      <div class="filter-body">
+        <div class="filter-label">Ülke</div>
+        <div class="pills" id="countryPills"></div>
+        <div class="filter-label">Kategori</div>
+        <div class="pills" id="groupPills"></div>
+        <div class="filter-label">Tür</div>
+        <div class="pills" id="modePills">
+          <button class="pill active" data-mode="all">Tümü</button>
+          <button class="pill" data-mode="web">Web Uyumlu</button>
+          <button class="pill" data-mode="epg">EPG Rehberli</button>
+          <button class="pill" data-mode="tv">📺 TV</button>
+          <button class="pill" data-mode="radio">📻 Radyo</button>
+          <button class="pill" data-mode="fav">Favoriler</button>
+        </div>
+        <div class="filter-label">Görünüm</div>
+        <button class="btn" id="viewModeBtn" style="align-self:flex-start;">⊞ Izgara</button>
       </div>
     </div>
-    <div class="controls">
-      <div class="custom-box" id="customBox">
-        <div style="display:flex; gap:6px;"><input type="url" id="customUrlInput" placeholder="Harici .m3u / .m3u8 / .xspf URL..." /><button class="btn" id="loadUrlBtn">Yükle</button></div>
-        <div style="display:flex; gap:6px; align-items:center;"><input type="file" id="customFileInput" accept=".m3u,.m3u8,.xspf,.xml,.txt" style="font-size:.74rem;" /><button class="btn" id="exportM3uBtn">Dışa Aktar</button></div>
-        <div style="display:flex; gap:6px;"><input type="url" id="udpxyInput" placeholder="udpxy Proxy (ör. http://192.168.1.1:4022)" /><button class="btn" id="saveUdpxyBtn">Proxy Kaydet</button></div>
-        <div style="display:flex; gap:6px; align-items:center;"><button class="btn" id="backupExportBtn">⬇ Yedek İndir</button><label class="btn" style="cursor:pointer;">⬆ Yedek Yükle<input type="file" id="backupFileInput" accept=".json,application/json" style="display:none;" /></label></div>
-        <div id="urlHistBar" style="display:flex; gap:5px; flex-wrap:wrap;"></div>
-      </div>
-      <div class="pills" id="recentBar" style="display:none;"></div>
-      <div class="search-row"><input type="search" id="searchInput" placeholder="Kanal no (#12), ad veya program ara..." /><button class="btn" id="viewModeBtn">⊞ Izgara</button></div>
-      <div class="pills" id="countryPills"></div>
-      <div class="pills" id="groupPills"></div>
-      <div class="pills" id="modePills">
-        <button class="pill active" data-mode="all">Tümü</button>
-        <button class="pill" data-mode="web">Web Uyumlu</button>
-        <button class="pill" data-mode="epg">EPG Rehberli</button>
-        <button class="pill" data-mode="tv">📺 TV</button>
-        <button class="pill" data-mode="radio">📻 Radyo</button>
-        <button class="pill" data-mode="fav">Favoriler</button>
-      </div>
-    </div>
-    <div class="grid" id="channelGrid"></div>
-    <div class="sentinel" id="scrollSentinel"></div>
   </div>
   <div class="modal-bg" id="healthModal">
     <div class="modal-card">
@@ -263,10 +418,10 @@
       const box = document.getElementById('epgBox'), info = currentChannel ? getChannelEpg(currentChannel.tvg_id) : null;
       if (!info) { box.style.display = 'none'; return; }
       box.style.display = 'flex';
-      document.getElementById('epgNowTitle').textContent = `Şu An: ${info.now.t}`;
+      document.getElementById('epgNowTitle').textContent = `▶ ${info.now.t}`;
       document.getElementById('epgNowTime').textContent = `${fmtTime(info.now.s)} - ${fmtTime(info.now.e)}`;
       document.getElementById('epgFill').style.width = `${info.pct}%`;
-      document.getElementById('epgNextTitle').textContent = info.next ? `Sonraki (${fmtTime(info.next.s)}): ${info.next.t}` : '';
+      document.getElementById('epgNextTitle').textContent = info.next ? `• ${info.next.t}` : '';
     }
         function updateRdsCard() {
       const card = document.getElementById('rdsCard');
@@ -387,7 +542,7 @@
       copyUrlBtn.style.display = extPlayerBtn.style.display = prevChBtn.style.display = nextChBtn.style.display = reloadStreamBtn.style.display = fsBtn.style.display = recBtn.style.display = 'inline-block';
       pipBtn.style.display = document.pictureInPictureEnabled ? 'inline-block' : 'none';
       extPlayerBtn.href = `intent:${streamUrl}#Intent;type=video/*;end`;
-      if (ch.streams.length > 1) { streamSelect.style.display = 'inline-block'; streamSelect.innerHTML = ch.streams.map((s, i) => `<option value="${i}" ${i === idx ? 'selected' : ''}>Yedek ${i + 1} (${esc(s.source)})</option>`).join(''); } else streamSelect.style.display = 'none';
+      if (ch.streams.length > 1) { streamSelect.style.display = 'inline-block'; streamSelect.innerHTML = ch.streams.map((s, i) => `<option value="${i}" ${i === idx ? 'selected' : ''}>${i + 1}/${ch.streams.length}</option>`).join(''); streamSelect.title = st.source || 'Kaynak'; } else streamSelect.style.display = 'none';
       if (hls) { hls.destroy(); hls = null; }
       const emb = getEmbedUrl(playUrl);
       if (emb) { clearTimeout(failoverTimer); video.pause(); video.removeAttribute('src'); video.style.display = 'none'; embedFrame.src = emb; embedFrame.style.display = 'block'; return; }
@@ -416,7 +571,7 @@
     function playChannel(ch) {
       currentChannel = ch; streamIndex = 0; try { history.replaceState(null, '', `?ch=${ch.chno}`); } catch (e) {}
       recents = [ch.name, ...recents.filter(x => x !== ch.name)].slice(0, 6); localStorage.setItem('cp_recents', JSON.stringify(recents));
-      renderRecents(); loadStream(ch, 0); updatePlayerEpg(); updateRdsCard(); updateMediaSession(ch); refreshCastDrawer(); cycleAmbient(); showOsd(); renderGrid(true);
+      renderRecents(); loadStream(ch, 0); updatePlayerEpg(); updateRdsCard(); updateMediaSession(ch); refreshCastDrawer(); cycleAmbient(); showOsd(); renderGrid(true); if (bottomTab === 'epg') renderEpgView();
     }
     function zapChannel(d) { if (!filteredList.length) return; const i = currentChannel ? filteredList.findIndex(c => c.name === currentChannel.name) : -1; playChannel(filteredList[i === -1 ? 0 : (i + d + filteredList.length) % filteredList.length]); }
     prevChBtn.onclick = () => zapChannel(-1); nextChBtn.onclick = () => zapChannel(1);
@@ -454,6 +609,7 @@
     }
     function renderGrid(reset = false) {
       if (reset) {
+        updateFilterBadge();
         const q = document.getElementById('searchInput').value.trim().toLowerCase().replace(/^#/, '');
         filteredList = allChannels.filter(ch => {
           if ((!editMode || (parentalPin && !pinUnlocked)) && hiddenSet.has(ch.name)) return false;
@@ -502,7 +658,7 @@
     document.getElementById('loadUrlBtn').onclick = () => loadExternalPlaylist(document.getElementById('customUrlInput').value.trim());
     document.getElementById('customFileInput').onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = ev => { const b = ev.target.result; b.trim().startsWith('<') && b.includes('<playlist') ? parseClientXSPF(b, 'XSPF') : parseClientM3U(b, 'Dosya'); }; r.readAsText(f); };
     document.getElementById('exportM3uBtn').onclick = () => { let out = '#EXTM3U\n'; filteredList.forEach(c => { out += `#EXTINF:-1 tvg-chno="${c.chno}" tvg-logo="${c.logo}" group-title="${c.country} | ${c.group}",${c.name}\n${c.streams[0].url}\n`; }); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([out], { type: 'audio/x-mpegurl' })); a.download = 'castpulse_custom.m3u8'; a.click(); };
-    function applyDataset(chData, epgObj) { allChannels = chData.channels || []; epgData = epgObj || {}; rebuildPills(); renderRecents(); renderGrid(true); const qCh = new URLSearchParams(location.search).get('ch'); if (qCh && !currentChannel) { const f = allChannels.find(c => String(c.chno) === qCh || c.name.toLowerCase() === qCh.toLowerCase()); if (f && (!hiddenSet.has(f.name) || (editMode && (!parentalPin || pinUnlocked)))) playChannel(f); } else if (autoResume && !currentChannel && recents.length) { const l = allChannels.find(c => c.name === recents[0]); if (l) playChannel(l); } }
+    function applyDataset(chData, epgObj) { allChannels = chData.channels || []; epgData = epgObj || {}; rebuildPills(); renderRecents(); renderGrid(true); if (bottomTab === 'epg') renderEpgView(); const qCh = new URLSearchParams(location.search).get('ch'); if (qCh && !currentChannel) { const f = allChannels.find(c => String(c.chno) === qCh || c.name.toLowerCase() === qCh.toLowerCase()); if (f && (!hiddenSet.has(f.name) || (editMode && (!parentalPin || pinUnlocked)))) playChannel(f); } else if (autoResume && !currentChannel && recents.length) { const l = allChannels.find(c => c.name === recents[0]); if (l) playChannel(l); } }
     let sleepMinutes = 0, sleepEndAt = 0, sleepTick = null;
     const sleepBtn = document.getElementById('sleepBtn');
     const fmtRemaining = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
@@ -603,6 +759,70 @@
       r.onerror = () => alert('Yedek dosyası okunamadı.');
       r.readAsText(f);
     };
+    // ---- Modern arayüz: alt sekmeler, çekmece ve paneller ----
+    const bottomNav = document.getElementById('bottomNav');
+    const moreSheet = document.getElementById('moreSheet');
+    const filterSheet = document.getElementById('filterSheet');
+    const settingsDrawer = document.getElementById('settingsDrawer');
+    const epgView = document.getElementById('epgView');
+    const favWrap = document.getElementById('favWrap');
+    const toolbar = document.getElementById('listToolbar');
+    const filterCount = document.getElementById('filterCount');
+    let bottomTab = 'channels';
+    const setActiveMode = m => { activeMode = m; document.querySelectorAll('#modePills .pill').forEach(p => p.classList.toggle('active', p.dataset.mode === activeMode)); };
+    function updateFilterBadge() {
+      if (!filterCount) return;
+      let n = 0;
+      if (activeCountry !== 'ALL') n++;
+      if (activeGroup !== 'ALL') n++;
+      if (activeMode !== 'all' && activeMode !== 'fav') n++;
+      filterCount.textContent = n ? `(${n})` : '';
+    }
+    function renderEpgView() {
+      if (!epgView) return;
+      const items = allChannels.filter(c => !hiddenSet.has(c.name) || (editMode && (!parentalPin || pinUnlocked))).map(c => ({ c, epg: getChannelEpg(c.tvg_id) })).filter(x => x.epg).sort((a, b) => a.c.chno - b.c.chno);
+      if (!items.length) { epgView.innerHTML = '<div class="epg-empty">EPG verisi bulunamadı.</div>'; return; }
+      epgView.innerHTML = items.slice(0, 400).map(({ c, epg }) => `<div class="epg-item${currentChannel?.name === c.name ? ' active' : ''}" data-ch="${esc(c.name)}"><div class="epg-ch">#${esc(c.chno)} ${esc(c.name)}</div><div class="epg-prog"><span class="epg-now-t">▶ ${esc(epg.now.t)}</span><span class="epg-time">${fmtTime(epg.now.s)}–${fmtTime(epg.now.e)}</span></div>${epg.next ? `<div class="epg-next-t">Sonraki (${fmtTime(epg.next.s)}): ${esc(epg.next.t)}</div>` : ''}</div>`).join('');
+      epgView.querySelectorAll('[data-ch]').forEach(el => { el.onclick = () => { const c = allChannels.find(x => x.name === el.dataset.ch); if (c) playChannel(c); }; });
+    }
+    function setTab(tab) {
+      if (tab === 'settings') { settingsDrawer.classList.add('open'); return; }
+      bottomTab = tab;
+      document.querySelectorAll('#bottomNav .nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      if (tab === 'channels') {
+        if (activeMode === 'fav') setActiveMode('all');
+        toolbar.style.display = ''; favWrap.style.display = 'none'; epgView.style.display = 'none'; gridEl.style.display = '';
+        renderGrid(true);
+      } else if (tab === 'favs') {
+        if (activeMode !== 'fav') setActiveMode('fav');
+        toolbar.style.display = 'none'; favWrap.style.display = 'block'; epgView.style.display = 'none'; gridEl.style.display = '';
+        renderGrid(true);
+      } else if (tab === 'epg') {
+        toolbar.style.display = 'none'; favWrap.style.display = 'none'; gridEl.style.display = 'none'; epgView.style.display = 'flex';
+        renderEpgView();
+      }
+      document.getElementById('scrollPane').scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    bottomNav.onclick = e => { const b = e.target.closest('.nav-btn'); if (b && b.dataset.tab) setTab(b.dataset.tab); };
+    const openSheet = el => el.classList.add('open');
+    const closeSheet = el => el.classList.remove('open');
+    document.getElementById('moreBtn').onclick = () => openSheet(moreSheet);
+    document.getElementById('moreCloseBtn').onclick = () => closeSheet(moreSheet);
+    moreSheet.onclick = e => { if (e.target === moreSheet) closeSheet(moreSheet); };
+    document.getElementById('filterBtn').onclick = () => openSheet(filterSheet);
+    document.getElementById('filterCloseBtn').onclick = () => closeSheet(filterSheet);
+    filterSheet.onclick = e => { if (e.target === filterSheet) closeSheet(filterSheet); };
+    document.getElementById('drawerCloseBtn').onclick = () => settingsDrawer.classList.remove('open');
+    settingsDrawer.onclick = e => { if (e.target === settingsDrawer) settingsDrawer.classList.remove('open'); };
+    document.getElementById('menuBtn').onclick = () => settingsDrawer.classList.add('open');
+    document.getElementById('searchBtn').onclick = () => {
+      if (bottomTab !== 'channels') setTab('channels');
+      document.getElementById('scrollPane').scrollTo({ top: 0, behavior: 'smooth' });
+      setTimeout(() => document.getElementById('searchInput').focus(), 60);
+    };
+    document.getElementById('castBtn').addEventListener('click', () => { closeSheet(moreSheet); document.getElementById('scrollPane').scrollTo({ top: 0, behavior: 'smooth' }); });
+    document.getElementById('numpadOpenBtn').addEventListener('click', () => closeSheet(moreSheet));
+    document.getElementById('extPlayerBtn').addEventListener('click', () => closeSheet(moreSheet));
     (async function init() { try { const c = localStorage.getItem('cp_cache_ch'); if (c) applyDataset(JSON.parse(c), JSON.parse(localStorage.getItem('cp_cache_epg') || '{}')); } catch (e) {} try { const [cr, er] = await Promise.all([fetch('./dist/channels.json?t=' + Date.now()), fetch('./dist/epg.json?t=' + Date.now())]); const cj = await cr.json(), ej = er.ok ? await er.json() : {}; try { localStorage.setItem('cp_cache_ch', JSON.stringify(cj)); localStorage.setItem('cp_cache_epg', JSON.stringify(ej)); } catch (e) {} applyDataset(cj, ej); } catch (e) { if (!allChannels.length) statusText.textContent = 'Kanal listesi yüklenemedi.'; } })();
   </script>
 </body>
