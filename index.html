@@ -10,11 +10,14 @@
     body.light { --bg:#f6f8fa; --surface:#ffffff; --border:#d0d7de; --text:#1f2328; --muted:#656d76; --accent:#0969da; }
     * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
     html, body { width:100vw; max-width:100vw; height:100dvh; max-height:100dvh; overflow:hidden; background:var(--bg); color:var(--text); display:flex; flex-direction:column; }
-    header { flex-shrink:0; z-index:20; background:var(--surface); border-bottom:1px solid var(--border); padding:7px 10px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:5px; }
-    .brand { font-weight:700; font-size:.92rem; display:flex; align-items:center; gap:5px; }
+    header { flex-shrink:0; z-index:20; background:var(--surface); border-bottom:1px solid var(--border); padding:7px 10px; display:flex; flex-wrap:nowrap; align-items:center; justify-content:space-between; gap:5px; max-width:100%; }
+    .brand { font-weight:700; font-size:.92rem; display:flex; align-items:center; gap:5px; flex-shrink:0; white-space:nowrap; }
     .badge { background:var(--accent); color:#fff; font-size:.68rem; padding:2px 6px; border-radius:99px; }
     .clock { font-size:.7rem; color:var(--muted); font-variant-numeric:tabular-nums; }
-    .hdr-actions { display:flex; gap:4px; align-items:center; flex-wrap:wrap; }
+    .hdr-actions { display:flex; gap:4px; align-items:center; flex-wrap:nowrap; white-space:nowrap; overflow-x:auto; min-width:0; margin-left:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+    .hdr-actions::-webkit-scrollbar { display:none; }
+    .hdr-actions .btn { flex-shrink:0; }
+    #themeBtn { flex-shrink:0; padding:4px 6px; font-size:.84rem; line-height:1; }
     .btn, select.btn { background:var(--bg); color:var(--text); border:1px solid var(--border); padding:4px 7px; border-radius:7px; font-size:.71rem; cursor:pointer; text-decoration:none; white-space:nowrap; }
     .btn.active-on { background:var(--accent); color:#fff; border-color:var(--accent); }
     .player-wrap { flex-shrink:0; position:relative; z-index:15; background:#000; width:100%; aspect-ratio:16/9; max-height:33vh; display:flex; align-items:center; justify-content:center; border-bottom:1px solid var(--border); }
@@ -41,9 +44,15 @@
     .cast-actions { display:flex; gap:5px; flex-wrap:wrap; }
     .qr-box { display:flex; align-items:center; gap:8px; background:var(--bg); border:1px solid var(--border); padding:5px 8px; border-radius:8px; }
     .qr-box img { width:50px; height:50px; border-radius:4px; background:#fff; padding:2px; }
-    .now-playing { background:var(--surface); padding:7px 10px; border-bottom:1px solid var(--border); display:flex; flex-direction:column; gap:5px; font-size:.76rem; }
-    .np-top { display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; }
-    .stream-tools { display:flex; gap:4px; align-items:center; flex-wrap:wrap; }
+    .now-playing { background:var(--surface); padding:7px 10px; border-bottom:1px solid var(--border); display:flex; flex-direction:column; gap:5px; font-size:.76rem; max-width:100%; min-width:0; }
+    .np-top { display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:nowrap; min-width:0; }
+    .np-top #statusText { flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .player-main { display:flex; gap:4px; align-items:center; flex-wrap:nowrap; white-space:nowrap; min-width:0; }
+    .player-main .btn, .player-main select { flex-shrink:0; }
+    .player-main select { flex:1 1 auto; min-width:0; max-width:100%; overflow:hidden; text-overflow:ellipsis; }
+    .stream-tools { display:flex; gap:4px; align-items:center; flex-wrap:nowrap; white-space:nowrap; overflow-x:auto; min-width:0; padding-bottom:1px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+    .stream-tools::-webkit-scrollbar { display:none; }
+    .stream-tools > * { flex-shrink:0; }
     .epg-box { background:var(--bg); border:1px solid var(--border); border-radius:7px; padding:5px 8px; display:none; flex-direction:column; gap:3px; font-size:.72rem; }
     .epg-now { display:flex; justify-content:space-between; font-weight:600; }
     .epg-bar { height:4px; background:var(--border); border-radius:4px; overflow:hidden; }
@@ -93,6 +102,10 @@
     .health-table th:nth-child(2), .health-table th:nth-child(3), .health-table td:nth-child(2), .health-table td:nth-child(3) { text-align:right; font-variant-numeric:tabular-nums; }
     .health-table tr:last-child td { border-bottom:none; }
     .health-note { color:var(--muted); font-size:.68rem; }
+    @media (max-width:520px) {
+      header { padding:6px 8px; gap:4px; }
+      .brand { font-size:.84rem; gap:4px; }
+    }
   </style>
 </head>
 <body>
@@ -104,8 +117,8 @@
       <button class="btn" id="sourcesBtn">Kaynaklar</button>
       <button class="btn" id="editPanelBtn">Düzenle</button>
       <button class="btn" id="customToggleBtn">+ M3U</button>
-      <button class="btn" id="themeBtn">Tema</button>
     </div>
+    <button class="btn" id="themeBtn" title="Tema" aria-label="Tema">☀️</button>
   </header>
   <div class="player-wrap">
     <div class="ambient-layer show" id="ambientLayer"><span class="ambient-meta" id="ambientInfo">CastPulse TV • Hazır</span><span class="ambient-meta" id="ambientClock"></span></div>
@@ -128,24 +141,26 @@
     <div class="now-playing">
       <div class="np-top">
         <span id="statusText">Bir kanal seçin...</span>
-        <div class="stream-tools">
-          <button class="btn" id="prevChBtn" style="display:none;">CH−</button>
-          <button class="btn" id="nextChBtn" style="display:none;">CH+</button>
-          <button class="btn" id="numpadOpenBtn">123</button>
-          <button class="btn" id="theaterBtn">Tiyatro</button>
-          <button class="btn" id="reloadStreamBtn" style="display:none;">↻</button>
-          <button class="btn" id="fsBtn" style="display:none;">⛶</button>
-          <button class="btn" id="castBtn">Cast</button>
-          <button class="btn" id="recBtn" style="display:none;">⏺ Kayıt</button>
-          <button class="btn" id="bufBtn" title="Tampon Süresi">Buf:20s</button>
-          <button class="btn" id="pipBtn" style="display:none;">PiP</button>
-          <button class="btn" id="sleepBtn" title="Uyku Zamanlayıcısı">Uyku</button>
-          <select class="btn" id="streamSelect" style="display:none;"></select>
-          <select class="btn" id="audioTrackSelect" style="display:none;" title="Ses Dili"></select>
-          <select class="btn" id="subTrackSelect" style="display:none;" title="Altyazı"></select>
-          <button class="btn" id="copyUrlBtn" style="display:none;">Kopyala</button>
-          <a class="btn" id="extPlayerBtn" style="display:none;" href="#">Harici</a>
-        </div>
+      </div>
+      <div class="player-main" id="playerMainRow">
+        <button class="btn" id="prevChBtn" style="display:none;">CH−</button>
+        <button class="btn" id="nextChBtn" style="display:none;">CH+</button>
+        <select class="btn" id="streamSelect" style="display:none;"></select>
+        <button class="btn" id="fsBtn" style="display:none;" title="Tam Ekran">⛶</button>
+      </div>
+      <div class="stream-tools" id="playerToolsRow">
+        <button class="btn" id="numpadOpenBtn">123</button>
+        <button class="btn" id="theaterBtn">Tiyatro</button>
+        <button class="btn" id="reloadStreamBtn" style="display:none;" title="Yenile">↻</button>
+        <button class="btn" id="castBtn">Cast</button>
+        <button class="btn" id="recBtn" style="display:none;">⏺ Kayıt</button>
+        <button class="btn" id="bufBtn" title="Tampon Süresi">Buf:20s</button>
+        <button class="btn" id="pipBtn" style="display:none;">PiP</button>
+        <button class="btn" id="sleepBtn" title="Uyku Zamanlayıcısı">Uyku</button>
+        <button class="btn" id="copyUrlBtn" style="display:none;">Kopyala</button>
+        <a class="btn" id="extPlayerBtn" style="display:none;" href="#">Harici</a>
+        <select class="btn" id="audioTrackSelect" style="display:none;" title="Ses Dili"></select>
+        <select class="btn" id="subTrackSelect" style="display:none;" title="Altyazı"></select>
       </div>
       <div class="epg-box" id="epgBox">
         <div class="epg-now"><span id="epgNowTitle"></span><span id="epgNowTime"></span></div>
@@ -206,7 +221,10 @@
 
     setInterval(() => { document.getElementById('clockEl').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); }, 1000);
     if (localStorage.getItem('cp_theme') === 'light') document.body.classList.add('light');
-    document.getElementById('themeBtn').onclick = () => { document.body.classList.toggle('light'); localStorage.setItem('cp_theme', document.body.classList.contains('light') ? 'light' : 'dark'); };
+    const themeBtn = document.getElementById('themeBtn');
+    const syncThemeIcon = () => { themeBtn.textContent = document.body.classList.contains('light') ? '🌙' : '☀️'; };
+    syncThemeIcon();
+    themeBtn.onclick = () => { document.body.classList.toggle('light'); localStorage.setItem('cp_theme', document.body.classList.contains('light') ? 'light' : 'dark'); syncThemeIcon(); };
     document.getElementById('theaterBtn').onclick = () => document.body.classList.toggle('theater');
     document.getElementById('customToggleBtn').onclick = () => document.getElementById('customBox').classList.toggle('open');
     document.getElementById('editPanelBtn').onclick = e => { editMode = !editMode; e.target.classList.toggle('active-on', editMode); renderGrid(true); };
