@@ -256,3 +256,66 @@ http://edge02.cdn.omxx.net/live/fi/fi/unit/yle_tv2_hd/index.m3u8
 http://edge02.cdn.omxx.net/live/fi/fi/unit/yle_teema_fem_hd/index.m3u8
 #EXTINF:-1 tvg-chno="750" tvg-id="apartTV.lu@SD" tvg-logo="https://i.imgur.com/IBcMIcZ.png" group-title="FI | Ulusal / Genel",apart TV
 https://2-fss-2.streamhoster.com/pl_124/206820-4338160-1/playlist.m3u8
+#EXTINF:-1 tvg-chno="12619" tvg-id="Eveo.fi" tvg-logo="" group-title="FI | Ulusal / Genel",Eveo
+https://live-fi.tvkaista.net/tapahtumatv-eveo/live.m3u8?hd=true
+#EXTINF:-1 tvg-chno="12620" tvg-id="Frii.fi" tvg-logo="" group-title="FI | Ulusal / Genel",Frii
+https://live-fi.tvkaista.net/frii/live.m3u8
+#EXTINF:-1 tvg-chno="12621" tvg-id="IRRTV.fi" tvg-logo="" group-title="FI | Ulusal / Genel",IRR-TV
+https://irrtv.digitacdn.net/live/_definst_/irrtv/amlst:irrtv.amlst/playlist.m3u8
+#EXTINF:-1 tvg-chno="12622" tvg-id="IskelmaTV.fi" tvg-logo="" group-title="FI | Ulusal / Genel",IskelmäTV
+https://mobiili.livetv.fi/memfs/f1819b9e-90da-408a-9a71-5c54e0cb5c33.m3u8
+#EXTINF:-1 tvg-chno="12623" tvg-id="KotiTV.fi" tvg-logo="" group-title="FI | Ulusal / Genel",KotiTV
+https://kotitv.digitacdn.net/amlst:kotitv.amlst/playlist.m3u8
+#EXTINF:-1 tvg-chno="12624" tvg-id="Kutonen.fi" tvg-logo="" group-title="FI | Ulusal / Genel",Kutonen
+https://live-fi.tvkaista.net/kutonen/live.m3u8
+#EXTINF:-1 tvg-chno="12625" tvg-id="MTV3.fi" tvg-logo="" group-title="FI | Ulusal / Genel",MTV3
+#EXTVLCOPT:Referer=http://195.222.7.17:8002/
+http://195.222.7.17:8002/ch352
+#EXTINF:-1 tvg-chno="12626" tvg-id="MTVUutiset.fi" tvg-logo="" group-title="FI | Haber",MTV Uutiset
+https://live.streaming.a2d.tv/asset/20025962.isml/.m3u8
+#EXTINF:-1 tvg-chno="12627" tvg-id="" tvg-logo="" group-title="FI | Ulusal / Genel",STAR Channel
+https://live-fi.tvkaista.net/star-channel/live.m3u8?hd=true
+#EXTINF:-1 tvg-chno="12628" tvg-id="TV5.fi" tvg-logo="" group-title="FI | Ulusal / Genel",TV5
+https://live-fi.tvkaista.net/tv5/live.m3u8
+#EXTINF:-1 tvg-chno="12629" tvg-id="YleTV1.fi" tvg-logo="" group-title="FI | Ulusal / Genel",Yle TV1
+https://yletv.akamaized.net/hls/live/622365/yletv1fin/playlist.m3u8
+#EXTINF:-1 tvg-chno="12630" tvg-id="YleTV1.fi" tvg-logo="" group-title="FI | Ulusal / Genel",Yle TV1
+https://yletvworld.akamaized.net/hls/live/622540/yletv1w/index.m3u8
+#EXTINF:-1 tvg-chno="12631" tvg-id="YleTV2.fi" tvg-logo="" group-title="FI | Ulusal / Genel",Yle TV2
+https://yletv.akamaized.net/hls/live/622366/yletv2fin/playlist.m3u8
+#EXTINF:-1 tvg-chno="12632" tvg-id="YleTV2.fi" tvg-logo="" group-title="FI | Ulusal / Genel",Yle TV2
+https://yletvworld.akamaized.net/hls/live/622541/yletv2w/index.m3u8
+#EXTINF:-1 tvg-chno="12633" tvg-id="YleTeemaFem.fi" tvg-logo="" group-title="FI | Ulusal / Genel",YLE TV Teema & Fem
+https://yletv.akamaized.net/hls/live/622367/yletvteemafemfin/playlist.m3u8
+#EXTINF:-1 tvg-chno="12634" tvg-id="YleTeemaFem.fi" tvg-logo="" group-title="FI | Ulusal / Genel",YLE TV Teema & Fem
+https://yletvworld.akamaized.net/hls/live/622547/yletvteemafemw/index.m3u8
+#EXTINF:-1 tvg-chno="12635" tvg-id="YleX.fi" tvg-logo="" group-title="FI | Ulusal / Genel",YleX Studio Live
+https://ylestudiolive.akamaized.net/hls/live/2007826/ylestudiolive-YleX/master.m3u8
+#EXTINF:-1 tvg-chno="12636" tvg-id="NebesaTV7.ru" tvg-logo="" group-title="FI | Ulusal / Genel",Небеса ТВ7
+https://vod.tv7.fi/tv7-ru/tv7-ru.smil/playlist.m3u8
+#EXTINF:-1 tvg-chno="12637" tvg-id="NationalGeographic.fi" tvg-logo="" group-title="FI | Ulusal / Genel",National Geographic
+https://live-fi.tvkaista.net/national-geographic/live.m3u8?src=videojs
+#EXTINF:-1 tvg-chno="12638" tvg-id="FilmRiseSciFi.us" tvg-logo="" group-title="FI | Sinema & Dizi",FilmRise Sci-Fi Finland
+https://d39g1vxj2ef6in.cloudfront.net/v1/manifest/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod-rakuten-stitched/d658fce8-d72e-4407-ba5b-14b823553af5/5.m3u8
+#EXTINF:-1 tvg-chno="12639" tvg-id="RakutenTVDramaMovies.fi" tvg-logo="" group-title="FI | Sinema & Dizi",Rakuten TV Draama
+https://rakuten-drama-12-eu.rakuten.wurl.tv/playlist.m3u8
+#EXTINF:-1 tvg-chno="12640" tvg-id="RakutenTVTopMovies.fi" tvg-logo="" group-title="FI | Sinema & Dizi",Rakuten TV Huippuelokuvat
+https://rakuten-huippuelokuvat-1-eu.rakuten.wurl.tv/playlist.m3u8
+#EXTINF:-1 tvg-chno="12641" tvg-id="RakutenTVComedyMovies.fi" tvg-logo="" group-title="FI | Sinema & Dizi",Rakuten TV Komedia
+https://rakuten-comedy-12-eu.rakuten.wurl.tv/playlist.m3u8
+#EXTINF:-1 tvg-chno="12642" tvg-id="RakutenTVFamilyMovies.fi" tvg-logo="" group-title="FI | Sinema & Dizi",Rakuten TV Perhe
+https://rakuten-family-12-eu.rakuten.wurl.tv/playlist.m3u8
+#EXTINF:-1 tvg-chno="12643" tvg-id="RakutenTVRakutenStories.fi" tvg-logo="" group-title="FI | Ulusal / Genel",Rakuten TV Rakuten Stories
+https://rakuten-spotlight-12-eu.rakuten.wurl.tv/playlist.m3u8
+#EXTINF:-1 tvg-chno="12644" tvg-id="RakutenTVActionMovies.fi" tvg-logo="" group-title="FI | Sinema & Dizi",Rakuten TV Toiminta
+https://rakuten-action-12-eu.rakuten.wurl.tv/playlist.m3u8
+#EXTINF:-1 tvg-chno="12645" tvg-id="AfricanewsEnglish.fr" tvg-logo="" group-title="FI | Haber",AfricaNews English
+https://rakuten-africanews-1-fi.samsung.wurl.tv/manifest/playlist.m3u8
+#EXTINF:-1 tvg-chno="12646" tvg-id="BloombergQuicktake.us" tvg-logo="" group-title="FI | Ulusal / Genel",Bloomberg Quicktake
+https://bloomberg-quicktake-1-fi.samsung.wurl.tv/manifest/playlist.m3u8
+#EXTINF:-1 tvg-chno="12647" tvg-id="BloombergTV.us" tvg-logo="" group-title="FI | Ulusal / Genel",Bloomberg TV
+https://bloomberg-bloomberg-1-fi.samsung.wurl.tv/manifest/playlist.m3u8
+#EXTINF:-1 tvg-chno="12648" tvg-id="EuronewsEnglish.fr" tvg-logo="" group-title="FI | Haber",Euronews English
+https://rakuten-euronews-1-fi.samsung.wurl.tv/manifest/playlist.m3u8
+#EXTINF:-1 tvg-chno="12649" tvg-id="RakutenTVFamilyMovies.fi" tvg-logo="" group-title="FI | Sinema & Dizi",Rakuten Family
+https://rakuten-family-12-fi.samsung.wurl.tv/playlist.m3u8
