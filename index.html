@@ -3,534 +3,776 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b0d14" />
   <title>CastPulse TV</title>
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
   <style>
-    :root { --bg:#0d1117; --surface:#161b22; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --accent:#2f81f7; --ok:#3fb950; --warn:#d29922; --bad:#f85149; }
-    body.light { --bg:#f6f8fa; --surface:#ffffff; --border:#d0d7de; --text:#1f2328; --muted:#656d76; --accent:#0969da; }
-    * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
-    html, body { width:100vw; max-width:100vw; height:100dvh; max-height:100dvh; overflow:hidden; background:var(--bg); color:var(--text); display:flex; flex-direction:column; }
-    header { flex-shrink:0; z-index:20; background:var(--surface); border-bottom:1px solid var(--border); padding:7px 10px; display:flex; flex-wrap:nowrap; align-items:center; justify-content:space-between; gap:5px; max-width:100%; }
-    .brand { font-weight:700; font-size:.92rem; display:flex; align-items:center; gap:5px; flex-shrink:0; white-space:nowrap; }
-    .badge { background:var(--accent); color:#fff; font-size:.68rem; padding:2px 6px; border-radius:99px; }
-    .clock { font-size:.7rem; color:var(--muted); font-variant-numeric:tabular-nums; }
-    .hdr-actions { display:flex; gap:4px; align-items:center; flex-wrap:nowrap; white-space:nowrap; overflow-x:auto; min-width:0; margin-left:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
-    .hdr-actions::-webkit-scrollbar { display:none; }
-    .hdr-actions .btn { flex-shrink:0; }
-    #themeBtn { flex-shrink:0; padding:4px 6px; font-size:.84rem; line-height:1; }
-    .btn, select.btn { background:var(--bg); color:var(--text); border:1px solid var(--border); padding:4px 7px; border-radius:7px; font-size:.71rem; cursor:pointer; text-decoration:none; white-space:nowrap; }
-    .btn.active-on { background:var(--accent); color:#fff; border-color:var(--accent); }
-    .player-wrap { flex-shrink:0; position:relative; z-index:15; background:#000; width:100%; aspect-ratio:16/9; max-height:33vh; display:flex; align-items:center; justify-content:center; border-bottom:1px solid var(--border); }
-    body.theater .player-wrap { max-height:68vh; }
-    video { width:100%; height:100%; object-fit:contain; position:relative; z-index:2; }
-    .ambient-layer { position:absolute; inset:0; z-index:1; background-size:cover; background-position:center; transition:opacity .8s ease; opacity:0; pointer-events:none; display:flex; align-items:flex-end; justify-content:space-between; padding:8px 12px; }
-    .ambient-layer.show { opacity:1; }
-    .ambient-meta { background:rgba(0,0,0,.62); color:#e6edf3; font-size:.66rem; padding:2px 7px; border-radius:6px; }
-    .osd-overlay { position:absolute; top:8px; left:8px; background:rgba(13,17,23,.84); border:1px solid rgba(255,255,255,.15); color:#fff; padding:5px 9px; border-radius:8px; font-size:.73rem; pointer-events:none; opacity:0; transition:opacity .25s; z-index:5; }
-    .osd-overlay.show { opacity:1; }
-        .rds-card { position:absolute; inset:0; z-index:3; display:none; flex-direction:column; align-items:center; justify-content:center; gap:6px; background:rgba(13,17,23,.55); backdrop-filter:blur(3px); pointer-events:none; text-align:center; padding:12px; }
-    .rds-card.show { display:flex; }
-    .rds-logo { width:52px; height:52px; object-fit:contain; border-radius:12px; background:#fff; padding:4px; box-shadow:0 4px 16px rgba(0,0,0,.45); }
-    .rds-title { font-size:1.05rem; font-weight:800; color:#fff; letter-spacing:.3px; text-shadow:0 2px 8px rgba(0,0,0,.7); }
-    .rds-sub { font-size:.74rem; color:#58a6ff; max-width:85%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-    .eq-bars { display:flex; gap:3px; align-items:flex-end; height:16px; margin-top:2px; }
-    .eq-bars span { width:3px; background:var(--ok); border-radius:2px; animation:eqPulse .8s infinite ease-in-out alternate; }
-    .eq-bars span:nth-child(2) { animation-delay:.2s; } .eq-bars span:nth-child(3) { animation-delay:.4s; } .eq-bars span:nth-child(4) { animation-delay:.15s; } .eq-bars span:nth-child(5) { animation-delay:.35s; }
-    @keyframes eqPulse { 0% { height:4px; } 100% { height:16px; } }
-    .telemetry-badge { position:absolute; top:8px; right:8px; background:rgba(0,0,0,.68); color:#8b949e; font-size:.65rem; padding:2px 6px; border-radius:5px; pointer-events:none; z-index:5; display:none; }
-    .scroll-pane { flex:1; overflow-y:auto; overflow-x:hidden; -webkit-overflow-scrolling:touch; display:flex; flex-direction:column; }
-    .cast-drawer { display:none; background:var(--surface); border-bottom:1px solid var(--border); padding:8px 10px; gap:8px; flex-direction:column; font-size:.73rem; }
-    .cast-drawer.open { display:flex; }
-    .cast-actions { display:flex; gap:5px; flex-wrap:wrap; }
-    .qr-box { display:flex; align-items:center; gap:8px; background:var(--bg); border:1px solid var(--border); padding:5px 8px; border-radius:8px; }
-    .qr-box img { width:50px; height:50px; border-radius:4px; background:#fff; padding:2px; }
-    .now-playing { background:var(--surface); padding:7px 10px; border-bottom:1px solid var(--border); display:flex; flex-direction:column; gap:5px; font-size:.76rem; max-width:100%; min-width:0; }
-    .np-top { display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:nowrap; min-width:0; }
-    .np-top #statusText { flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-    .player-main { display:flex; gap:4px; align-items:center; flex-wrap:nowrap; white-space:nowrap; min-width:0; }
-    .player-main .btn, .player-main select { flex-shrink:0; }
-    .player-main select { flex:1 1 auto; min-width:0; max-width:100%; overflow:hidden; text-overflow:ellipsis; }
-    .stream-tools { display:flex; gap:4px; align-items:center; flex-wrap:nowrap; white-space:nowrap; overflow-x:auto; min-width:0; padding-bottom:1px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
-    .stream-tools::-webkit-scrollbar { display:none; }
-    .stream-tools > * { flex-shrink:0; }
-    .epg-box { background:var(--bg); border:1px solid var(--border); border-radius:7px; padding:5px 8px; display:none; flex-direction:column; gap:3px; font-size:.72rem; }
-    .epg-now { display:flex; justify-content:space-between; font-weight:600; }
-    .epg-bar { height:4px; background:var(--border); border-radius:4px; overflow:hidden; }
-    .epg-fill { height:100%; background:var(--accent); width:0%; }
-    .epg-next { color:var(--muted); font-size:.68rem; }
-    .controls { padding:8px 10px; display:flex; flex-direction:column; gap:7px; }
-    .custom-box { display:none; background:var(--surface); border:1px solid var(--border); border-radius:9px; padding:8px; flex-direction:column; gap:6px; }
-    .custom-box.open { display:flex; }
-    .search-row { display:flex; gap:6px; }
-    input[type="search"], input[type="url"], input[type="text"] { width:100%; background:var(--surface); color:var(--text); border:1px solid var(--border); padding:7px 10px; border-radius:9px; font-size:.82rem; outline:none; }
-    .pills { display:flex; gap:5px; overflow-x:auto; padding-bottom:2px; scrollbar-width:none; }
-    .pills::-webkit-scrollbar { display:none; }
-    .pill { background:var(--surface); color:var(--text); border:1px solid var(--border); padding:4px 10px; border-radius:99px; font-size:.72rem; white-space:nowrap; cursor:pointer; }
-    .pill.active { background:var(--accent); color:#fff; border-color:var(--accent); font-weight:600; }
-    .grid { padding:0 10px 24px; display:grid; grid-template-columns:repeat(auto-fill,minmax(152px,1fr)); gap:7px; }
-    .grid.view-list { grid-template-columns:1fr; gap:5px; }
-    .grid.view-list .card { flex-direction:row; align-items:center; padding:6px 10px; gap:8px; }
-    .grid.view-list .ch-name { flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-    .grid.view-tile { grid-template-columns:repeat(auto-fill,minmax(112px,1fr)); gap:5px; }
-    .grid.view-tile .logo, .grid.view-tile .ch-epg { display:none; }
-    .card { background:var(--surface); border:1px solid var(--border); border-radius:9px; padding:8px; display:flex; flex-direction:column; gap:5px; cursor:pointer; }
-    .card.active { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
-    .card-top { display:flex; align-items:center; justify-content:space-between; gap:5px; }
-    .chno { font-size:.66rem; font-weight:700; color:var(--muted); background:var(--bg); padding:1px 5px; border-radius:4px; }
-    .logo { width:24px; height:24px; object-fit:contain; border-radius:5px; background:#fff; padding:2px; }
-    .dot { width:7px; height:7px; border-radius:50%; background:var(--ok); }
-    .dot.mid { background:var(--warn); } .dot.slow { background:var(--bad); }
-    .fav { font-size:.88rem; color:var(--muted); background:none; border:none; cursor:pointer; }
-    .fav.on { color:#f1c40f; }
-    .hide-btn { font-size:.8rem; color:var(--muted); background:none; border:none; cursor:pointer; }
-    .ch-name { font-weight:600; font-size:.8rem; line-height:1.2; }
-    .ch-epg { font-size:.66rem; color:var(--accent); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-    .ch-meta { font-size:.66rem; color:var(--muted); }
-    .sentinel { height:24px; width:100%; }
-    .modal-bg { display:none; position:fixed; inset:0; background:rgba(0,0,0,.65); z-index:50; align-items:center; justify-content:center; padding:16px; }
-    .modal-bg.open { display:flex; }
-    .numpad { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:14px; width:240px; display:flex; flex-direction:column; gap:8px; }
-    .num-disp { background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:8px; text-align:center; font-size:1.2rem; font-weight:700; min-height:40px; }
-    .num-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
-    .num-key { background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:10px; font-size:.95rem; font-weight:600; cursor:pointer; }
-    .modal-card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:14px; width:min(520px,100%); max-height:75dvh; display:flex; flex-direction:column; gap:10px; }
-    .modal-head { display:flex; align-items:center; justify-content:space-between; gap:8px; font-weight:700; font-size:.85rem; }
-    .health-table-wrap { overflow:auto; border:1px solid var(--border); border-radius:8px; }
-    .health-table { width:100%; border-collapse:collapse; font-size:.72rem; }
-    .health-table th, .health-table td { padding:6px 8px; text-align:left; border-bottom:1px solid var(--border); }
-    .health-table th { background:var(--bg); color:var(--muted); position:sticky; top:0; }
-    .health-table th:nth-child(2), .health-table th:nth-child(3), .health-table td:nth-child(2), .health-table td:nth-child(3) { text-align:right; font-variant-numeric:tabular-nums; }
-    .health-table tr:last-child td { border-bottom:none; }
-    .health-note { color:var(--muted); font-size:.68rem; }
-    @media (max-width:520px) {
-      header { padding:6px 8px; gap:4px; }
-      .brand { font-size:.84rem; gap:4px; }
+    :root {
+      --bg:#0b0d14; --bg-2:#0f1320; --surface:#131826; --surface2:#1b2234; --border:#273048;
+      --text:#e9edf7; --muted:#8a94ad; --accent:#7c5cff; --accent-2:#a855f7;
+      --accent-soft:rgba(124,92,255,.16); --ok:#34d399; --warn:#fbbf24; --bad:#f87171;
+      --shadow:0 10px 30px rgba(0,0,0,.35); --radius:16px;
+      --grad:linear-gradient(135deg,#6366f1 0%,#8b5cf6 55%,#a855f7 100%);
     }
-    /* ---- Modern mobil öncelikli arayüz ---- */
-    :root { --bg:#0b0f14; --surface:#151b23; --surface2:#1e2733; --border:#2a3340; --text:#eef2f7; --muted:#8b98a9; --accent:#3b82f6; --accent-soft:rgba(59,130,246,.14); --ok:#3fb950; --warn:#d29922; --bad:#f85149; --shadow:0 8px 24px rgba(0,0,0,.28); }
-    body.light { --bg:#f2f5f9; --surface:#ffffff; --surface2:#eef2f7; --border:#d7dee8; --text:#111827; --muted:#5b6577; --accent:#0969da; --accent-soft:rgba(9,105,218,.10); --shadow:0 8px 24px rgba(15,23,42,.08); }
-    html, body { overflow-x:hidden; }
+    body.light {
+      --bg:#f4f5fb; --bg-2:#eef0f8; --surface:#ffffff; --surface2:#f1f3fa; --border:#dde2ef;
+      --text:#151926; --muted:#5c6580; --accent:#5b4bdb; --accent-2:#8b5cf6;
+      --accent-soft:rgba(91,75,219,.10); --shadow:0 10px 26px rgba(24,30,60,.10);
+    }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; -webkit-tap-highlight-color:transparent; }
+    html, body { width:100vw; max-width:100vw; height:100dvh; max-height:100dvh; overflow:hidden; background:var(--bg); color:var(--text); display:flex; flex-direction:column; }
+    button, input, select { font:inherit; color:inherit; }
     img { max-width:100%; }
-    header { padding:9px 12px; gap:8px; }
-    .brand { font-weight:800; font-size:.98rem; gap:6px; min-width:0; letter-spacing:.2px; }
-    .badge { font-weight:700; padding:2px 7px; }
-    .clock { display:none; }
+
+    /* ---- Header ---- */
+    header { flex-shrink:0; z-index:30; background:var(--bg); padding:calc(8px + env(safe-area-inset-top)) 12px 8px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .brand { font-weight:800; font-size:1rem; display:flex; align-items:center; gap:7px; min-width:0; }
+    .brand-logo { width:28px; height:28px; border-radius:9px; background:var(--grad); display:inline-flex; align-items:center; justify-content:center; font-size:.85rem; flex-shrink:0; }
+    .badge { background:var(--grad); color:#fff; font-size:.66rem; font-weight:700; padding:2px 7px; border-radius:99px; }
     .hdr-icons { display:flex; align-items:center; gap:6px; flex-shrink:0; }
-    .icon-btn { width:36px; height:36px; display:inline-flex; align-items:center; justify-content:center; background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:12px; font-size:1rem; line-height:1; cursor:pointer; flex-shrink:0; }
-    .icon-btn:active { transform:scale(.94); }
-    body.light .icon-btn { background:var(--surface2); }
-    #themeBtn { padding:0; font-size:1rem; line-height:1; }
-    .btn, select.btn { background:var(--bg); color:var(--text); border:1px solid var(--border); padding:7px 11px; border-radius:10px; font-size:.76rem; line-height:1.15; }
-    body.light .btn, body.light select.btn { background:var(--surface2); }
-    .btn:active { transform:scale(.97); }
-    .scroll-pane { padding-bottom:calc(86px + env(safe-area-inset-bottom)); }
-    .cast-drawer { margin:8px 10px 0; padding:10px; border-radius:14px; }
-    .now-playing { margin:8px 10px 0; padding:9px 10px; border:1px solid var(--border); border-radius:14px; gap:6px; max-width:calc(100% - 20px); box-shadow:var(--shadow); }
-    .np-row { display:flex; align-items:center; gap:6px; min-width:0; }
-    .np-info { flex:1 1 auto; min-width:0; display:flex; align-items:center; gap:5px; overflow:hidden; }
-    #statusText { flex:1 1 auto; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-weight:600; font-size:.76rem; }
-    .epg-box { background:none; border:none; border-radius:0; padding:0; display:none; flex-direction:row; align-items:center; gap:4px; flex:0 1 auto; min-width:0; max-width:50%; white-space:nowrap; overflow:hidden; font-size:.66rem; color:var(--accent); }
-    .epg-box #epgNowTitle, .epg-box #epgNextTitle { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; }
-    .epg-box #epgNextTitle { color:var(--muted); font-size:.62rem; }
-    .epg-box #epgNowTime, .epg-box .epg-bar { display:none !important; }
-    .np-controls { display:flex; align-items:center; gap:4px; flex-shrink:0; }
-    .np-controls .btn, .np-controls select.btn { padding:6px 8px; font-size:.72rem; border-radius:9px; }
-    .np-controls select.btn { width:56px; min-width:0; max-width:56px; padding:6px 2px; text-align:center; text-overflow:ellipsis; overflow:hidden; }
-    .controls { padding:8px 10px 6px; }
-    .search-row { gap:8px; align-items:center; }
-    .search-row input { flex:1; min-width:0; }
-    #filterBtn { padding:10px 12px; border-radius:12px; font-size:.78rem; display:inline-flex; align-items:center; gap:5px; background:var(--surface); flex-shrink:0; }
-    #filterCount { color:var(--accent); font-weight:700; }
-    input[type="search"], input[type="url"], input[type="text"] { background:var(--surface); border-radius:12px; padding:10px 12px; font-size:.84rem; }
+    .icon-btn { width:36px; height:36px; display:inline-flex; align-items:center; justify-content:center; background:var(--surface); color:var(--text); border:1px solid var(--border); border-radius:12px; font-size:1rem; line-height:1; cursor:pointer; flex-shrink:0; transition:transform .12s ease, background .2s ease; }
+    .icon-btn:active { transform:scale(.93); }
+    .icon-btn.accent { background:var(--grad); border-color:transparent; color:#fff; }
+
+    /* ---- Sticky player ---- */
+    .sticky-player { flex-shrink:0; z-index:25; background:var(--bg); border-bottom:1px solid var(--border); }
+    .player-wrap { position:relative; background:#000; width:100%; aspect-ratio:16/9; max-height:30vh; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+    body.theater .player-wrap { max-height:62vh; }
+    video { width:100%; height:100%; object-fit:contain; position:relative; z-index:2; }
+    #embedFrame { display:none; width:100%; height:100%; border:0; position:relative; z-index:2; }
+    .osd-overlay { position:absolute; top:8px; left:8px; background:rgba(9,11,19,.82); border:1px solid rgba(255,255,255,.14); color:#fff; padding:5px 10px; border-radius:10px; font-size:.74rem; pointer-events:none; opacity:0; transition:opacity .25s; z-index:6; }
+    .osd-overlay.show { opacity:1; }
+    .telemetry-badge { position:absolute; top:8px; right:8px; background:rgba(0,0,0,.66); color:#cbd5e1; font-size:.64rem; padding:2px 7px; border-radius:6px; pointer-events:none; z-index:6; display:none; }
+    .lock-overlay { position:absolute; inset:0; z-index:20; display:none; flex-direction:column; align-items:center; justify-content:center; gap:10px; background:rgba(5,7,14,.72); backdrop-filter:blur(5px); }
+    .player-wrap.locked .lock-overlay { display:flex; }
+    .lock-ico { font-size:1.7rem; }
+    .unlock-btn { border:1px solid rgba(255,255,255,.25); background:rgba(255,255,255,.10); color:#fff; padding:8px 14px; border-radius:12px; font-size:.72rem; cursor:pointer; user-select:none; touch-action:none; }
+    .unlock-btn.holding { background:var(--grad); border-color:transparent; }
+
+    .now-playing { padding:8px 10px; display:flex; flex-direction:column; gap:7px; min-width:0; }
+    .np-row { display:flex; align-items:center; gap:8px; min-width:0; }
+    #statusText { flex:1 1 auto; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-weight:700; font-size:.76rem; }
+    .epg-box { flex:0 1 44%; min-width:0; display:none; align-items:center; gap:6px; font-size:.64rem; color:var(--accent); white-space:nowrap; overflow:hidden; }
+    #epgNowTitle { overflow:hidden; text-overflow:ellipsis; min-width:0; }
+    #epgNextTitle { overflow:hidden; text-overflow:ellipsis; color:var(--muted); min-width:0; }
+    .epg-bar { width:44px; height:4px; flex-shrink:0; background:var(--border); border-radius:99px; overflow:hidden; }
+    #epgFill { height:100%; width:0%; background:var(--grad); }
+    .player-tools { display:flex; align-items:center; gap:5px; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; padding-bottom:1px; }
+    .player-tools::-webkit-scrollbar { display:none; }
+    .player-tools > * { flex-shrink:0; }
+    .pbtn { background:var(--surface2); color:var(--text); border:1px solid var(--border); padding:6px 9px; border-radius:10px; font-size:.72rem; line-height:1.1; cursor:pointer; white-space:nowrap; }
+    .pbtn:active { transform:scale(.95); }
+    .pbtn.active-on { background:var(--grad); color:#fff; border-color:transparent; }
+    .pbtn.primary { background:var(--grad); color:#fff; border-color:transparent; font-weight:700; }
+    select.pbtn { padding:6px 5px; max-width:82px; text-overflow:ellipsis; }
+    #speedSelect { width:66px; }
+    #favCurrentBtn.on { color:#facc15; border-color:rgba(250,204,21,.5); }
+
+    /* ---- Scroll area & views ---- */
+    .scroll-pane { flex:1; overflow-y:auto; overflow-x:hidden; -webkit-overflow-scrolling:touch; padding:4px 0 calc(86px + env(safe-area-inset-bottom)); }
+    .view { display:none; flex-direction:column; }
+    .view.active { display:flex; }
+    .section { padding:10px 12px 0; display:flex; flex-direction:column; gap:8px; }
+    .section-head { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .section-title { font-size:.86rem; font-weight:800; letter-spacing:.2px; }
+    .section-sub { font-size:.68rem; color:var(--muted); }
+    .muted { color:var(--muted); font-size:.74rem; }
+    .hscroll { display:flex; gap:8px; overflow-x:auto; padding-bottom:2px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+    .hscroll::-webkit-scrollbar { display:none; }
+    .hscroll > * { flex-shrink:0; }
+
+    /* Health card */
+    .health-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:12px; display:flex; flex-direction:column; gap:10px; box-shadow:var(--shadow); position:relative; overflow:hidden; }
+    .health-card::before { content:""; position:absolute; inset:0 0 auto 0; height:3px; background:var(--grad); }
+    .health-top { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .health-title { font-weight:800; font-size:.86rem; display:flex; align-items:center; gap:6px; }
+    .health-upd { font-size:.64rem; color:var(--muted); }
+    .health-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+    .hstat { background:var(--bg-2); border:1px solid var(--border); border-radius:12px; padding:8px; display:flex; flex-direction:column; gap:2px; min-width:0; }
+    .hstat-val { font-size:.98rem; font-weight:800; background:var(--grad); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .hstat-lbl { font-size:.62rem; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .health-foot { display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:.68rem; color:var(--muted); }
+    .link-btn { background:none; border:none; color:var(--accent); font-weight:700; font-size:.7rem; cursor:pointer; padding:2px 0; }
+
+    /* Cards */
+    .card-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(152px,1fr)); gap:9px; }
+    .pl-card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:10px 11px; display:flex; flex-direction:column; gap:4px; cursor:pointer; min-width:0; transition:transform .12s ease, border-color .2s ease; }
+    .pl-card:active { transform:scale(.97); }
+    .pl-card:hover { border-color:var(--accent); }
+    .pl-ico { width:30px; height:30px; border-radius:10px; background:var(--accent-soft); color:var(--accent); display:inline-flex; align-items:center; justify-content:center; font-size:.9rem; margin-bottom:2px; }
+    .pl-name { font-weight:700; font-size:.8rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .pl-count { font-size:.66rem; color:var(--muted); }
+    .cat-card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:9px 11px; display:flex; align-items:center; justify-content:space-between; gap:8px; cursor:pointer; min-width:0; }
+    .cat-card:active { transform:scale(.97); }
+    .cat-name { font-weight:700; font-size:.78rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .cat-count { font-size:.66rem; color:var(--accent); font-weight:700; flex-shrink:0; }
+
+    .rec-card { width:136px; background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:9px; display:flex; flex-direction:column; gap:6px; cursor:pointer; }
+    .rec-top { display:flex; align-items:center; gap:6px; min-width:0; }
+    .rec-name { font-weight:700; font-size:.74rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+    /* Channels toolbar */
+    .controls { padding:10px 12px 4px; display:flex; flex-direction:column; gap:8px; }
+    .search-row { display:flex; gap:7px; align-items:center; }
+    input[type="search"], input[type="url"], input[type="text"] { width:100%; background:var(--surface); color:var(--text); border:1px solid var(--border); padding:10px 12px; border-radius:12px; font-size:.84rem; outline:none; }
     input:focus { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
-    .custom-box { background:var(--bg); border-radius:14px; padding:10px; gap:8px; margin-top:2px; }
-    .custom-box input { min-width:0; flex:1; }
-    .custom-box input[type="file"] { flex:1; min-width:0; max-width:100%; font-size:.7rem; }
-    .custom-box .btn, .custom-box label.btn { flex-shrink:0; }
-    .pills { gap:6px; padding:2px 0; }
-    .pill { background:var(--surface2); padding:6px 12px; font-size:.73rem; flex-shrink:0; }
-    .pill.active { font-weight:700; }
-    .grid { padding:6px 10px 16px; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:9px; }
-    .grid.view-list { gap:7px; }
-    .grid.view-list .card { padding:9px 12px; gap:9px; }
+    .tool-btn { background:var(--surface); color:var(--text); border:1px solid var(--border); padding:10px 12px; border-radius:12px; font-size:.78rem; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:5px; flex-shrink:0; white-space:nowrap; }
+    .tool-btn:active { transform:scale(.96); }
+    #filterCount { color:var(--accent); font-weight:800; }
+    .toggle-row { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .toggle-lbl { font-size:.76rem; font-weight:600; display:flex; align-items:center; gap:6px; }
+    .switch { position:relative; width:42px; height:24px; flex-shrink:0; }
+    .switch input { opacity:0; width:0; height:0; }
+    .switch span { position:absolute; inset:0; background:var(--surface2); border:1px solid var(--border); border-radius:99px; transition:background .2s ease; cursor:pointer; }
+    .switch span::after { content:""; position:absolute; top:2px; left:2px; width:18px; height:18px; border-radius:50%; background:var(--muted); transition:transform .2s ease, background .2s ease; }
+    .switch input:checked + span { background:var(--grad); border-color:transparent; }
+    .switch input:checked + span::after { transform:translateX(18px); background:#fff; }
+    .pills { display:flex; gap:6px; overflow-x:auto; padding:2px 0; scrollbar-width:none; }
+    .pills::-webkit-scrollbar { display:none; }
+    .pill { background:var(--surface2); color:var(--text); border:1px solid var(--border); padding:6px 12px; border-radius:99px; font-size:.73rem; white-space:nowrap; cursor:pointer; flex-shrink:0; }
+    .pill.active { background:var(--grad); color:#fff; border-color:transparent; font-weight:700; }
+
+    /* Channel grid */
+    .grid { padding:8px 12px 16px; display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:9px; }
+    .grid.view-list { grid-template-columns:1fr; gap:7px; }
+    .grid.view-list .card { flex-direction:row; align-items:center; padding:9px 12px; gap:9px; }
+    .grid.view-list .card .ch-name { flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .grid.view-list .logo, .grid.view-list .ch-epg, .grid.view-list .ch-meta { display:none; }
     .grid.view-tile { grid-template-columns:repeat(auto-fill,minmax(108px,1fr)); gap:7px; }
-    .card { border-radius:14px; padding:10px; gap:6px; min-width:0; }
+    .grid.view-tile .logo, .grid.view-tile .ch-epg, .grid.view-tile .ch-meta { display:none; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:10px; display:flex; flex-direction:column; gap:6px; cursor:pointer; min-width:0; }
     .card:active { transform:scale(.985); }
     .card.active { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent), var(--shadow); }
-    .chno { padding:2px 6px; border-radius:6px; }
-    .logo { width:26px; height:26px; border-radius:7px; }
-    .dot { flex-shrink:0; }
-    .fav { font-size:1rem; line-height:1; padding:2px; }
+    .card-top { display:flex; align-items:center; justify-content:space-between; gap:5px; }
+    .card-left { display:flex; align-items:center; gap:5px; min-width:0; }
+    .chno { font-size:.64rem; font-weight:800; color:var(--muted); background:var(--bg-2); padding:2px 6px; border-radius:6px; flex-shrink:0; }
+    .logo { width:26px; height:26px; object-fit:contain; border-radius:7px; background:#fff; padding:2px; flex-shrink:0; }
+    .dot { width:7px; height:7px; border-radius:50%; background:var(--ok); flex-shrink:0; }
+    .dot.mid { background:var(--warn); } .dot.slow { background:var(--bad); }
+    .fav { font-size:1rem; line-height:1; padding:2px; color:var(--muted); background:none; border:none; cursor:pointer; }
+    .fav.on { color:#facc15; }
     .ch-name { font-weight:700; font-size:.82rem; line-height:1.25; overflow:hidden; text-overflow:ellipsis; }
-    .ch-epg { font-size:.68rem; }
-    .ch-meta { font-size:.66rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-    .modal-bg { z-index:70; backdrop-filter:blur(2px); }
-    .numpad { border-radius:18px; padding:16px; width:min(260px,100%); gap:10px; box-shadow:var(--shadow); }
-    .num-disp { border-radius:12px; }
-    .num-key { border-radius:12px; padding:12px; }
-    .modal-card { border-radius:18px; padding:16px; box-shadow:var(--shadow); }
-    .health-table-wrap { border-radius:12px; }
-    .fav-wrap { padding:8px 10px 0; }
-    .epg-view { padding:8px 10px 16px; display:flex; flex-direction:column; gap:8px; }
-    .epg-item { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:10px 12px; display:flex; flex-direction:column; gap:4px; cursor:pointer; min-width:0; }
-    .epg-item:active { transform:scale(.99); }
-    .epg-item.active { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
-    .epg-ch { font-weight:700; font-size:.82rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-    .epg-prog { display:flex; justify-content:space-between; gap:8px; font-size:.76rem; color:var(--accent); min-width:0; }
-    .epg-prog .epg-now-t { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; }
-    .epg-prog .epg-time { color:var(--muted); font-variant-numeric:tabular-nums; flex-shrink:0; }
-    .epg-next-t { font-size:.68rem; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-    .epg-empty { padding:28px 12px; text-align:center; color:var(--muted); font-size:.82rem; }
-    .bottom-nav { position:fixed; left:0; right:0; bottom:0; z-index:40; display:flex; gap:4px; background:var(--surface); border-top:1px solid var(--border); padding:6px 8px calc(6px + env(safe-area-inset-bottom)); box-shadow:0 -4px 20px rgba(0,0,0,.22); }
-    .nav-btn { flex:1; display:flex; flex-direction:column; align-items:center; gap:2px; background:none; border:none; color:var(--muted); padding:6px 4px; border-radius:12px; cursor:pointer; font-size:.66rem; font-weight:600; }
-    .nav-btn .nav-ico { font-size:1.05rem; line-height:1; }
+    .ch-epg { font-size:.68rem; color:var(--accent); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .ch-meta { font-size:.66rem; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .sentinel { height:24px; width:100%; }
+    .empty-state { padding:28px 14px; text-align:center; color:var(--muted); font-size:.82rem; }
+
+    /* Guide */
+    .guide-wrap { padding:10px 12px 16px; display:flex; flex-direction:column; gap:10px; }
+    .guide-days { display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; }
+    .guide-days::-webkit-scrollbar { display:none; }
+    .day-btn { flex:1 0 auto; min-width:74px; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:7px 10px; display:flex; flex-direction:column; align-items:center; gap:2px; cursor:pointer; font-size:.68rem; color:var(--muted); }
+    .day-btn strong { font-size:.78rem; color:var(--text); }
+    .day-btn.active { background:var(--grad); border-color:transparent; color:#fff; }
+    .day-btn.active strong { color:#fff; }
+    .guide-select { display:flex; align-items:center; gap:8px; }
+    .guide-select label { font-size:.7rem; font-weight:700; color:var(--muted); flex-shrink:0; }
+    .guide-select select { flex:1; min-width:0; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:9px 10px; font-size:.78rem; }
+    .guide-now { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:11px 12px; display:none; flex-direction:column; gap:7px; }
+    .guide-now.show { display:flex; }
+    .guide-now-title { font-weight:800; font-size:.84rem; color:var(--accent); }
+    .guide-now-meta { font-size:.68rem; color:var(--muted); display:flex; justify-content:space-between; gap:8px; }
+    .guide-prog { height:5px; background:var(--border); border-radius:99px; overflow:hidden; }
+    .guide-prog > div { height:100%; background:var(--grad); width:0%; }
+    .guide-list { display:flex; flex-direction:column; gap:7px; }
+    .guide-item { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:9px 11px; display:flex; align-items:center; gap:9px; cursor:pointer; }
+    .guide-item.live { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
+    .guide-item.past { opacity:.62; }
+    .gi-time { font-size:.66rem; color:var(--muted); font-variant-numeric:tabular-nums; width:82px; flex-shrink:0; line-height:1.35; }
+    .gi-title { flex:1; min-width:0; font-weight:700; font-size:.78rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .gi-live { font-size:.56rem; font-weight:800; color:#fff; background:var(--bad); padding:1px 5px; border-radius:99px; flex-shrink:0; }
+    .rem-btn { width:30px; height:30px; flex-shrink:0; border-radius:9px; border:1px solid var(--border); background:var(--bg-2); color:var(--muted); cursor:pointer; font-size:.82rem; }
+    .rem-btn.on { background:var(--accent-soft); color:var(--accent); border-color:var(--accent); }
+    .rem-btn:active { transform:scale(.92); }
+
+    /* Discover */
+    .feat-card { width:158px; background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:10px; display:flex; flex-direction:column; gap:6px; cursor:pointer; }
+    .feat-card:active { transform:scale(.97); }
+    .feat-live { display:inline-flex; align-items:center; gap:4px; font-size:.58rem; font-weight:800; color:var(--ok); }
+    .feat-live::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--ok); box-shadow:0 0 0 3px rgba(52,211,153,.2); }
+
+    /* Bottom nav */
+    .bottom-nav { position:fixed; left:0; right:0; bottom:0; z-index:40; display:flex; gap:4px; background:color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter:blur(14px); border-top:1px solid var(--border); padding:6px 8px calc(6px + env(safe-area-inset-bottom)); box-shadow:0 -6px 24px rgba(0,0,0,.22); }
+    .nav-btn { flex:1; display:flex; flex-direction:column; align-items:center; gap:2px; background:none; border:none; color:var(--muted); padding:6px 4px; border-radius:12px; cursor:pointer; font-size:.64rem; font-weight:700; }
+    .nav-btn .nav-ico { font-size:1.08rem; line-height:1; }
     .nav-btn.active { color:var(--accent); background:var(--accent-soft); }
-    .sheet-bg { display:none; position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:75; align-items:flex-end; justify-content:center; backdrop-filter:blur(2px); }
+
+    /* Sheets & modals */
+    .sheet-bg { display:none; position:fixed; inset:0; background:rgba(4,6,12,.6); z-index:75; align-items:flex-end; justify-content:center; backdrop-filter:blur(3px); }
     .sheet-bg.open { display:flex; }
-    .sheet { width:100%; max-width:560px; background:var(--surface); border:1px solid var(--border); border-bottom:none; border-radius:20px 20px 0 0; padding:8px 14px calc(18px + env(safe-area-inset-bottom)); max-height:82dvh; overflow-y:auto; overflow-x:hidden; display:flex; flex-direction:column; gap:10px; box-shadow:0 -8px 30px rgba(0,0,0,.35); animation:sheetUp .22s ease; }
+    .sheet { width:100%; max-width:560px; background:var(--surface); border:1px solid var(--border); border-bottom:none; border-radius:22px 22px 0 0; padding:8px 14px calc(18px + env(safe-area-inset-bottom)); max-height:82dvh; overflow-y:auto; display:flex; flex-direction:column; gap:10px; box-shadow:0 -8px 30px rgba(0,0,0,.35); animation:sheetUp .22s ease; }
     .sheet-handle { width:38px; height:4px; border-radius:99px; background:var(--border); margin:2px auto 4px; flex-shrink:0; }
     .sheet-head { display:flex; align-items:center; justify-content:space-between; gap:8px; font-weight:800; font-size:.9rem; }
     .sheet-grid { display:flex; flex-wrap:wrap; gap:8px; }
     .sheet-grid .btn, .sheet-grid select.btn, .sheet-grid a.btn { padding:9px 12px; border-radius:11px; font-size:.78rem; max-width:100%; }
+    .btn, select.btn { background:var(--bg-2); color:var(--text); border:1px solid var(--border); padding:8px 12px; border-radius:11px; font-size:.76rem; cursor:pointer; text-decoration:none; white-space:nowrap; }
+    .btn:active { transform:scale(.97); }
+    .btn.active-on { background:var(--grad); color:#fff; border-color:transparent; }
     .filter-body { display:flex; flex-direction:column; gap:8px; min-width:0; }
-    .filter-label { font-size:.66rem; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.5px; margin-top:2px; }
-    .drawer-bg { display:none; position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:80; backdrop-filter:blur(2px); }
-    .drawer-bg.open { display:block; }
-    .drawer { position:absolute; top:0; right:0; bottom:0; width:min(340px,88vw); background:var(--surface); border-left:1px solid var(--border); border-radius:18px 0 0 18px; padding:14px 14px calc(18px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; gap:12px; overflow-y:auto; overflow-x:hidden; box-shadow:-8px 0 30px rgba(0,0,0,.35); animation:drawerIn .22s ease; }
-    .drawer-head { display:flex; align-items:center; justify-content:space-between; gap:8px; font-weight:800; font-size:.95rem; }
-    .drawer-section { font-size:.66rem; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.5px; }
-    .drawer-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-    .drawer-grid .btn { padding:10px 8px; border-radius:12px; font-size:.78rem; text-align:center; }
-    .drawer-note { font-size:.68rem; color:var(--muted); line-height:1.45; }
+    .filter-label { font-size:.64rem; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:.6px; margin-top:2px; }
+    .modal-bg { display:none; position:fixed; inset:0; background:rgba(4,6,12,.68); z-index:80; align-items:center; justify-content:center; padding:16px; backdrop-filter:blur(3px); }
+    .modal-bg.open { display:flex; }
+    .modal-card { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:16px; width:min(520px,100%); max-height:82dvh; display:flex; flex-direction:column; gap:11px; box-shadow:var(--shadow); overflow:hidden; }
+    .modal-head { display:flex; align-items:center; justify-content:space-between; gap:8px; font-weight:800; font-size:.92rem; }
+    .modal-body { display:flex; flex-direction:column; gap:11px; overflow-y:auto; min-height:0; }
+    .set-row { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 11px; background:var(--bg-2); border:1px solid var(--border); border-radius:13px; }
+    .set-row .lbl { font-size:.76rem; font-weight:700; }
+    .set-row .sub { font-size:.64rem; color:var(--muted); }
+    .seg { display:inline-flex; background:var(--surface2); border:1px solid var(--border); border-radius:10px; padding:2px; gap:2px; flex-shrink:0; }
+    .seg button { background:none; border:none; color:var(--muted); padding:5px 10px; border-radius:8px; font-size:.7rem; font-weight:700; cursor:pointer; }
+    .seg button.active { background:var(--grad); color:#fff; }
+    .input-row { display:flex; gap:6px; align-items:center; }
+    .input-row input { min-width:0; flex:1; }
+    .input-row .btn { flex-shrink:0; }
+    .field-hint { font-size:.66rem; color:var(--muted); line-height:1.45; }
+    .health-table-wrap { overflow:auto; border:1px solid var(--border); border-radius:12px; }
+    .health-table { width:100%; border-collapse:collapse; font-size:.72rem; }
+    .health-table th, .health-table td { padding:6px 8px; text-align:left; border-bottom:1px solid var(--border); }
+    .health-table th { background:var(--bg-2); color:var(--muted); position:sticky; top:0; }
+    .health-table th:nth-child(2), .health-table th:nth-child(3), .health-table td:nth-child(2), .health-table td:nth-child(3) { text-align:right; font-variant-numeric:tabular-nums; }
+    .health-table tr:last-child td { border-bottom:none; }
+    .health-note { color:var(--muted); font-size:.68rem; }
     @keyframes sheetUp { from { transform:translateY(24px); opacity:0; } to { transform:translateY(0); opacity:1; } }
-    @keyframes drawerIn { from { transform:translateX(30px); opacity:0; } to { transform:translateX(0); opacity:1; } }
     @media (max-width:520px) {
-      header { padding:8px 10px; }
-      .brand { font-size:.9rem; }
-      .icon-btn { width:34px; height:34px; font-size:.95rem; }
-      .now-playing { margin:6px 8px 0; padding:8px; }
-      .cast-drawer { margin:6px 8px 0; }
-      .controls { padding:6px 8px 4px; }
-      .grid { padding:6px 8px 16px; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:8px; }
-      .fav-wrap, .epg-view { padding-left:8px; padding-right:8px; }
-      .np-controls .btn, .np-controls select.btn { padding:6px 7px; }
+      .health-stats { gap:6px; }
+      .hstat { padding:7px; }
+      .card-grid { grid-template-columns:repeat(2,1fr); gap:8px; }
+      .grid { grid-template-columns:repeat(auto-fill,minmax(142px,1fr)); gap:8px; padding:8px 10px 16px; }
+      .controls, .section, .guide-wrap { padding-left:10px; padding-right:10px; }
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand">📺 CastPulse TV <span class="badge" id="totalCount">0</span> <span class="clock" id="clockEl"></span></div>
+    <div class="brand"><span class="brand-logo">📺</span><span>CastPulse TV</span> <span class="badge" id="totalCount">0</span></div>
     <div class="hdr-icons">
-      <button class="icon-btn" id="searchBtn" title="Ara" aria-label="Ara">🔍</button>
-      <button class="icon-btn" id="themeBtn" title="Tema" aria-label="Tema">☀️</button>
-      <button class="icon-btn" id="menuBtn" title="Menü ve Ayarlar" aria-label="Menü">☰</button>
+      <button class="icon-btn" id="searchBtn" data-i18n-title="searchTitle">🔍</button>
+      <button class="icon-btn" id="themeBtn" data-i18n-title="themeTitle">☀️</button>
+      <button class="icon-btn accent" id="addBtn" data-i18n-title="addTitle">＋</button>
+      <button class="icon-btn" id="settingsBtn" data-i18n-title="settingsTitle">⚙</button>
     </div>
   </header>
-  <div class="player-wrap">
-    <div class="ambient-layer show" id="ambientLayer"><span class="ambient-meta" id="ambientInfo">CastPulse TV • Hazır</span><span class="ambient-meta" id="ambientClock"></span></div>
-    <div class="osd-overlay" id="osdOverlay"></div>
-    <div class="telemetry-badge" id="telemetryBadge"></div>
-        <div class="rds-card" id="rdsCard"><img class="rds-logo" id="rdsLogo" src="" alt="" /><div class="rds-title" id="rdsTitle"></div><div class="rds-sub" id="rdsSub"></div><div class="eq-bars"><span></span><span></span><span></span><span></span><span></span></div></div>
-    <iframe id="embedFrame" style="display:none;width:100%;height:100%;border:0;position:relative;z-index:2;" allow="autoplay;fullscreen;encrypted-media" allowfullscreen></iframe>
-    <video id="video" controls playsinline></video>
-  </div>
-  <div class="scroll-pane" id="scrollPane">
-    <div class="cast-drawer" id="castDrawer">
-      <div class="cast-actions">
-        <button class="btn active-on" id="protoCastBtn">📡 Chromecast / Kablosuz</button>
-        <button class="btn" id="protoAirplayBtn">🍎 AirPlay</button>
-        <a class="btn" id="protoIntentBtn" href="#">📱 Android TV / DLNA / VLC</a>
-        <label class="btn" style="cursor:pointer;">🎬 Yerel Medya<input type="file" id="localMediaInput" accept="video/*,image/*" style="display:none;" /></label>
+
+  <div class="sticky-player">
+    <div class="player-wrap" id="playerWrap">
+      <div class="osd-overlay" id="osdOverlay"></div>
+      <div class="telemetry-badge" id="telemetryBadge"></div>
+      <iframe id="embedFrame" allow="autoplay;fullscreen;encrypted-media" allowfullscreen></iframe>
+      <video id="video" controls playsinline></video>
+      <div class="lock-overlay" id="lockOverlay">
+        <div class="lock-ico">🔒</div>
+        <button class="unlock-btn" id="unlockBtn" data-i18n="holdToUnlock">Açmak için basılı tut</button>
       </div>
-      <div class="qr-box"><img id="castQrImg" src="" alt="QR" /><div><div style="font-weight:700;">Akıllı TV Hızlı Geçiş</div><div style="color:var(--muted);font-size:.66rem;">TV tarayıcısından okutun</div></div></div>
     </div>
     <div class="now-playing">
       <div class="np-row">
-        <div class="np-info">
-          <span id="statusText">Bir kanal seçin...</span>
-          <div class="epg-box" id="epgBox">
-            <span id="epgNowTitle"></span>
-            <span id="epgNowTime"></span>
-            <div class="epg-bar"><div class="epg-fill" id="epgFill"></div></div>
-            <span id="epgNextTitle"></span>
-          </div>
-        </div>
-        <div class="np-controls">
-          <button class="btn" id="prevChBtn" style="display:none;" title="Önceki Kanal">CH−</button>
-          <button class="btn" id="nextChBtn" style="display:none;" title="Sonraki Kanal">CH+</button>
-          <select class="btn" id="streamSelect" style="display:none;" title="Kaynak Seç"></select>
-          <button class="btn" id="fsBtn" style="display:none;" title="Tam Ekran">⛶</button>
-          <button class="btn" id="moreBtn" title="Diğer İşlemler" aria-label="Diğer">⋯</button>
+        <span id="statusText">Bir kanal seçin...</span>
+        <div class="epg-box" id="epgBox">
+          <span id="epgNowTitle"></span>
+          <div class="epg-bar"><div id="epgFill"></div></div>
+          <span id="epgNextTitle"></span>
         </div>
       </div>
-    </div>
-    <div class="controls" id="listToolbar">
-      <div class="search-row">
-        <input type="search" id="searchInput" placeholder="Kanal no (#12), ad veya program ara..." />
-        <button class="btn" id="filterBtn" aria-label="Filtrele">⚙ Filtre <span id="filterCount"></span></button>
+      <div class="player-tools">
+        <button class="pbtn primary" id="playPauseBtn" data-i18n-title="playPause">▶</button>
+        <button class="pbtn" id="prevChBtn" style="display:none;" data-i18n-title="prev">⏮</button>
+        <button class="pbtn" id="nextChBtn" style="display:none;" data-i18n-title="next">⏭</button>
+        <select class="pbtn" id="streamSelect" style="display:none;" data-i18n-title="source"></select>
+        <button class="pbtn" id="favCurrentBtn" data-i18n-title="favAdd">☆</button>
+        <select class="pbtn" id="speedSelect" data-i18n-title="speed">
+          <option value="0.5">0.5x</option><option value="0.75">0.75x</option><option value="1" selected>1x</option>
+          <option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2">2x</option>
+        </select>
+        <select class="pbtn" id="audioTrackSelect" style="display:none;" data-i18n-title="audio"></select>
+        <select class="pbtn" id="subTrackSelect" style="display:none;" data-i18n-title="subtitle"></select>
+        <button class="pbtn" id="pipBtn" style="display:none;" data-i18n-title="pip">PiP</button>
+        <button class="pbtn" id="fsBtn" style="display:none;" data-i18n-title="fullscreen">⛶</button>
+        <button class="pbtn" id="lockBtn" data-i18n-title="lock">🔒</button>
+        <button class="pbtn" id="sleepBtn" data-i18n-title="sleepTitle">Uyku</button>
+        <button class="pbtn" id="moreBtn" data-i18n-title="moreTitle">⋯</button>
       </div>
     </div>
-    <div class="fav-wrap" id="favWrap" style="display:none;">
-      <div class="pills" id="recentBar" style="display:none;"></div>
-    </div>
-    <div class="epg-view" id="epgView" style="display:none;"></div>
-    <div class="grid" id="channelGrid"></div>
-    <div class="sentinel" id="scrollSentinel"></div>
   </div>
-  <nav class="bottom-nav" id="bottomNav" aria-label="Alt gezinme">
-    <button class="nav-btn active" data-tab="channels"><span class="nav-ico">📺</span><span>Kanallar</span></button>
-    <button class="nav-btn" data-tab="favs"><span class="nav-ico">★</span><span>Favoriler</span></button>
-    <button class="nav-btn" data-tab="epg"><span class="nav-ico">🗓️</span><span>EPG</span></button>
-    <button class="nav-btn" data-tab="settings"><span class="nav-ico">⚙️</span><span>Ayarlar</span></button>
-  </nav>
-  <div class="drawer-bg" id="settingsDrawer">
-    <aside class="drawer" role="dialog" aria-label="Ayarlar">
-      <div class="drawer-head"><span>⚙️ Ayarlar</span><button class="icon-btn" id="drawerCloseBtn" title="Kapat" aria-label="Kapat">✕</button></div>
-      <div class="drawer-section">Yönetim</div>
-      <div class="drawer-grid">
-        <button class="btn" id="pinLockBtn">🔓 PIN</button>
-        <button class="btn" id="autoResumeBtn">Oto-Başlat</button>
-        <button class="btn" id="sourcesBtn">Kaynaklar</button>
-        <button class="btn" id="editPanelBtn">Düzenle</button>
-        <button class="btn" id="customToggleBtn">+ M3U</button>
+
+  <div class="scroll-pane" id="scrollPane">
+    <!-- HOME -->
+    <section class="view active" id="viewHome">
+      <div class="section">
+        <div class="health-card" id="healthCard"></div>
       </div>
-      <div class="custom-box" id="customBox">
-        <div style="display:flex; gap:6px;"><input type="url" id="customUrlInput" placeholder="Harici .m3u / .m3u8 / .xspf URL..." /><button class="btn" id="loadUrlBtn">Yükle</button></div>
-        <div style="display:flex; gap:6px; align-items:center;"><input type="file" id="customFileInput" accept=".m3u,.m3u8,.xspf,.xml,.txt" style="font-size:.74rem;" /><button class="btn" id="exportM3uBtn">Dışa Aktar</button></div>
-        <div style="display:flex; gap:6px;"><input type="url" id="udpxyInput" placeholder="udpxy Proxy (ör. http://192.168.1.1:4022)" /><button class="btn" id="saveUdpxyBtn">Proxy Kaydet</button></div>
-        <div style="display:flex; gap:6px; align-items:center;"><button class="btn" id="backupExportBtn">⬇ Yedek İndir</button><label class="btn" style="cursor:pointer;">⬆ Yedek Yükle<input type="file" id="backupFileInput" accept=".json,application/json" style="display:none;" /></label></div>
+      <div class="section">
+        <div class="section-head"><span class="section-title" data-i18n="homeRecents">Son İzlenenler</span></div>
+        <div class="hscroll" id="homeRecents"></div>
+      </div>
+      <div class="section">
+        <div class="section-head"><span class="section-title" data-i18n="homePlaylists">Oynatma Listeleri</span><span class="section-sub">dist/*.m3u8</span></div>
+        <div class="card-grid" id="homePlaylists"></div>
+      </div>
+      <div class="section" style="padding-bottom:12px;">
+        <div class="section-head"><span class="section-title" data-i18n="homeCategories">Kategoriler</span></div>
+        <div class="card-grid" id="homeCategories"></div>
+      </div>
+    </section>
+
+    <!-- CHANNELS -->
+    <section class="view" id="viewChannels">
+      <div class="controls">
+        <div class="search-row">
+          <input type="search" id="searchInput" data-i18n-ph="searchPh" placeholder="Kanal no (#12), ad veya program ara..." />
+          <button class="tool-btn" id="filterBtn" data-i18n-title="filterTitle">⚙ <span data-i18n="filter">Filtre</span> <span id="filterCount"></span></button>
+        </div>
+        <div class="toggle-row">
+          <span class="toggle-lbl">🔒 <span data-i18n="httpsOnly">Sadece HTTPS</span></span>
+          <label class="switch"><input type="checkbox" id="httpsToggle" /><span></span></label>
+        </div>
+      </div>
+      <div class="section" style="padding-top:4px;"><div class="pills" id="categoryChips"></div></div>
+      <div class="grid" id="channelGrid"></div>
+      <div class="sentinel" id="scrollSentinel"></div>
+    </section>
+
+    <!-- GUIDE -->
+    <section class="view" id="viewGuide">
+      <div class="guide-wrap">
+        <div class="section-head"><span class="section-title" data-i18n="guideTitle">EPG Rehberi</span></div>
+        <div class="guide-days" id="guideDays"></div>
+        <div class="guide-select">
+          <label data-i18n="guideChannel">Kanal</label>
+          <select id="guideChannelSelect"></select>
+        </div>
+        <div class="guide-now" id="guideNow">
+          <div class="guide-now-title" id="guideNowTitle"></div>
+          <div class="guide-now-meta"><span id="guideNowTime"></span><span id="guideNowPct"></span></div>
+          <div class="guide-prog"><div id="guideNowFill"></div></div>
+        </div>
+        <div class="guide-list" id="guideList"></div>
+      </div>
+    </section>
+
+    <!-- DISCOVER -->
+    <section class="view" id="viewDiscover">
+      <div class="section">
+        <div class="section-head"><span class="section-title" data-i18n="discoverFeatured">Öne Çıkan Canlı Yayınlar</span><span class="section-sub" data-i18n="discoverLiveHint">Spor • Haber</span></div>
+        <div class="hscroll" id="featuredGrid"></div>
+      </div>
+      <div class="section" style="padding-bottom:12px;">
+        <div class="section-head"><span class="section-title" data-i18n="discoverCats">Kategori Bazlı Geçiş</span></div>
+        <div class="card-grid" id="discoverCats"></div>
+      </div>
+    </section>
+  </div>
+
+  <nav class="bottom-nav" id="bottomNav" aria-label="Navigation">
+    <button class="nav-btn active" data-tab="home"><span class="nav-ico">🏠</span><span data-i18n="navHome">Ana Sayfa</span></button>
+    <button class="nav-btn" data-tab="channels"><span class="nav-ico">📺</span><span data-i18n="navChannels">Kanallar</span></button>
+    <button class="nav-btn" data-tab="guide"><span class="nav-ico">🗓️</span><span data-i18n="navGuide">Rehber</span></button>
+    <button class="nav-btn" data-tab="discover"><span class="nav-ico">✨</span><span data-i18n="navDiscover">Keşfet</span></button>
+  </nav>
+
+  <!-- MORE SHEET -->
+  <div class="sheet-bg" id="moreSheet">
+    <div class="sheet" role="dialog" aria-label="Player tools">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head"><span data-i18n="moreTitle">Oynatıcı Araçları</span><button class="icon-btn" id="moreCloseBtn" title="Kapat">✕</button></div>
+      <div class="sheet-grid">
+        <button class="btn" id="reloadStreamBtn" data-i18n="reload">↻ Yenile</button>
+        <button class="btn" id="copyUrlBtn" data-i18n="copyUrl">Linki Kopyala</button>
+        <a class="btn" id="extPlayerBtn" href="#" data-i18n="external">Harici Oynatıcı</a>
+        <button class="btn" id="bufBtn">Buf:20s</button>
+        <button class="btn" id="theaterBtn" data-i18n="theater">Tiyatro</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FILTER SHEET -->
+  <div class="sheet-bg" id="filterSheet">
+    <div class="sheet" role="dialog" aria-label="Filter">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head"><span data-i18n="filterTitle">Filtrele</span><button class="icon-btn" id="filterCloseBtn" title="Kapat">✕</button></div>
+      <div class="filter-body">
+        <div class="filter-label" data-i18n="filterCountry">Ülke</div>
+        <div class="pills" id="countryPills"></div>
+        <div class="filter-label" data-i18n="filterCategory">Kategori</div>
+        <div class="pills" id="groupPills"></div>
+        <div class="filter-label" data-i18n="filterType">Tür</div>
+        <div class="pills" id="modePills">
+          <button class="pill active" data-mode="all" data-i18n="modeAll">Tümü</button>
+          <button class="pill" data-mode="web" data-i18n="modeWeb">Web Uyumlu</button>
+          <button class="pill" data-mode="epg" data-i18n="modeEpg">EPG Rehberli</button>
+          <button class="pill" data-mode="tv" data-i18n="modeTv">📺 TV</button>
+          <button class="pill" data-mode="radio" data-i18n="modeRadio">📻 Radyo</button>
+          <button class="pill" data-mode="fav" data-i18n="modeFav">Favoriler</button>
+        </div>
+        <div class="filter-label" data-i18n="filterView">Görünüm</div>
+        <button class="btn" id="viewModeBtn" style="align-self:flex-start;">⊞</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD PLAYLIST MODAL -->
+  <div class="modal-bg" id="addModal">
+    <div class="modal-card">
+      <div class="modal-head"><span data-i18n="addM3uTitle">Özel M3U / Playlist Ekle</span><button class="icon-btn" id="addCloseBtn">✕</button></div>
+      <div class="modal-body">
+        <div class="input-row"><input type="url" id="customUrlInput" data-i18n-ph="addUrlPh" placeholder="Harici .m3u / .m3u8 / .xspf URL..." /><button class="btn active-on" id="loadUrlBtn" data-i18n="load">Yükle</button></div>
+        <div class="input-row"><input type="file" id="customFileInput" accept=".m3u,.m3u8,.xspf,.xml,.txt" style="font-size:.72rem;" /><button class="btn" id="exportM3uBtn" data-i18n="exportM3u">Dışa Aktar</button></div>
+        <div class="field-hint" data-i18n="addHint">Eklenen listeler bu oturumda bellekte tutulur. Favori ve son izlenenler cihazınızda saklanır.</div>
         <div id="urlHistBar" style="display:flex; gap:5px; flex-wrap:wrap;"></div>
       </div>
-      <div class="drawer-note">Liste, kaynak ve yedekleme araçları burada. Değişiklikler cihazınızda saklanır.</div>
-    </aside>
-  </div>
-  <div class="sheet-bg" id="moreSheet">
-    <div class="sheet" role="dialog" aria-label="Diğer İşlemler">
-      <div class="sheet-handle"></div>
-      <div class="sheet-head"><span>Diğer İşlemler</span><button class="icon-btn" id="moreCloseBtn" title="Kapat" aria-label="Kapat">✕</button></div>
-      <div class="sheet-grid">
-        <button class="btn" id="numpadOpenBtn">123</button>
-        <button class="btn" id="theaterBtn">Tiyatro</button>
-        <button class="btn" id="reloadStreamBtn" style="display:none;" title="Yenile">↻ Yenile</button>
-        <button class="btn" id="castBtn">Cast</button>
-        <button class="btn" id="recBtn" style="display:none;">⏺ Kayıt</button>
-        <button class="btn" id="bufBtn" title="Tampon Süresi">Buf:20s</button>
-        <button class="btn" id="pipBtn" style="display:none;">PiP</button>
-        <button class="btn" id="sleepBtn" title="Uyku Zamanlayıcısı">Uyku</button>
-        <button class="btn" id="copyUrlBtn" style="display:none;">Kopyala</button>
-        <a class="btn" id="extPlayerBtn" style="display:none;" href="#">Harici</a>
-        <select class="btn" id="audioTrackSelect" style="display:none;" title="Ses Dili"></select>
-        <select class="btn" id="subTrackSelect" style="display:none;" title="Altyazı"></select>
-      </div>
     </div>
   </div>
-  <div class="sheet-bg" id="filterSheet">
-    <div class="sheet" role="dialog" aria-label="Filtrele">
-      <div class="sheet-handle"></div>
-      <div class="sheet-head"><span>Filtrele</span><button class="icon-btn" id="filterCloseBtn" title="Kapat" aria-label="Kapat">✕</button></div>
-      <div class="filter-body">
-        <div class="filter-label">Ülke</div>
-        <div class="pills" id="countryPills"></div>
-        <div class="filter-label">Kategori</div>
-        <div class="pills" id="groupPills"></div>
-        <div class="filter-label">Tür</div>
-        <div class="pills" id="modePills">
-          <button class="pill active" data-mode="all">Tümü</button>
-          <button class="pill" data-mode="web">Web Uyumlu</button>
-          <button class="pill" data-mode="epg">EPG Rehberli</button>
-          <button class="pill" data-mode="tv">📺 TV</button>
-          <button class="pill" data-mode="radio">📻 Radyo</button>
-          <button class="pill" data-mode="fav">Favoriler</button>
+
+  <!-- SETTINGS MODAL -->
+  <div class="modal-bg" id="settingsModal">
+    <div class="modal-card">
+      <div class="modal-head"><span data-i18n="settingsTitle">Ayarlar</span><button class="icon-btn" id="settingsCloseBtn">✕</button></div>
+      <div class="modal-body">
+        <div class="set-row">
+          <span class="lbl" data-i18n="settingsLanguage">Dil</span>
+          <div class="seg" id="langSeg">
+            <button data-lang="tr">TR</button><button data-lang="fi">FI</button><button data-lang="en">EN</button>
+          </div>
         </div>
-        <div class="filter-label">Görünüm</div>
-        <button class="btn" id="viewModeBtn" style="align-self:flex-start;">⊞ Izgara</button>
+        <div class="set-row">
+          <span class="lbl" data-i18n="settingsTheme">Tema</span>
+          <div class="seg" id="themeSeg">
+            <button data-theme="dark" data-i18n="themeDark">Koyu</button><button data-theme="light" data-i18n="themeLight">Açık</button>
+          </div>
+        </div>
+        <div class="set-row">
+          <span class="lbl" data-i18n="httpsOnly">Sadece HTTPS</span>
+          <label class="switch"><input type="checkbox" id="settingsHttps" /><span></span></label>
+        </div>
+        <div class="set-row">
+          <span class="lbl" data-i18n="settingsAutoResume">Son kanalı otomatik başlat</span>
+          <button class="btn" id="autoResumeBtn" data-i18n="toggle">Açık</button>
+        </div>
+        <div class="set-row" style="flex-direction:column; align-items:stretch; gap:7px;">
+          <span class="lbl" data-i18n="settingsUdpxy">udpxy Proxy</span>
+          <div class="input-row"><input type="url" id="udpxyInput" placeholder="http://192.168.1.1:4022" /><button class="btn" id="saveUdpxyBtn" data-i18n="save">Kaydet</button></div>
+        </div>
+        <div class="set-row" style="flex-direction:column; align-items:stretch; gap:7px;">
+          <span class="lbl" data-i18n="settingsBackup">Yedekleme (favoriler, gizli, son izlenenler)</span>
+          <div class="input-row">
+            <button class="btn" id="backupExportBtn" data-i18n="exportBackup">⬇ Yedeği İndir</button>
+            <label class="btn" style="cursor:pointer;"><span data-i18n="importBackup">⬆ Yedek Yükle</span><input type="file" id="backupFileInput" accept=".json,application/json" style="display:none;" /></label>
+          </div>
+        </div>
+        <div class="set-row">
+          <span class="lbl" data-i18n="settingsData">Önbellek ve Veri</span>
+          <div class="input-row">
+            <button class="btn" id="sourcesBtn" data-i18n="sourcesBtn">📡 Sağlık</button>
+            <button class="btn" id="clearCacheBtn" data-i18n="clearCache">Önbelleği Temizle</button>
+          </div>
+        </div>
+        <div class="set-row">
+          <span class="lbl" data-i18n="settingsPin">Ebeveyn PIN</span>
+          <button class="btn" id="pinLockBtn">🔓 PIN</button>
+        </div>
       </div>
     </div>
   </div>
+
+  <!-- HEALTH MODAL -->
   <div class="modal-bg" id="healthModal">
     <div class="modal-card">
-      <div class="modal-head"><span>📡 Kaynak Sağlık Raporu</span><button class="btn" id="healthCloseBtn">Kapat</button></div>
+      <div class="modal-head"><span data-i18n="healthModalTitle">📡 Kaynak Sağlık Raporu</span><button class="btn" id="healthCloseBtn" data-i18n="close">Kapat</button></div>
       <div class="health-note" id="healthNote"></div>
       <div class="health-table-wrap" id="healthTableWrap"></div>
     </div>
   </div>
-  <div class="modal-bg" id="numpadModal"><div class="numpad"><div class="num-disp" id="numDisp">—</div><div class="num-grid" id="numKeys"></div></div></div>
+
   <script>
     const FIXED_FLAGS = { GLB: '🌐', INT: '🌐', UK: '🇬🇧' };
-    const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const getFlag = c => !c ? '🌐' : (FIXED_FLAGS[c.toUpperCase()] || (/^[A-Z]{2}$/i.test(c) ? String.fromCodePoint(...[...c.toUpperCase()].map(x => 127397 + x.charCodeAt(0))) : '🌐'));
+
+    /* ---------------- i18n ---------------- */
+    const I18N = {
+      tr: {
+        navHome: 'Ana Sayfa', navChannels: 'Kanallar', navGuide: 'Rehber', navDiscover: 'Keşfet',
+        searchTitle: 'Ara', themeTitle: 'Tema', addTitle: 'Playlist Ekle', settingsTitle: 'Ayarlar',
+        selectChannel: 'Bir kanal seçin...',
+        searchPh: 'Kanal no (#12), ad veya program ara...',
+        httpsOnly: 'Sadece HTTPS', filter: 'Filtre', filterTitle: 'Filtrele',
+        filterCountry: 'Ülke', filterCategory: 'Kategori', filterType: 'Tür', filterView: 'Görünüm',
+        allCountries: 'Tüm Ülkeler', allCategories: 'Tüm Kategoriler',
+        modeAll: 'Tümü', modeWeb: 'Web Uyumlu', modeEpg: 'EPG Rehberli', modeTv: '📺 TV', modeRadio: '📻 Radyo', modeFav: 'Favoriler',
+        homeHealthTitle: 'Yayın Sağlığı', healthSources: 'Kaynak', healthActive: 'Aktif Kanal', healthBest: 'En İyi Kaynak',
+        healthUpdated: 'Güncelleme', openReport: 'Raporu Aç', loading: 'Yükleniyor...',
+        healthUnavailable: 'Sağlık verisi yüklenemedi.', healthNoData: 'Kaynak verisi yok.',
+        healthModalTitle: '📡 Kaynak Sağlık Raporu', tableSource: 'Kaynak', tableActive: 'Aktif Kanal', tableAvg: 'Ort. Gecikme',
+        healthLoadFail: 'Kaynak sağlık verisi yüklenemedi.',
+        homeRecents: 'Son İzlenenler', noRecents: 'Henüz izlenen kanal yok.',
+        homePlaylists: 'Oynatma Listeleri', homeCategories: 'Kategoriler',
+        plAll: 'Tüm Kanallar', plWeb: 'Web Uyumlu', plTr: 'Türkiye', plUs: 'ABD', plFi: 'Finlandiya', plNews: 'Haber', plSports: 'Spor',
+        channelsWord: 'kanal', playlistsWord: 'liste',
+        guideTitle: 'EPG Rehberi', guideChannel: 'Kanal', guideNoChannels: 'EPG verisi olan kanal yok.',
+        guideNoData: 'Bu gün için EPG verisi bulunamadı.', guideNextNone: 'Sonraki program yok.',
+        guideLive: 'CANLI', guideRemAdd: 'Hatırlatıcı ekle', guideRemDel: 'Hatırlatıcıyı kaldır',
+        remAdded: '⏰ Hatırlatıcı eklendi.', remRemoved: '⏰ Hatırlatıcı kaldırıldı.',
+        remNotify: 'Başlıyor', remBell: 'Hatırlatıcı',
+        discoverFeatured: 'Öne Çıkan Canlı Yayınlar', discoverLiveHint: 'Spor • Haber', discoverCats: 'Kategori Bazlı Geçiş',
+        settingsLanguage: 'Dil', settingsTheme: 'Tema', themeDark: 'Koyu', themeLight: 'Açık',
+        settingsAutoResume: 'Son kanalı otomatik başlat', toggle: 'Açık', toggleOff: 'Kapalı',
+        settingsUdpxy: 'udpxy Proxy', save: 'Kaydet', udpxySaved: '🔌 udpxy kaydedildi.', udpxyCleared: '🔌 udpxy temizlendi.',
+        settingsBackup: 'Yedekleme (favoriler, gizli, son izlenenler)', exportBackup: '⬇ Yedeği İndir', importBackup: '⬆ Yedek Yükle',
+        backupSaved: '💾 Yedek dosyası indirildi.', backupImported: '✅ Yedek içe aktarıldı.', backupBad: 'Yedek dosyası geçersiz.',
+        backupTooBig: 'Yedek dosyası çok büyük.', backupConfirm: 'Yedek yüklenecek: {0} favori, {1} gizli kanal, {2} M3U geçmişi. Devam edilsin mi?',
+        settingsData: 'Önbellek ve Veri', sourcesBtn: '📡 Sağlık', clearCache: 'Önbelleği Temizle',
+        cacheCleared: '🧹 Önbellek temizlendi; veriler yenilendi.', cacheFailed: 'Veriler yenilenemedi.',
+        settingsPin: 'Ebeveyn PIN', pinNew: '4 haneli yeni Ebeveyn PIN kodu:', pinAsk: 'PIN kodunu girin:', pinWrong: 'Hatalı PIN!',
+        pinOn: '🔒 Kilitli', pinOff: '🔓 Açık', pinNone: '🔓 PIN',
+        addM3uTitle: 'Özel M3U / Playlist Ekle', addUrlPh: 'Harici .m3u / .m3u8 / .xspf URL...', load: 'Yükle',
+        exportM3u: 'Dışa Aktar', addHint: 'Eklenen listeler bu oturumda bellekte tutulur. Favori ve son izlenenler cihazınızda saklanır.',
+        historyWord: 'Geçmiş:', playlistAdded: '✅ {0} kanal eklendi.', playlistFail: 'Liste yüklenemedi.',
+        close: 'Kapat', moreTitle: 'Oynatıcı Araçları', reload: '↻ Yenile', copyUrl: 'Linki Kopyala', external: 'Harici Oynatıcı',
+        theater: 'Tiyatro', bufferWord: 'Buf',
+        playPause: 'Oynat / Duraklat', prev: 'Önceki Kanal', next: 'Sonraki Kanal', source: 'Kaynak',
+        favAdd: 'Favorilere ekle', favRemove: 'Favoriden çıkar', speed: 'Oynatma Hızı', pip: 'Picture-in-Picture',
+        fullscreen: 'Tam Ekran', lock: 'Ekranı Kilitle', holdToUnlock: 'Açmak için basılı tut', sleepTitle: 'Uyku Zamanlayıcısı',
+        sleep: 'Uyku', sleepOff: '⏰ Uyku zamanlayıcısı kapatıldı.', sleepSet: '⏰ Uyku zamanlayıcısı: {0} dakika.',
+        sleepDone: '⏰ Uyku zamanlayıcısı doldu; oynatıcı duraklatıldı.',
+        audio: 'Ses Dili', subtitle: 'Altyazı', ccOff: 'CC: Kapalı', audioN: 'Ses {0}', ccN: 'CC: {0}',
+        copied: '📋 Akış linki kopyalandı!', reloaded: '↻ Akış yenilendi.',
+        noWebStream: 'HTTPS + CORS uyumlu akış yok.', loadFail: 'Kanal listesi yüklenemedi.',
+        timeoutFail: 'Yanıt vermedi.', playFail: 'Oynatılamadı.', failoverSuffix: ' → Oto-geçiş',
+        guideJump: 'Git', badgeChannels: 'kanal'
+      },
+      fi: {
+        navHome: 'Koti', navChannels: 'Kanavat', navGuide: 'Opas', navDiscover: 'Tutustu',
+        searchTitle: 'Hae', themeTitle: 'Teema', addTitle: 'Lisää soittolista', settingsTitle: 'Asetukset',
+        selectChannel: 'Valitse kanava...',
+        searchPh: 'Kanavanumero (#12), nimi tai ohjelma...',
+        httpsOnly: 'Vain HTTPS', filter: 'Suodatin', filterTitle: 'Suodata',
+        filterCountry: 'Maa', filterCategory: 'Luokka', filterType: 'Tyyppi', filterView: 'Näkymä',
+        allCountries: 'Kaikki maat', allCategories: 'Kaikki luokat',
+        modeAll: 'Kaikki', modeWeb: 'Web-yhteensopiva', modeEpg: 'EPG-ohjelma', modeTv: '📺 TV', modeRadio: '📻 Radio', modeFav: 'Suosikit',
+        homeHealthTitle: 'Lähetysten kunto', healthSources: 'Lähteet', healthActive: 'Aktiiviset kanavat', healthBest: 'Paras lähde',
+        healthUpdated: 'Päivitetty', openReport: 'Avaa raportti', loading: 'Ladataan...',
+        healthUnavailable: 'Kuntotietoja ei voitu ladata.', healthNoData: 'Lähdetietoja ei ole.',
+        healthModalTitle: '📡 Lähteiden kuntoraportti', tableSource: 'Lähde', tableActive: 'Aktiiviset kanavat', tableAvg: 'Keskiviive',
+        healthLoadFail: 'Kuntotietoja ei voitu ladata.',
+        homeRecents: 'Viimeksi katsotut', noRecents: 'Ei vielä katsottuja kanavia.',
+        homePlaylists: 'Soittolistat', homeCategories: 'Luokat',
+        plAll: 'Kaikki kanavat', plWeb: 'Web-yhteensopiva', plTr: 'Turkki', plUs: 'Yhdysvallat', plFi: 'Suomi', plNews: 'Uutiset', plSports: 'Urheilu',
+        channelsWord: 'kanavaa', playlistsWord: 'listaa',
+        guideTitle: 'EPG-opas', guideChannel: 'Kanava', guideNoChannels: 'Kanavia ei ole EPG-tiedoilla.',
+        guideNoData: 'Tälle päivälle ei ole EPG-tietoja.', guideNextNone: 'Ei seuraavaa ohjelmaa.',
+        guideLive: 'LIVE', guideRemAdd: 'Lisää muistutus', guideRemDel: 'Poista muistutus',
+        remAdded: '⏰ Muistutus lisätty.', remRemoved: '⏰ Muistutus poistettu.',
+        remNotify: 'Alkaa', remBell: 'Muistutus',
+        discoverFeatured: 'Esillä olevat suorat lähetykset', discoverLiveHint: 'Urheilu • Uutiset', discoverCats: 'Pikalinkit luokkiin',
+        settingsLanguage: 'Kieli', settingsTheme: 'Teema', themeDark: 'Tumma', themeLight: 'Vaalea',
+        settingsAutoResume: 'Jatka viimeistä kanavaa automaattisesti', toggle: 'Päällä', toggleOff: 'Pois',
+        settingsUdpxy: 'udpxy-välityspalvelin', save: 'Tallenna', udpxySaved: '🔌 udpxy tallennettu.', udpxyCleared: '🔌 udpxy tyhjennetty.',
+        settingsBackup: 'Varmuuskopio (suosikit, piilotetut, viimeksi katsotut)', exportBackup: '⬇ Lataa varmuuskopio', importBackup: '⬆ Palauta varmuuskopio',
+        backupSaved: '💾 Varmuuskopio ladattu.', backupImported: '✅ Varmuuskopio palautettu.', backupBad: 'Varmuuskopiotiedosto on virheellinen.',
+        backupTooBig: 'Varmuuskopiotiedosto on liian suuri.', backupConfirm: 'Palautetaanko varmuuskopio: {0} suosikkia, {1} piilotettua kanavaa, {2} M3U-historiaa?',
+        settingsData: 'Välimuisti ja tiedot', sourcesBtn: '📡 Kunto', clearCache: 'Tyhjennä välimuisti',
+        cacheCleared: '🧹 Välimuisti tyhjennetty; tiedot päivitetty.', cacheFailed: 'Tietojen päivitys epäonnistui.',
+        settingsPin: 'Lapsilukon PIN', pinNew: 'Uusi 4-numeroinen PIN-koodi:', pinAsk: 'Anna PIN-koodi:', pinWrong: 'Väärä PIN!',
+        pinOn: '🔒 Lukittu', pinOff: '🔓 Auki', pinNone: '🔓 PIN',
+        addM3uTitle: 'Lisää oma M3U / soittolista', addUrlPh: 'Ulkoinen .m3u / .m3u8 / .xspf URL...', load: 'Lataa',
+        exportM3u: 'Vie', addHint: 'Lisätyt listat ovat muistissa tämän istunnon ajan. Suosikit ja viimeksi katsotut tallennetaan laitteeseen.',
+        historyWord: 'Historia:', playlistAdded: '✅ {0} kanavaa lisätty.', playlistFail: 'Listan lataus epäonnistui.',
+        close: 'Sulje', moreTitle: 'Soittimen työkalut', reload: '↻ Lataa uudelleen', copyUrl: 'Kopioi linkki', external: 'Ulkoinen soitin',
+        theater: 'Teatteritila', bufferWord: 'Puskuri',
+        playPause: 'Toista / Tauko', prev: 'Edellinen kanava', next: 'Seuraava kanava', source: 'Lähde',
+        favAdd: 'Lisää suosikkeihin', favRemove: 'Poista suosikeista', speed: 'Toistonopeus', pip: 'Kuva kuvassa',
+        fullscreen: 'Koko näyttö', lock: 'Lukitse näyttö', holdToUnlock: 'Pidä painettuna avataksesi', sleepTitle: 'Uniajastin',
+        sleep: 'Uni', sleepOff: '⏰ Uniajastin pois päältä.', sleepSet: '⏰ Uniajastin: {0} minuuttia.',
+        sleepDone: '⏰ Uniajastin päättyi; toisto keskeytetty.',
+        audio: 'Äänikieli', subtitle: 'Tekstitys', ccOff: 'CC: Pois', audioN: 'Ääni {0}', ccN: 'CC: {0}',
+        copied: '📋 Striimin linkki kopioitu!', reloaded: '↻ Striimi ladattu uudelleen.',
+        noWebStream: 'HTTPS + CORS -yhteensopivaa striimiä ei ole.', loadFail: 'Kanavaluettelon lataus epäonnistui.',
+        timeoutFail: 'Ei vastausta.', playFail: 'Toisto ei onnistunut.', failoverSuffix: ' → Automaattivaihto',
+        guideJump: 'Siirry', badgeChannels: 'kanavaa'
+      },
+      en: {
+        navHome: 'Home', navChannels: 'Channels', navGuide: 'Guide', navDiscover: 'Discover',
+        searchTitle: 'Search', themeTitle: 'Theme', addTitle: 'Add playlist', settingsTitle: 'Settings',
+        selectChannel: 'Select a channel...',
+        searchPh: 'Channel no (#12), name or program...',
+        httpsOnly: 'HTTPS only', filter: 'Filter', filterTitle: 'Filter',
+        filterCountry: 'Country', filterCategory: 'Category', filterType: 'Type', filterView: 'View',
+        allCountries: 'All Countries', allCategories: 'All Categories',
+        modeAll: 'All', modeWeb: 'Web Compatible', modeEpg: 'With EPG', modeTv: '📺 TV', modeRadio: '📻 Radio', modeFav: 'Favorites',
+        homeHealthTitle: 'Stream Health', healthSources: 'Sources', healthActive: 'Active Channels', healthBest: 'Best Source',
+        healthUpdated: 'Updated', openReport: 'Open Report', loading: 'Loading...',
+        healthUnavailable: 'Health data could not be loaded.', healthNoData: 'No source data.',
+        healthModalTitle: '📡 Source Health Report', tableSource: 'Source', tableActive: 'Active Channels', tableAvg: 'Avg Latency',
+        healthLoadFail: 'Source health data could not be loaded.',
+        homeRecents: 'Recently Watched', noRecents: 'No channels watched yet.',
+        homePlaylists: 'Playlists', homeCategories: 'Categories',
+        plAll: 'All Channels', plWeb: 'Web Compatible', plTr: 'Turkey', plUs: 'USA', plFi: 'Finland', plNews: 'News', plSports: 'Sports',
+        channelsWord: 'channels', playlistsWord: 'lists',
+        guideTitle: 'EPG Guide', guideChannel: 'Channel', guideNoChannels: 'No channels with EPG data.',
+        guideNoData: 'No EPG data for this day.', guideNextNone: 'No next program.',
+        guideLive: 'LIVE', guideRemAdd: 'Add reminder', guideRemDel: 'Remove reminder',
+        remAdded: '⏰ Reminder added.', remRemoved: '⏰ Reminder removed.',
+        remNotify: 'Starting', remBell: 'Reminder',
+        discoverFeatured: 'Featured Live Channels', discoverLiveHint: 'Sports • News', discoverCats: 'Category Shortcuts',
+        settingsLanguage: 'Language', settingsTheme: 'Theme', themeDark: 'Dark', themeLight: 'Light',
+        settingsAutoResume: 'Auto-start last channel', toggle: 'On', toggleOff: 'Off',
+        settingsUdpxy: 'udpxy Proxy', save: 'Save', udpxySaved: '🔌 udpxy saved.', udpxyCleared: '🔌 udpxy cleared.',
+        settingsBackup: 'Backup (favorites, hidden, recents)', exportBackup: '⬇ Download Backup', importBackup: '⬆ Load Backup',
+        backupSaved: '💾 Backup file downloaded.', backupImported: '✅ Backup imported.', backupBad: 'Backup file is invalid.',
+        backupTooBig: 'Backup file is too large.', backupConfirm: 'Backup will be loaded: {0} favorites, {1} hidden channels, {2} M3U history. Continue?',
+        settingsData: 'Cache and Data', sourcesBtn: '📡 Health', clearCache: 'Clear Cache',
+        cacheCleared: '🧹 Cache cleared; data refreshed.', cacheFailed: 'Data could not be refreshed.',
+        settingsPin: 'Parental PIN', pinNew: 'New 4-digit parental PIN:', pinAsk: 'Enter PIN:', pinWrong: 'Wrong PIN!',
+        pinOn: '🔒 Locked', pinOff: '🔓 Open', pinNone: '🔓 PIN',
+        addM3uTitle: 'Add Custom M3U / Playlist', addUrlPh: 'External .m3u / .m3u8 / .xspf URL...', load: 'Load',
+        exportM3u: 'Export', addHint: 'Added lists stay in memory for this session. Favorites and recents are saved on your device.',
+        historyWord: 'History:', playlistAdded: '✅ {0} channels added.', playlistFail: 'Could not load playlist.',
+        close: 'Close', moreTitle: 'Player Tools', reload: '↻ Reload', copyUrl: 'Copy Link', external: 'External Player',
+        theater: 'Theater', bufferWord: 'Buf',
+        playPause: 'Play / Pause', prev: 'Previous Channel', next: 'Next Channel', source: 'Source',
+        favAdd: 'Add to favorites', favRemove: 'Remove from favorites', speed: 'Playback Speed', pip: 'Picture-in-Picture',
+        fullscreen: 'Fullscreen', lock: 'Lock Screen', holdToUnlock: 'Hold to unlock', sleepTitle: 'Sleep Timer',
+        sleep: 'Sleep', sleepOff: '⏰ Sleep timer off.', sleepSet: '⏰ Sleep timer: {0} minutes.',
+        sleepDone: '⏰ Sleep timer ended; playback paused.',
+        audio: 'Audio Language', subtitle: 'Subtitles', ccOff: 'CC: Off', audioN: 'Audio {0}', ccN: 'CC: {0}',
+        copied: '📋 Stream link copied!', reloaded: '↻ Stream reloaded.',
+        noWebStream: 'No HTTPS + CORS compatible stream.', loadFail: 'Could not load channel list.',
+        timeoutFail: 'No response.', playFail: 'Playback failed.', failoverSuffix: ' → Auto-switch',
+        guideJump: 'Go', badgeChannels: 'channels'
+      }
+    };
+    const LOCALES = { tr: 'tr-TR', fi: 'fi-FI', en: 'en-US' };
+    let lang = localStorage.getItem('cp_lang') || 'tr';
+    if (!I18N[lang]) lang = 'tr';
+    const t = (k, ...args) => {
+      let s = (I18N[lang] && I18N[lang][k]) ?? I18N.tr[k] ?? k;
+      if (args.length) s = s.replace(/\{(\d+)\}/g, (_, i) => args[+i] ?? '');
+      return s;
+    };
+    const locale = () => LOCALES[lang] || 'tr-TR';
+
+    /* ---------------- State ---------------- */
+    const $ = id => document.getElementById(id);
     let allChannels = [], epgData = {}, filteredList = [], renderedCount = 0;
     let activeCountry = 'ALL', activeGroup = 'ALL', activeMode = 'all';
-    let currentChannel = null, streamIndex = 0, hls = null, editMode = false, osdTimer = null, failoverTimer = null;
-    let viewMode = localStorage.getItem('cp_view') || 'grid', udpxyBase = localStorage.getItem('cp_udpxy') || '';
-    let autoResume = localStorage.getItem('cp_autoresume') === '1', parentalPin = localStorage.getItem('cp_pin') || '', pinUnlocked = !parentalPin;
-    let urlHistory = JSON.parse(localStorage.getItem('cp_url_hist') || '[]'), recents = JSON.parse(localStorage.getItem('cp_recents') || '[]');
-    const favs = new Set(JSON.parse(localStorage.getItem('cp_favs') || '[]')), hiddenSet = new Set(JSON.parse(localStorage.getItem('cp_hidden') || '[]'));
+    let httpsOnly = localStorage.getItem('cp_https') === '1';
+    let currentChannel = null, streamIndex = 0, hls = null, osdTimer = null, failoverTimer = null;
+    let viewMode = localStorage.getItem('cp_view') || 'grid';
+    let udpxyBase = localStorage.getItem('cp_udpxy') || '';
+    let autoResume = localStorage.getItem('cp_autoresume') === '1';
+    let parentalPin = localStorage.getItem('cp_pin') || '', pinUnlocked = !parentalPin;
+    let urlHistory = JSON.parse(localStorage.getItem('cp_url_hist') || '[]');
+    let recents = JSON.parse(localStorage.getItem('cp_recents') || '[]');
+    const favs = new Set(JSON.parse(localStorage.getItem('cp_favs') || '[]'));
+    const hiddenSet = new Set(JSON.parse(localStorage.getItem('cp_hidden') || '[]'));
+    const reminders = new Set(JSON.parse(localStorage.getItem('cp_reminders') || '[]'));
+    let healthData = null;
+    let playlistCounts = {};
+    let playlistsFetched = false;
+    let bottomTab = 'home';
+    let guideDayOffset = 0, guideChannelKey = '', pinnedGuideKey = false;
 
-    const video = document.getElementById('video'), statusText = document.getElementById('statusText');
-    const streamSelect = document.getElementById('streamSelect'), copyUrlBtn = document.getElementById('copyUrlBtn');
-    const extPlayerBtn = document.getElementById('extPlayerBtn'), prevChBtn = document.getElementById('prevChBtn');
-    const nextChBtn = document.getElementById('nextChBtn'), reloadStreamBtn = document.getElementById('reloadStreamBtn');
-    const fsBtn = document.getElementById('fsBtn'), pipBtn = document.getElementById('pipBtn');
-    const telemetryBadge = document.getElementById('telemetryBadge'), gridEl = document.getElementById('channelGrid');
+    const video = $('video'), statusText = $('statusText'), embedFrame = $('embedFrame');
+    const streamSelect = $('streamSelect'), audioSel = $('audioTrackSelect'), subSel = $('subTrackSelect');
+    const playerWrap = $('playerWrap'), gridEl = $('channelGrid'), telemetryBadge = $('telemetryBadge');
+    const scrollPane = $('scrollPane');
 
-    setInterval(() => { document.getElementById('clockEl').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); }, 1000);
-    if (localStorage.getItem('cp_theme') === 'light') document.body.classList.add('light');
-    const themeBtn = document.getElementById('themeBtn');
-    const syncThemeIcon = () => { themeBtn.textContent = document.body.classList.contains('light') ? '🌙' : '☀️'; };
-    syncThemeIcon();
-    themeBtn.onclick = () => { document.body.classList.toggle('light'); localStorage.setItem('cp_theme', document.body.classList.contains('light') ? 'light' : 'dark'); syncThemeIcon(); };
-    document.getElementById('theaterBtn').onclick = () => document.body.classList.toggle('theater');
-    document.getElementById('customToggleBtn').onclick = () => document.getElementById('customBox').classList.toggle('open');
-    document.getElementById('editPanelBtn').onclick = e => { editMode = !editMode; e.target.classList.toggle('active-on', editMode); renderGrid(true); };
+    const FILES = [
+      { file: 'playlist.m3u8', key: 'plAll', ico: '📚', preset: { mode: 'all' } },
+      { file: 'web_only.m3u8', key: 'plWeb', ico: '🔒', preset: { mode: 'web' } },
+      { file: 'tr.m3u8', key: 'plTr', ico: '🇹🇷', preset: { country: 'TR' } },
+      { file: 'us.m3u8', key: 'plUs', ico: '🇺🇸', preset: { country: 'US' } },
+      { file: 'fi.m3u8', key: 'plFi', ico: '🇫🇮', preset: { country: 'FI' } },
+      { file: 'news.m3u8', key: 'plNews', ico: '📰', preset: { group: 'Haber' } },
+      { file: 'sports.m3u8', key: 'plSports', ico: '⚽', preset: { group: 'Spor' } }
+    ];
 
-    const viewBtn = document.getElementById('viewModeBtn');
-    const applyViewMode = () => { gridEl.classList.remove('view-list', 'view-tile'); if (viewMode === 'list') { gridEl.classList.add('view-list'); viewBtn.textContent = '☰ Liste'; } else if (viewMode === 'tile') { gridEl.classList.add('view-tile'); viewBtn.textContent = '▦ Döşeme'; } else viewBtn.textContent = '⊞ Izgara'; };
-    applyViewMode();
-    viewBtn.onclick = () => { viewMode = viewMode === 'grid' ? 'list' : (viewMode === 'list' ? 'tile' : 'grid'); localStorage.setItem('cp_view', viewMode); applyViewMode(); };
+    /* ---------------- Theme & language ---------------- */
+    const applyTheme = () => {
+      const light = localStorage.getItem('cp_theme') === 'light';
+      document.body.classList.toggle('light', light);
+      $('themeBtn').textContent = light ? '🌙' : '☀️';
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', light ? '#f4f5fb' : '#0b0d14');
+      document.querySelectorAll('#themeSeg button').forEach(b => b.classList.toggle('active', b.dataset.theme === (light ? 'light' : 'dark')));
+    };
+    const setTheme = th => { localStorage.setItem('cp_theme', th === 'light' ? 'light' : 'dark'); applyTheme(); };
+    $('themeBtn').onclick = () => setTheme(document.body.classList.contains('light') ? 'dark' : 'light');
+    document.querySelectorAll('#themeSeg button').forEach(b => b.onclick = () => setTheme(b.dataset.theme));
 
-    const udpxyInput = document.getElementById('udpxyInput'); udpxyInput.value = udpxyBase;
-    document.getElementById('saveUdpxyBtn').onclick = () => { udpxyBase = udpxyInput.value.trim().replace(/\/$/, ''); localStorage.setItem('cp_udpxy', udpxyBase); statusText.textContent = udpxyBase ? `🔌 udpxy: ${udpxyBase}` : '🔌 udpxy temizlendi.'; };
+    function applyI18n() {
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+      document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+      document.querySelectorAll('[data-i18n-title]').forEach(el => { const s = t(el.dataset.i18nTitle); el.title = s; el.setAttribute('aria-label', s); });
+      document.querySelectorAll('#langSeg button').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+      if (!currentChannel) statusText.textContent = t('selectChannel');
+      updateSleepBtn(); updateFavCurrent(); updatePinBtn(); updateMoreTexts();
+      rebuildPills();
+      renderCurrentView();
+      if (healthModal.classList.contains('open')) renderHealthModalTable();
+    }
+    const setLang = l => { if (!I18N[l]) return; lang = l; localStorage.setItem('cp_lang', l); applyI18n(); };
+    document.querySelectorAll('#langSeg button').forEach(b => b.onclick = () => setLang(b.dataset.lang));
+
+    /* ---------------- URL helpers & stream filters ---------------- */
     const resolveStreamUrl = raw => (udpxyBase && /^(udp|rtp):\/\/@?/i.test(raw)) ? `${udpxyBase}/${raw.toLowerCase().startsWith('rtp') ? 'rtp' : 'udp'}/${raw.replace(/^(udp|rtp):\/\/@?/i, '')}` : raw;
     const isWebStream = s => !!s && !!s.direct_web && /^https:\/\//i.test(resolveStreamUrl(s.url));
     const hasWebStream = ch => (ch.streams || []).some(isWebStream);
     const chKey = ch => ch ? String(ch.chno) : '';
+    const webOnlyActive = () => httpsOnly || activeMode === 'web';
 
-    const arBtn = document.getElementById('autoResumeBtn'); arBtn.classList.toggle('active-on', autoResume);
-    arBtn.onclick = () => { autoResume = !autoResume; localStorage.setItem('cp_autoresume', autoResume ? '1' : '0'); arBtn.classList.toggle('active-on', autoResume); };
-
-    const pinBtn = document.getElementById('pinLockBtn');
-    const updatePinBtn = () => { pinBtn.textContent = parentalPin ? (pinUnlocked ? '🔓 Açık' : '🔒 Kilitli') : '🔓 PIN'; };
-    updatePinBtn();
-    pinBtn.onclick = () => {
-      if (!parentalPin) { const p = prompt('4 haneli yeni Ebeveyn PIN kodu:'); if (p && p.trim().length >= 4) { parentalPin = p.trim(); pinUnlocked = false; localStorage.setItem('cp_pin', parentalPin); updatePinBtn(); renderGrid(true); } }
-      else if (!pinUnlocked) { if (prompt('PIN kodunu girin:') === parentalPin) { pinUnlocked = true; updatePinBtn(); renderGrid(true); } else alert('Hatalı PIN!'); }
-      else { if (confirm('Kilidi kapatmak için Tamam, PIN silmek için İptal basın.')) pinUnlocked = false; else { parentalPin = ''; localStorage.removeItem('cp_pin'); } updatePinBtn(); renderGrid(true); }
-    };
-
-    function getChannelEpg(tvgId) {
+    const getChannelEpg = tvgId => {
       if (!tvgId || !epgData[tvgId]) return null;
       const now = Math.floor(Date.now() / 1000), list = epgData[tvgId];
       for (let i = 0; i < list.length; i++) {
         if (list[i].s <= now && list[i].e >= now) return { now: list[i], next: list[i + 1] || null, pct: Math.min(100, Math.max(0, Math.round(((now - list[i].s) / (list[i].e - list[i].s)) * 100))) };
       }
       return null;
-    }
-    const fmtTime = ts => new Date(ts * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    };
+    const fmtTime = ts => new Date(ts * 1000).toLocaleTimeString(locale(), { hour: '2-digit', minute: '2-digit' });
+
+    /* ---------------- Player EPG / OSD / MediaSession ---------------- */
     function updatePlayerEpg() {
-      const box = document.getElementById('epgBox'), info = currentChannel ? getChannelEpg(currentChannel.tvg_id) : null;
+      const box = $('epgBox'), info = currentChannel ? getChannelEpg(currentChannel.tvg_id) : null;
       if (!info) { box.style.display = 'none'; return; }
       box.style.display = 'flex';
-      document.getElementById('epgNowTitle').textContent = `▶ ${info.now.t}`;
-      document.getElementById('epgNowTime').textContent = `${fmtTime(info.now.s)} - ${fmtTime(info.now.e)}`;
-      document.getElementById('epgFill').style.width = `${info.pct}%`;
-      document.getElementById('epgNextTitle').textContent = info.next ? `• ${info.next.t}` : '';
+      $('epgNowTitle').textContent = `▶ ${info.now.t}`;
+      $('epgFill').style.width = `${info.pct}%`;
+      $('epgNextTitle').textContent = info.next ? `• ${info.next.t}` : '';
     }
-        function updateRdsCard() {
-      const card = document.getElementById('rdsCard');
-      if (!card) return;
-      const isAudio = currentChannel && (currentChannel.group === 'Radyo' || /\.(mp3|aac|ogg)$/i.test(currentChannel.streams[streamIndex]?.url || ''));
-      if (!isAudio) { card.classList.remove('show'); return; }
-      card.classList.add('show');
-      const lg = document.getElementById('rdsLogo');
-      if (currentChannel.logo) { lg.src = currentChannel.logo; lg.style.display = 'block'; } else lg.style.display = 'none';
-      document.getElementById('rdsTitle').textContent = `📻 ${currentChannel.name}`;
-      const epg = getChannelEpg(currentChannel.tvg_id);
-      document.getElementById('rdsSub').textContent = epg ? `▶ ${epg.now.t}` : `${currentChannel.country} • Canlı Radyo Yayını`;
+    function showOsd(html) {
+      const osd = $('osdOverlay');
+      if (html) osd.innerHTML = html;
+      else if (currentChannel) {
+        const info = getChannelEpg(currentChannel.tvg_id);
+        osd.innerHTML = `<strong>#${esc(currentChannel.chno)} ${esc(currentChannel.name)}</strong>` + (info ? `<br><span style="color:#a78bfa;">▶ ${esc(info.now.t)}</span>` : '');
+      }
+      osd.classList.add('show'); clearTimeout(osdTimer); osdTimer = setTimeout(() => osd.classList.remove('show'), 3200);
     }
-        function updateMediaSession(ch) {
+    function updateMediaSession(ch) {
       if (!('mediaSession' in navigator) || !ch) return;
       const epg = getChannelEpg(ch.tvg_id);
       navigator.mediaSession.metadata = new MediaMetadata({
-        title: `#${ch.chno} ${ch.name}`,
-        artist: epg ? epg.now.t : `${ch.country} • ${ch.group}`,
-        album: 'CastPulse TV',
-        artwork: ch.logo ? [{ src: ch.logo, sizes: '256x256', type: 'image/png' }] : []
+        title: `#${ch.chno} ${ch.name}`, artist: epg ? epg.now.t : `${ch.country} • ${ch.group}`,
+        album: 'CastPulse TV', artwork: ch.logo ? [{ src: ch.logo, sizes: '256x256', type: 'image/png' }] : []
       });
-      navigator.mediaSession.setActionHandler('previoustrack', () => zapChannel(-1));
-      navigator.mediaSession.setActionHandler('nexttrack', () => zapChannel(1));
-      navigator.mediaSession.setActionHandler('play', () => video.play().catch(() => {}));
-      navigator.mediaSession.setActionHandler('pause', () => video.pause());
+      try {
+        navigator.mediaSession.setActionHandler('previoustrack', () => zapChannel(-1));
+        navigator.mediaSession.setActionHandler('nexttrack', () => zapChannel(1));
+        navigator.mediaSession.setActionHandler('play', () => video.play().catch(() => {}));
+        navigator.mediaSession.setActionHandler('pause', () => video.pause());
+      } catch (e) {}
     }
-
-    const audioSel = document.getElementById('audioTrackSelect'), subSel = document.getElementById('subTrackSelect');
+    const syncPlayBtn = () => { $('playPauseBtn').textContent = video.paused ? '▶' : '⏸'; };
+    video.addEventListener('play', syncPlayBtn);
+    video.addEventListener('pause', syncPlayBtn);
+    $('playPauseBtn').onclick = () => { if (embedFrame.style.display !== 'none') return; video.paused ? video.play().catch(() => {}) : video.pause(); };
+    const speedSel = $('speedSelect');
+    speedSel.onchange = () => { video.playbackRate = parseFloat(speedSel.value) || 1; };
     audioSel.onchange = e => { if (hls) hls.audioTrack = parseInt(e.target.value, 10); };
     subSel.onchange = e => { if (hls) hls.subtitleTrack = parseInt(e.target.value, 10); };
-    function showOsd() {
-      if (!currentChannel) return;
-      const osd = document.getElementById('osdOverlay'), info = getChannelEpg(currentChannel.tvg_id);
-      osd.innerHTML = `<strong>#${esc(currentChannel.chno)} ${esc(currentChannel.name)}</strong>` + (info ? `<br><span style="color:#58a6ff;">▶ ${esc(info.now.t)}</span>` : '');
-      osd.classList.add('show'); clearTimeout(osdTimer); osdTimer = setTimeout(() => osd.classList.remove('show'), 3500);
-    }
-    function refreshCastDrawer() {
-      const qr = document.getElementById('castQrImg'), intentBtn = document.getElementById('protoIntentBtn');
-      if (qr) qr.src = `https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=${encodeURIComponent(currentChannel ? location.href : location.origin + location.pathname)}`;
-      if (intentBtn && currentChannel) intentBtn.href = `intent:${currentChannel.streams[streamIndex].url}#Intent;type=video/*;S.title=${encodeURIComponent(currentChannel.name)};end`;
-    }
-    document.getElementById('castBtn').onclick = () => { document.getElementById('castDrawer').classList.toggle('open'); refreshCastDrawer(); };
-    document.getElementById('protoCastBtn').onclick = async () => { try { if (video.remote?.prompt) { await video.remote.prompt(); return; } } catch (e) {} if (currentChannel) { navigator.clipboard?.writeText(resolveStreamUrl(currentChannel.streams[streamIndex].url)); statusText.textContent = '📡 Akış adresi kopyalandı.'; } };
-    document.getElementById('protoAirplayBtn').onclick = () => { if (video.webkitShowPlaybackTargetPicker) video.webkitShowPlaybackTargetPicker(); else statusText.textContent = 'ℹ️ AirPlay yalnızca Apple cihazlarda aktiftir.'; };
-    document.getElementById('localMediaInput').onchange = e => {
-      const f = e.target.files[0]; if (!f) return;
-      const u = URL.createObjectURL(f); document.getElementById('ambientLayer').classList.remove('show');
-      if (hls) { hls.destroy(); hls = null; }
-      clearTimeout(failoverTimer); embedFrame.style.display = 'none'; embedFrame.src = ''; video.pause(); video.removeAttribute('src'); video.load(); video.poster = ''; video.style.display = 'block';
-      if (f.type.startsWith('image/')) { video.poster = u; statusText.textContent = `🖼️ ${f.name}`; }
-      else { video.src = u; video.play().catch(() => {}); statusText.textContent = `🎬 ${f.name}`; }
-    };
-    let bgList = JSON.parse(localStorage.getItem('cp_bg_list') || '[]'), bgIdx = 0;
-    function cycleAmbient() {
-      const amb = document.getElementById('ambientLayer'), clk = document.getElementById('ambientClock');
-      if (clk) clk.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-      if (!amb || (currentChannel && currentChannel.group !== 'Radyo')) { amb?.classList.remove('show'); return; }
-      amb.classList.add('show'); if (!bgList.length) return;
-      const it = bgList[bgIdx++ % bgList.length], img = new Image();
-      img.onload = () => { amb.style.backgroundImage = `linear-gradient(to top,rgba(0,0,0,.65),transparent 45%),url("${it.url}")`; document.getElementById('ambientInfo').textContent = [it.location, it.author].filter(Boolean).join(' • ') || 'Chromecast Ambiyans'; };
-      img.src = it.url;
-    }
-    setInterval(cycleAmbient, 20000);
-    if (!bgList.length) fetch('https://raw.githubusercontent.com/dconnolly/chromecast-backgrounds/master/backgrounds.min.json').then(r => r.json()).then(a => { if (Array.isArray(a) && a.length) { bgList = a.sort(() => Math.random() - 0.5).slice(0, 30); localStorage.setItem('cp_bg_list', JSON.stringify(bgList)); cycleAmbient(); } }).catch(() => {}); else cycleAmbient();
 
-        let bufSec = parseInt(localStorage.getItem('cp_buf') || '20', 10);
-    const bufBtn = document.getElementById('bufBtn');
-    bufBtn.textContent = `Buf:${bufSec}s`;
-    bufBtn.onclick = () => {
-      bufSec = bufSec === 20 ? 45 : (bufSec === 45 ? 10 : 20);
-      localStorage.setItem('cp_buf', String(bufSec));
-      bufBtn.textContent = `Buf:${bufSec}s`;
-      if (hls) hls.config.maxBufferLength = bufSec;
-    };
-
-    let mediaRec = null, recChunks = [];
-    const recBtn = document.getElementById('recBtn');
-    recBtn.onclick = () => {
-      if (mediaRec && mediaRec.state === 'recording') {
-        mediaRec.stop();
-        return;
-      }
-      const capFn = video.captureStream || video.mozCaptureStream;
-      if (!capFn) { statusText.textContent = 'ℹ️ Bu tarayıcı canlı kayıt desteklemiyor.'; return; }
-      try {
-        const stream = capFn.call(video);
-        recChunks = [];
-        mediaRec = new MediaRecorder(stream);
-        mediaRec.ondataavailable = e => { if (e.data && e.data.size > 0) recChunks.push(e.data); };
-        mediaRec.onstop = () => {
-          recBtn.textContent = '⏺ Kayıt';
-          recBtn.style.background = '';
-          const blob = new Blob(recChunks, { type: 'video/webm' });
-          const a = document.createElement('a');
-          a.href = URL.createObjectURL(blob);
-          a.download = `${(currentChannel?.name || 'CastPulse').replace(/[^a-z0-9ğüşöçıİ]/gi, '_')}_${Date.now()}.webm`;
-          a.click();
-          statusText.textContent = '💾 Canlı yayın kaydı indirildi.';
-        };
-        mediaRec.start();
-        recBtn.textContent = '⏹ Durdur';
-        recBtn.style.background = 'var(--bad)';
-      } catch (e) { statusText.textContent = '⚠️ CORS korumalı akış kaydedilemedi.'; }
-    };
-        const embedFrame = document.getElementById('embedFrame');
+    /* ---------------- Player engine (preserved) ---------------- */
+    const embedFrameDisplay = () => embedFrame.style.display !== 'none';
     function getEmbedUrl(url) {
       const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|live\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
       if (yt) return `https://www.youtube.com/embed/${yt[1]}?autoplay=1&playsinline=1`;
@@ -538,85 +780,229 @@
       if (tw) return `https://player.twitch.tv/?channel=${tw[1]}&parent=${location.hostname || 'localhost'}&autoplay=true`;
       return null;
     }
-    const findNextAllowed = (ch, from) => { for (let i = from; i < ch.streams.length; i++) if (activeMode !== 'web' || isWebStream(ch.streams[i])) return i; return -1; };
+    const findNextAllowed = (ch, from) => { for (let i = from; i < ch.streams.length; i++) if (!webOnlyActive() || isWebStream(ch.streams[i])) return i; return -1; };
     const clearWatchdog = () => clearTimeout(failoverTimer);
-    const failoverOrShow = (ch, code) => { if (!ch) return; if (tryNextBackup()) statusText.textContent += ` [${code} → Oto-geçiş]`; else statusText.textContent = `❌ ${ch.name} [${code}] — ${code === 'ERR_TIMEOUT' ? 'Yanıt vermedi.' : 'Oynatılamadı.'}`; };
+    const failoverOrShow = (ch, code) => {
+      if (!ch) return;
+      if (tryNextBackup()) statusText.textContent += ` [${code}${t('failoverSuffix')}]`;
+      else statusText.textContent = `❌ ${ch.name} [${code}] — ${code === 'ERR_TIMEOUT' ? t('timeoutFail') : t('playFail')}`;
+    };
     const tryNextBackup = () => { if (!currentChannel) return false; const ni = findNextAllowed(currentChannel, streamIndex + 1); if (ni === -1) return false; loadStream(currentChannel, ni); return true; };
     const STREAM_TIMEOUT_MS = 12000;
     const armWatchdog = ch => { clearWatchdog(); failoverTimer = setTimeout(() => { if (video.readyState < 2) failoverOrShow(ch, 'ERR_TIMEOUT'); }, STREAM_TIMEOUT_MS); };
     video.addEventListener('playing', clearWatchdog);
     video.addEventListener('canplay', clearWatchdog);
-    video.addEventListener('waiting', () => { if (currentChannel && embedFrame.style.display === 'none') armWatchdog(currentChannel); });
-    video.addEventListener('stalled', () => { if (currentChannel && embedFrame.style.display === 'none') armWatchdog(currentChannel); });
-    video.addEventListener('error', () => { if (currentChannel && embedFrame.style.display === 'none' && !hls) { clearWatchdog(); failoverOrShow(currentChannel, 'ERR_STREAM'); } });
+    video.addEventListener('waiting', () => { if (currentChannel && !embedFrameDisplay()) armWatchdog(currentChannel); });
+    video.addEventListener('stalled', () => { if (currentChannel && !embedFrameDisplay()) armWatchdog(currentChannel); });
+    video.addEventListener('error', () => { if (currentChannel && !embedFrameDisplay() && !hls) { clearWatchdog(); failoverOrShow(currentChannel, 'ERR_STREAM'); } });
+
+    let bufSec = parseInt(localStorage.getItem('cp_buf') || '20', 10);
+    const bufBtn = $('bufBtn');
+    const syncBufBtn = () => { bufBtn.textContent = `${t('bufferWord')}:${bufSec}s`; };
+    bufBtn.onclick = () => { bufSec = bufSec === 20 ? 45 : (bufSec === 45 ? 10 : 20); localStorage.setItem('cp_buf', String(bufSec)); syncBufBtn(); if (hls) hls.config.maxBufferLength = bufSec; };
+
     function loadStream(ch, idx, bustCache = false) {
-      if (activeMode === 'web' && !isWebStream(ch.streams[idx])) { idx = findNextAllowed(ch, 0); if (idx === -1) { clearWatchdog(); statusText.textContent = `❌ ${ch.name} — HTTPS + CORS uyumlu akış yok.`; return; } }
-      streamIndex = idx; const st = ch.streams[idx]; const streamUrl = resolveStreamUrl(st.url); const playUrl = bustCache ? `${streamUrl}${streamUrl.includes('?') ? '&' : '?'}_t=${Date.now()}` : streamUrl; clearWatchdog(); telemetryBadge.style.display = 'none'; audioSel.style.display = 'none'; subSel.style.display = 'none';
+      if (webOnlyActive() && !isWebStream(ch.streams[idx])) {
+        idx = findNextAllowed(ch, 0);
+        if (idx === -1) { clearWatchdog(); statusText.textContent = `❌ ${ch.name} — ${t('noWebStream')}`; return; }
+      }
+      streamIndex = idx; const st = ch.streams[idx]; const streamUrl = resolveStreamUrl(st.url);
+      const playUrl = bustCache ? `${streamUrl}${streamUrl.includes('?') ? '&' : '?'}_t=${Date.now()}` : streamUrl;
+      clearWatchdog(); telemetryBadge.style.display = 'none'; audioSel.style.display = 'none'; subSel.style.display = 'none';
       statusText.textContent = `#${ch.chno} ${ch.name} • ${idx + 1}/${ch.streams.length} (${st.source}${st.latency_ms ? ' • ' + st.latency_ms + 'ms' : ''})${isWebStream(st) ? '' : ' ⚠️ HTTP/CORS'}`;
-      copyUrlBtn.style.display = extPlayerBtn.style.display = prevChBtn.style.display = nextChBtn.style.display = reloadStreamBtn.style.display = fsBtn.style.display = recBtn.style.display = 'inline-block';
-      pipBtn.style.display = document.pictureInPictureEnabled ? 'inline-block' : 'none';
-      extPlayerBtn.href = `intent:${streamUrl}#Intent;type=video/*;end`;
-      if (ch.streams.length > 1) { streamSelect.style.display = 'inline-block'; streamSelect.innerHTML = ch.streams.map((s, i) => `<option value="${i}" ${i === idx ? 'selected' : ''}${activeMode === 'web' && !isWebStream(s) ? ' disabled' : ''}>${i + 1}/${ch.streams.length}</option>`).join(''); streamSelect.title = st.source || 'Kaynak'; } else streamSelect.style.display = 'none';
+      $('extPlayerBtn').style.display = 'inline-flex';
+      $('extPlayerBtn').href = `intent:${streamUrl}#Intent;type=video/*;end`;
+      $('prevChBtn').style.display = $('nextChBtn').style.display = $('fsBtn').style.display = 'inline-flex';
+      $('pipBtn').style.display = document.pictureInPictureEnabled ? 'inline-flex' : 'none';
+      if (ch.streams.length > 1) {
+        streamSelect.style.display = 'inline-flex';
+        streamSelect.innerHTML = ch.streams.map((s, i) => `<option value="${i}" ${i === idx ? 'selected' : ''}${webOnlyActive() && !isWebStream(s) ? ' disabled' : ''}>${i + 1}/${ch.streams.length}</option>`).join('');
+        streamSelect.title = st.source || t('source');
+      } else streamSelect.style.display = 'none';
       if (hls) { hls.destroy(); hls = null; }
       const emb = getEmbedUrl(playUrl);
       if (emb) { clearWatchdog(); video.pause(); video.removeAttribute('src'); video.style.display = 'none'; embedFrame.src = emb; embedFrame.style.display = 'block'; return; }
       embedFrame.style.display = 'none'; embedFrame.src = ''; video.style.display = 'block';
       armWatchdog(ch);
       if (Hls.isSupported() && (streamUrl.includes('.m3u8') || !streamUrl.match(/\.(mp4|mp3|aac)$/i))) {
-        hls = new Hls({ maxBufferLength: bufSec, enableWorker: true, fragLoadingMaxRetry: 4, levelLoadingMaxRetry: 4, manifestLoadingMaxRetry: 3 }); hls.loadSource(playUrl); hls.attachMedia(video);
-        const updTel = () => { if (!hls) return; const lvl = hls.levels?.[hls.currentLevel]; const buf = video.buffered.length ? Math.max(0, Math.round(video.buffered.end(video.buffered.length - 1) - video.currentTime)) : 0; telemetryBadge.textContent = `${lvl?.height ? lvl.height + 'p' : 'HLS'} • Buf ${buf}s`; telemetryBadge.style.display = 'block'; };
+        hls = new Hls({ maxBufferLength: bufSec, enableWorker: true, fragLoadingMaxRetry: 4, levelLoadingMaxRetry: 4, manifestLoadingMaxRetry: 3 });
+        hls.loadSource(playUrl); hls.attachMedia(video);
+        const updTel = () => { if (!hls) return; const lvl = hls.levels?.[hls.currentLevel]; const buf = video.buffered.length ? Math.max(0, Math.round(video.buffered.end(video.buffered.length - 1) - video.currentTime)) : 0; telemetryBadge.textContent = `${lvl?.height ? lvl.height + 'p' : 'HLS'} • ${t('bufferWord')} ${buf}s`; telemetryBadge.style.display = 'block'; };
         hls.on(Hls.Events.LEVEL_SWITCHED, updTel); hls.on(Hls.Events.FRAG_BUFFERED, updTel);
-                hls.on(Hls.Events.AUDIO_TRACKS_UPDATED, (_, d) => {
+        hls.on(Hls.Events.AUDIO_TRACKS_UPDATED, (_, d) => {
           if (d.audioTracks && d.audioTracks.length > 1) {
-            audioSel.style.display = 'inline-block';
-            audioSel.innerHTML = d.audioTracks.map((tr, i) => `<option value="${i}">🔊 ${esc(tr.name || tr.lang || 'Ses ' + (i + 1))}</option>`).join('');
+            audioSel.style.display = 'inline-flex';
+            audioSel.innerHTML = d.audioTracks.map((tr, i) => `<option value="${i}">🔊 ${esc(tr.name || tr.lang || t('audioN', i + 1))}</option>`).join('');
           }
         });
         hls.on(Hls.Events.SUBTITLE_TRACKS_UPDATED, (_, d) => {
           if (d.subtitleTracks && d.subtitleTracks.length > 0) {
-            subSel.style.display = 'inline-block';
-            subSel.innerHTML = '<option value="-1">CC: Kapalı</option>' + d.subtitleTracks.map((tr, i) => `<option value="${i}">CC: ${esc(tr.name || tr.lang || i + 1)}</option>`).join('');
+            subSel.style.display = 'inline-flex';
+            subSel.innerHTML = `<option value="-1">${esc(t('ccOff'))}</option>` + d.subtitleTracks.map((tr, i) => `<option value="${i}">${esc(t('ccN', tr.name || tr.lang || i + 1))}</option>`).join('');
           }
         });
-        hls.on(Hls.Events.MANIFEST_PARSED, () => { video.play().catch(() => {}); });
+        hls.on(Hls.Events.MANIFEST_PARSED, () => { video.playbackRate = parseFloat(speedSel.value) || 1; video.play().catch(() => {}); });
         hls.on(Hls.Events.ERROR, (_, d) => { if (d.fatal) { clearWatchdog(); const errCode = d.type === Hls.ErrorTypes.NETWORK_ERROR ? 'ERR_NETWORK' : (d.type === Hls.ErrorTypes.MEDIA_ERROR ? 'ERR_CODEC' : 'ERR_STREAM'); failoverOrShow(ch, errCode); } });
-      } else { video.onloadeddata = null; video.src = playUrl; video.play().catch(() => {}); }
+      } else {
+        video.onloadeddata = () => { video.playbackRate = parseFloat(speedSel.value) || 1; };
+        video.src = playUrl; video.play().catch(() => {});
+      }
     }
+
+    function updateFavCurrent() {
+      const btn = $('favCurrentBtn'), on = !!(currentChannel && favs.has(chKey(currentChannel)));
+      btn.classList.toggle('on', on); btn.textContent = on ? '★' : '☆';
+      const label = on ? t('favRemove') : t('favAdd');
+      btn.title = label; btn.setAttribute('aria-label', label);
+    }
+    $('favCurrentBtn').onclick = () => {
+      if (!currentChannel) return;
+      const k = chKey(currentChannel);
+      favs.has(k) ? favs.delete(k) : favs.add(k);
+      localStorage.setItem('cp_favs', JSON.stringify([...favs]));
+      updateFavCurrent();
+      if (bottomTab === 'channels') renderGrid(true);
+      if (bottomTab === 'home') renderHome();
+    };
+
     function playChannel(ch) {
-      currentChannel = ch; streamIndex = 0; try { history.replaceState(null, '', `?ch=${ch.chno}`); } catch (e) {}
-      recents = [chKey(ch), ...recents.filter(x => x !== chKey(ch))].slice(0, 6); localStorage.setItem('cp_recents', JSON.stringify(recents));
-      renderRecents(); loadStream(ch, 0); updatePlayerEpg(); updateRdsCard(); updateMediaSession(ch); refreshCastDrawer(); cycleAmbient(); showOsd(); renderGrid(true); if (bottomTab === 'epg') renderEpgView();
+      currentChannel = ch; streamIndex = 0;
+      try { history.replaceState(null, '', `?ch=${ch.chno}`); } catch (e) {}
+      recents = [chKey(ch), ...recents.filter(x => x !== chKey(ch))].slice(0, 8);
+      localStorage.setItem('cp_recents', JSON.stringify(recents));
+      loadStream(ch, 0); updatePlayerEpg(); updateFavCurrent(); updateMediaSession(ch); showOsd();
+      if (bottomTab === 'channels') renderGrid(true);
+      else if (bottomTab === 'home') renderHomeRecents();
+      else if (bottomTab === 'guide') { pinnedGuideKey = true; guideChannelKey = chKey(ch); renderGuide(); }
+      else if (bottomTab === 'discover') renderDiscover();
+      if (window.innerWidth >= 900) scrollPane.scrollTo({ top: 0, behavior: 'smooth' });
     }
     function zapChannel(d) { if (!filteredList.length) return; const i = currentChannel ? filteredList.findIndex(c => chKey(c) === chKey(currentChannel)) : -1; playChannel(filteredList[i === -1 ? 0 : (i + d + filteredList.length) % filteredList.length]); }
-    prevChBtn.onclick = () => zapChannel(-1); nextChBtn.onclick = () => zapChannel(1);
-    reloadStreamBtn.onclick = () => { if (currentChannel) loadStream(currentChannel, streamIndex, true); };
-    fsBtn.onclick = () => { if (video.requestFullscreen) video.requestFullscreen(); else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen(); };
+    $('prevChBtn').onclick = () => zapChannel(-1); $('nextChBtn').onclick = () => zapChannel(1);
+    $('reloadStreamBtn').onclick = () => { if (currentChannel) { loadStream(currentChannel, streamIndex, true); statusText.textContent = t('reloaded'); } closeSheet(moreSheet); };
+    $('fsBtn').onclick = () => { if (playerWrap.requestFullscreen) playerWrap.requestFullscreen().catch(() => {}); else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen(); };
     streamSelect.onchange = e => loadStream(currentChannel, parseInt(e.target.value, 10));
-    copyUrlBtn.onclick = () => { navigator.clipboard?.writeText(resolveStreamUrl(currentChannel.streams[streamIndex].url)); statusText.textContent = '📋 Akış linki kopyalandı!'; };
-    pipBtn.onclick = async () => { try { document.pictureInPictureElement ? await document.exitPictureInPicture() : await video.requestPictureInPicture(); } catch (e) {} };
-    function renderRecents() {
-      const bar = document.getElementById('recentBar'); if (!recents.length) { bar.style.display = 'none'; return; }
-      bar.style.display = 'flex';
-      bar.innerHTML = '<span style="font-size:.7rem;color:var(--muted);align-self:center;">Son:</span>' + recents.map(k => { const c = allChannels.find(x => chKey(x) === k); return c ? `<button class="pill" data-rkey="${esc(k)}">#${esc(c.chno)} ${esc(c.name)}</button>` : ''; }).join('');
-      bar.querySelectorAll('[data-rkey]').forEach(b => b.onclick = () => { const c = allChannels.find(x => chKey(x) === b.dataset.rkey); if (c) playChannel(c); });
+    $('copyUrlBtn').onclick = () => { if (!currentChannel) return; navigator.clipboard?.writeText(resolveStreamUrl(currentChannel.streams[streamIndex].url)); statusText.textContent = t('copied'); closeSheet(moreSheet); };
+    $('extPlayerBtn').addEventListener('click', () => closeSheet(moreSheet));
+    $('pipBtn').onclick = async () => { try { document.pictureInPictureElement ? await document.exitPictureInPicture() : await video.requestPictureInPicture(); } catch (e) {} };
+    $('theaterBtn').onclick = () => { document.body.classList.toggle('theater'); closeSheet(moreSheet); };
+
+    /* ---------------- Screen lock ---------------- */
+    const lockOverlay = $('lockOverlay'), unlockBtn = $('unlockBtn');
+    const setLocked = v => { playerWrap.classList.toggle('locked', v); };
+    $('lockBtn').onclick = () => setLocked(true);
+    let holdTimer = null;
+    const cancelHold = () => { clearTimeout(holdTimer); holdTimer = null; unlockBtn.classList.remove('holding'); };
+    unlockBtn.addEventListener('pointerdown', e => {
+      e.preventDefault(); unlockBtn.classList.add('holding');
+      holdTimer = setTimeout(() => { setLocked(false); cancelHold(); showOsd('<strong>🔓</strong>'); }, 850);
+    });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => unlockBtn.addEventListener(ev, cancelHold));
+
+    /* ---------------- Sleep timer ---------------- */
+    let sleepMinutes = 0, sleepEndAt = 0, sleepTick = null;
+    const sleepBtn = $('sleepBtn');
+    const fmtRemaining = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+    function updateSleepBtn() {
+      if (!sleepMinutes) { sleepBtn.textContent = `😴 ${t('sleep')}`; sleepBtn.classList.remove('active-on'); return; }
+      sleepBtn.textContent = `😴 ${fmtRemaining(sleepEndAt - Date.now())}`;
+      sleepBtn.classList.add('active-on');
     }
+    const stopSleepTimer = (expired = false) => {
+      clearInterval(sleepTick); sleepTick = null; sleepMinutes = 0; sleepEndAt = 0;
+      if (expired) {
+        video.pause(); if (hls) hls.stopLoad(); if (embedFrameDisplay()) embedFrame.src = '';
+        statusText.textContent = t('sleepDone');
+      }
+      updateSleepBtn();
+    };
+    sleepBtn.onclick = () => {
+      const next = sleepMinutes === 0 ? 15 : (sleepMinutes === 15 ? 30 : (sleepMinutes === 30 ? 60 : 0));
+      stopSleepTimer(false);
+      if (!next) { statusText.textContent = t('sleepOff'); return; }
+      sleepMinutes = next; sleepEndAt = Date.now() + next * 60000;
+      updateSleepBtn(); statusText.textContent = t('sleepSet', next);
+      sleepTick = setInterval(() => { if (Date.now() >= sleepEndAt) stopSleepTimer(true); else updateSleepBtn(); }, 1000);
+    };
+
+    /* ---------------- Player tool labels ---------------- */
+    function updateMoreTexts() { syncBufBtn(); $('moreBtn').title = t('moreTitle'); }
+
+    /* ---------------- Pills & filters ---------------- */
+    const topGroups = (limit = 12) => {
+      const m = new Map();
+      allChannels.forEach(c => m.set(c.group, (m.get(c.group) || 0) + 1));
+      return [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, limit);
+    };
     function rebuildPills() {
-      const cCounts = { ALL: allChannels.length }; allChannels.forEach(c => { cCounts[c.country] = (cCounts[c.country] || 0) + 1; });
-      const topC = ['ALL', ...Object.keys(cCounts).filter(k => k !== 'ALL').sort((a, b) => (a === 'TR' ? -1 : b === 'TR' ? 1 : (a === 'FI' ? -1 : b === 'FI' ? 1 : cCounts[b] - cCounts[a]))).slice(0, 14)];
-      document.getElementById('countryPills').innerHTML = topC.map(c => `<button class="pill ${activeCountry === c ? 'active' : ''}" data-c="${esc(c)}">${c === 'ALL' ? `Tüm Ülkeler (${cCounts.ALL})` : `${getFlag(c)} ${esc(c)} (${esc(cCounts[c])})`}</button>`).join('');
-      document.getElementById('groupPills').innerHTML = ['ALL', ...new Set(allChannels.map(c => c.group))].map(g => `<button class="pill ${activeGroup === g ? 'active' : ''}" data-g="${esc(g)}">${g === 'ALL' ? 'Tüm Kategoriler' : esc(g)}</button>`).join('');
+      const cCounts = { ALL: allChannels.length };
+      allChannels.forEach(c => { cCounts[c.country] = (cCounts[c.country] || 0) + 1; });
+      const order = ['ALL', 'TR', 'US', 'FI', ...Object.keys(cCounts).filter(k => !['ALL', 'TR', 'US', 'FI'].includes(k)).sort((a, b) => cCounts[b] - cCounts[a])];
+      const topC = order.filter(k => k === 'ALL' || cCounts[k]).slice(0, 14);
+      const cp = $('countryPills'), gp = $('groupPills'), cc = $('categoryChips');
+      if (cp) cp.innerHTML = topC.map(c => `<button class="pill ${activeCountry === c ? 'active' : ''}" data-c="${esc(c)}">${c === 'ALL' ? `${esc(t('allCountries'))} (${cCounts.ALL})` : `${getFlag(c)} ${esc(c)} (${esc(cCounts[c])})`}</button>`).join('');
+      if (gp) gp.innerHTML = ['ALL', ...new Set(allChannels.map(c => c.group))].map(g => `<button class="pill ${activeGroup === g ? 'active' : ''}" data-g="${esc(g)}">${g === 'ALL' ? esc(t('allCategories')) : esc(g)}</button>`).join('');
+      if (cc) {
+        const groups = topGroups(10);
+        cc.innerHTML = `<button class="pill ${activeGroup === 'ALL' ? 'active' : ''}" data-g="ALL">${esc(t('allCategories'))}</button>` + groups.map(([g, n]) => `<button class="pill ${activeGroup === g ? 'active' : ''}" data-g="${esc(g)}">${esc(g)} <span style="opacity:.65">${n}</span></button>`).join('');
+      }
+      $('httpsToggle').checked = httpsOnly; $('settingsHttps').checked = httpsOnly;
     }
+    const setHttps = v => {
+      httpsOnly = !!v; localStorage.setItem('cp_https', httpsOnly ? '1' : '0');
+      $('httpsToggle').checked = httpsOnly; $('settingsHttps').checked = httpsOnly;
+      updateFilterBadge(); if (bottomTab === 'channels') renderGrid(true);
+    };
+    $('httpsToggle').onchange = e => setHttps(e.target.checked);
+    $('settingsHttps').onchange = e => setHttps(e.target.checked);
+    const setActiveMode = m => { activeMode = m; document.querySelectorAll('#modePills .pill').forEach(p => p.classList.toggle('active', p.dataset.mode === activeMode)); updateFilterBadge(); };
+    function updateFilterBadge() {
+      const fc = $('filterCount'); if (!fc) return;
+      let n = 0;
+      if (activeCountry !== 'ALL') n++;
+      if (activeGroup !== 'ALL') n++;
+      if (activeMode !== 'all' && activeMode !== 'fav') n++;
+      if (httpsOnly) n++;
+      fc.textContent = n ? `(${n})` : '';
+    }
+    $('countryPills').onclick = e => { if (e.target.dataset.c) { activeCountry = e.target.dataset.c; rebuildPills(); renderGrid(true); } };
+    $('groupPills').onclick = e => { if (e.target.dataset.g) { activeGroup = e.target.dataset.g; rebuildPills(); renderGrid(true); } };
+    $('modePills').onclick = e => { if (e.target.dataset.mode) { setActiveMode(e.target.dataset.mode); renderGrid(true); } };
+    const catDelegate = e => {
+      const btn = e.target.closest('[data-g]'); if (!btn) return;
+      activeGroup = btn.dataset.g; rebuildPills(); renderGrid(true);
+    };
+    $('categoryChips').onclick = catDelegate;
+
+    const viewBtn = $('viewModeBtn');
+    const applyViewMode = () => {
+      gridEl.classList.remove('view-list', 'view-tile');
+      if (viewMode === 'list') { gridEl.classList.add('view-list'); viewBtn.textContent = '☰ ' + (lang === 'tr' ? 'Liste' : lang === 'fi' ? 'Lista' : 'List'); }
+      else if (viewMode === 'tile') { gridEl.classList.add('view-tile'); viewBtn.textContent = '▦ ' + (lang === 'tr' ? 'Döşeme' : lang === 'fi' ? 'Ruudukko' : 'Tile'); }
+      else viewBtn.textContent = '⊞ ' + (lang === 'tr' ? 'Izgara' : lang === 'fi' ? 'Ruudukko' : 'Grid');
+    };
+    applyViewMode();
+    viewBtn.onclick = () => { viewMode = viewMode === 'grid' ? 'list' : (viewMode === 'list' ? 'tile' : 'grid'); localStorage.setItem('cp_view', viewMode); applyViewMode(); };
+
+    /* ---------------- Channel grid ---------------- */
     function appendBatch() {
       const sl = filteredList.slice(renderedCount, renderedCount + 80); if (!sl.length) return;
       const frag = document.createDocumentFragment();
       sl.forEach(ch => {
-        const isFav = favs.has(chKey(ch)), topRes = (ch.streams[0]?.res ? ` • ${ch.streams[0].res}p` : '') + (ch.streams[0]?.ipv6 ? ' • IPv6' : ''), stCount = ch.streams.length > 1 ? ` • ${ch.streams.length}x` : '', epg = getChannelEpg(ch.tvg_id), lat = ch.streams[0]?.latency_ms || 300;
-        const isHidden = hiddenSet.has(chKey(ch));
-        const card = document.createElement('div'); card.className = 'card' + (currentChannel && chKey(currentChannel) === chKey(ch) ? ' active' : '');
-        card.innerHTML = `<div class="card-top"><div style="display:flex;align-items:center;gap:5px;"><span class="chno">#${esc(ch.chno)}</span>${ch.logo ? `<img class="logo" src="${esc(ch.logo)}" loading="lazy" onerror="this.style.display='none'">` : ''}</div><div style="display:flex;align-items:center;gap:5px;"><span class="dot ${lat < 450 ? '' : (lat < 1100 ? 'mid' : 'slow')}"></span>${editMode ? `<button class="hide-btn" title="${isHidden ? 'Göster' : 'Gizle'}">${isHidden ? '👁' : '🙈'}</button>` : ''}<button class="fav ${isFav ? 'on' : ''}">${isFav ? '★' : '☆'}</button></div></div><div class="ch-name">${esc(ch.name)}</div>${epg ? `<div class="ch-epg">▶ ${esc(epg.now.t)}</div>` : ''}<div class="ch-meta">${esc(ch.group)} • ${getFlag(ch.country)} ${esc(ch.country)}${esc(topRes)}${esc(stCount)}</div>`;
-        card.onclick = e => { if (!e.target.classList.contains('fav') && !e.target.classList.contains('hide-btn')) playChannel(ch); };
-        card.querySelector('.fav').onclick = e => { e.stopPropagation(); favs.has(chKey(ch)) ? favs.delete(chKey(ch)) : favs.add(chKey(ch)); localStorage.setItem('cp_favs', JSON.stringify([...favs])); renderGrid(true); };
-        if (editMode) card.querySelector('.hide-btn').onclick = e => { e.stopPropagation(); hiddenSet.has(chKey(ch)) ? hiddenSet.delete(chKey(ch)) : hiddenSet.add(chKey(ch)); localStorage.setItem('cp_hidden', JSON.stringify([...hiddenSet])); renderGrid(true); };
+        const isFav = favs.has(chKey(ch)), st0 = ch.streams[0] || {};
+        const topRes = (st0.res ? ` • ${st0.res}p` : '') + (st0.ipv6 ? ' • IPv6' : ''), stCount = ch.streams.length > 1 ? ` • ${ch.streams.length}x` : '';
+        const epg = getChannelEpg(ch.tvg_id), lat = st0.latency_ms || 300;
+        const card = document.createElement('div');
+        card.className = 'card' + (currentChannel && chKey(currentChannel) === chKey(ch) ? ' active' : '');
+        card.innerHTML = `<div class="card-top"><div class="card-left"><span class="chno">#${esc(ch.chno)}</span>${ch.logo ? `<img class="logo" src="${esc(ch.logo)}" loading="lazy" onerror="this.style.display='none'">` : ''}</div><div style="display:flex;align-items:center;gap:5px;"><span class="dot ${lat < 450 ? '' : (lat < 1100 ? 'mid' : 'slow')}"></span><button class="fav ${isFav ? 'on' : ''}">${isFav ? '★' : '☆'}</button></div></div><div class="ch-name">${esc(ch.name)}</div>${epg ? `<div class="ch-epg">▶ ${esc(epg.now.t)}</div>` : ''}<div class="ch-meta">${esc(ch.group)} • ${getFlag(ch.country)} ${esc(ch.country)}${esc(topRes)}${esc(stCount)}</div>`;
+        card.onclick = e => { if (!e.target.classList.contains('fav')) playChannel(ch); };
+        card.querySelector('.fav').onclick = e => {
+          e.stopPropagation();
+          favs.has(chKey(ch)) ? favs.delete(chKey(ch)) : favs.add(chKey(ch));
+          localStorage.setItem('cp_favs', JSON.stringify([...favs]));
+          if (bottomTab === 'channels') renderGrid(true);
+          if (currentChannel && chKey(currentChannel) === chKey(ch)) updateFavCurrent();
+        };
         frag.appendChild(card);
       });
       gridEl.appendChild(frag); renderedCount += sl.length;
@@ -624,12 +1010,12 @@
     function renderGrid(reset = false) {
       if (reset) {
         updateFilterBadge();
-        const q = document.getElementById('searchInput').value.trim().toLowerCase().replace(/^#/, '');
+        const q = $('searchInput').value.trim().toLowerCase().replace(/^#/, '');
         filteredList = allChannels.filter(ch => {
-          if ((!editMode || (parentalPin && !pinUnlocked)) && hiddenSet.has(chKey(ch))) return false;
+          if (hiddenSet.has(chKey(ch))) return false;
           if (activeCountry !== 'ALL' && ch.country !== activeCountry) return false;
           if (activeGroup !== 'ALL' && ch.group !== activeGroup) return false;
-          if (activeMode === 'web' && !hasWebStream(ch)) return false;
+          if (webOnlyActive() && !hasWebStream(ch)) return false;
           if (activeMode === 'epg' && !getChannelEpg(ch.tvg_id)) return false;
           if (activeMode === 'tv' && ch.group === 'Radyo') return false;
           if (activeMode === 'radio' && ch.group !== 'Radyo') return false;
@@ -638,41 +1024,409 @@
           return true;
         });
         filteredList.sort((a, b) => (favs.has(chKey(b)) - favs.has(chKey(a))) || (a.chno - b.chno));
-        document.getElementById('totalCount').textContent = filteredList.length; gridEl.innerHTML = ''; renderedCount = 0;
+        $('totalCount').textContent = filteredList.length;
+        gridEl.innerHTML = ''; renderedCount = 0;
       }
       appendBatch();
+      if (!filteredList.length) gridEl.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">${esc(t('guideNoData'))}</div>`;
     }
-    new IntersectionObserver(e => { if (e[0].isIntersecting) appendBatch(); }, { root: document.getElementById('scrollPane'), rootMargin: '250px' }).observe(document.getElementById('scrollSentinel'));
-    document.getElementById('countryPills').onclick = e => { if (e.target.dataset.c) { activeCountry = e.target.dataset.c; rebuildPills(); renderGrid(true); } };
-    document.getElementById('groupPills').onclick = e => { if (e.target.dataset.g) { activeGroup = e.target.dataset.g; rebuildPills(); renderGrid(true); } };
-    document.getElementById('modePills').onclick = e => { if (e.target.dataset.mode) { activeMode = e.target.dataset.mode; document.querySelectorAll('#modePills .pill').forEach(p => p.classList.toggle('active', p.dataset.mode === activeMode)); renderGrid(true); } };
+    new IntersectionObserver(e => { if (e[0].isIntersecting && bottomTab === 'channels') appendBatch(); }, { root: scrollPane, rootMargin: '250px' }).observe($('scrollSentinel'));
     let searchDebounce = null;
-    document.getElementById('searchInput').oninput = () => { clearTimeout(searchDebounce); searchDebounce = setTimeout(() => renderGrid(true), 180); };
-    let numBuf = ''; const numModal = document.getElementById('numpadModal'), numDisp = document.getElementById('numDisp');
-    document.getElementById('numKeys').innerHTML = ['1','2','3','4','5','6','7','8','9','Sil','0','Git'].map(k => `<button class="num-key" data-k="${k}">${k}</button>`).join('');
-    document.getElementById('numpadOpenBtn').onclick = () => { numBuf = ''; numDisp.textContent = '—'; numModal.classList.add('open'); };
-    numModal.onclick = e => { if (e.target === numModal) numModal.classList.remove('open'); };
-    document.getElementById('numKeys').onclick = e => { const k = e.target.dataset.k; if (!k) return; if (k === 'Sil') { numBuf = numBuf.slice(0, -1); numDisp.textContent = numBuf || '—'; } else if (k === 'Git') { const f = allChannels.find(c => String(c.chno) === numBuf); numModal.classList.remove('open'); if (f) playChannel(f); } else if (numBuf.length < 4) { numBuf += k; numDisp.textContent = numBuf; } };
-        let quickDialTimer = null;
-    document.addEventListener('keydown', e => {
-      if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
-      if (/^[0-9]$/.test(e.key)) {
-        if (!numModal.classList.contains('open')) { numBuf = ''; numModal.classList.add('open'); }
-        if (numBuf.length < 4) { numBuf += e.key; numDisp.textContent = numBuf; }
-        clearTimeout(quickDialTimer);
-        quickDialTimer = setTimeout(() => { const f = allChannels.find(c => String(c.chno) === numBuf); numModal.classList.remove('open'); if (f) playChannel(f); }, 1300);
-      } else if (e.key === 'PageUp') { e.preventDefault(); zapChannel(1); }
-      else if (e.key === 'PageDown') { e.preventDefault(); zapChannel(-1); }
-      else if (e.key.toLowerCase() === 'm') { video.muted = !video.muted; }
-      else if (e.key.toLowerCase() === 'f') { fsBtn.click(); }
-    });
-    function parseClientM3U(text, label = 'Özel') { const added = []; let meta = null, b = allChannels.length + 1; text.split(/\r?\n/).forEach(l => { const line = l.trim(); if (line.startsWith('#EXTINF:')) { const lg = line.match(/tvg-logo="([^"]*)"/), gr = line.match(/group-title="([^"]*)"/); meta = { chno: b++, name: line.split(',').pop().trim() || 'Özel Kanal', country: label, group: gr ? gr[1] : 'Özel Liste', logo: lg ? lg[1] : '', tvg_id: '', direct_web: true, streams: [] }; } else if (/^(http|udp|rtp):/i.test(line) && meta) { meta.streams.push({ url: resolveStreamUrl(line), direct_web: true, source: label }); added.push(meta); meta = null; } }); if (added.length) { allChannels = [...added, ...allChannels]; rebuildPills(); renderGrid(true); } }
-    function parseClientXSPF(xml, label = 'XSPF') { const doc = new DOMParser().parseFromString(xml, 'text/xml'), added = []; let b = allChannels.length + 1; doc.querySelectorAll('track').forEach(tr => { const loc = tr.querySelector('location')?.textContent?.trim(); if (loc) added.push({ chno: b++, name: tr.querySelector('title')?.textContent?.trim() || 'XSPF', country: label, group: 'XSPF Liste', logo: tr.querySelector('image')?.textContent?.trim() || '', tvg_id: '', direct_web: true, streams: [{ url: resolveStreamUrl(loc), direct_web: true, source: label }] }); }); if (added.length) { allChannels = [...added, ...allChannels]; rebuildPills(); renderGrid(true); } }
-    const renderUrlHistory = () => { const bar = document.getElementById('urlHistBar'); bar.innerHTML = urlHistory.length ? '<span style="font-size:.68rem;color:var(--muted);">Geçmiş:</span>' + urlHistory.map(u => `<button class="pill" style="font-size:.66rem;" data-url="${esc(u)}">${esc(u.split('/').pop().slice(0,20))}</button>`).join('') : ''; bar.querySelectorAll('[data-url]').forEach(b => b.onclick = () => loadExternalPlaylist(b.dataset.url)); }; renderUrlHistory();
-    async function loadExternalPlaylist(url) { if (!url) return; urlHistory = [url, ...urlHistory.filter(x => x !== url)].slice(0, 5); localStorage.setItem('cp_url_hist', JSON.stringify(urlHistory)); renderUrlHistory(); try { const r = await fetch(url), b = await r.text(); b.trim().startsWith('<') && b.includes('<playlist') ? parseClientXSPF(b, 'XSPF') : parseClientM3U(b, 'URL'); } catch (e) { parseClientM3U(`#EXTINF:-1,Akış\n${resolveStreamUrl(url)}`, 'URL'); } }
-    document.getElementById('loadUrlBtn').onclick = () => loadExternalPlaylist(document.getElementById('customUrlInput').value.trim());
-    document.getElementById('customFileInput').onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = ev => { const b = ev.target.result; b.trim().startsWith('<') && b.includes('<playlist') ? parseClientXSPF(b, 'XSPF') : parseClientM3U(b, 'Dosya'); }; r.readAsText(f); };
-    document.getElementById('exportM3uBtn').onclick = () => { let out = '#EXTM3U\n'; filteredList.forEach(c => { out += `#EXTINF:-1 tvg-chno="${c.chno}" tvg-logo="${c.logo}" group-title="${c.country} | ${c.group}",${c.name}\n${c.streams[0].url}\n`; }); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([out], { type: 'audio/x-mpegurl' })); a.download = 'castpulse_custom.m3u8'; a.click(); };
+    $('searchInput').oninput = () => { clearTimeout(searchDebounce); searchDebounce = setTimeout(() => { if (bottomTab === 'channels') renderGrid(true); }, 200); };
+
+    /* ---------------- Home view ---------------- */
+    async function loadHealth() {
+      try {
+        const r = await fetch('./dist/health.json', { cache: 'no-cache' });
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        healthData = await r.json();
+      } catch (e) { healthData = null; }
+      renderHomeHealth();
+    }
+    function healthRows() {
+      const srcObj = healthData && healthData.sources && typeof healthData.sources === 'object' && !Array.isArray(healthData.sources) ? healthData.sources : null;
+      if (!srcObj) return [];
+      return Object.entries(srcObj).map(([name, v]) => {
+        const ok = Number(v?.ok), avg = v?.avg_latency_ms == null ? null : Number(v.avg_latency_ms);
+        return { name, ok: Number.isFinite(ok) ? ok : 0, avg: avg != null && Number.isFinite(avg) ? avg : null };
+      }).sort((a, b) => (b.ok - a.ok) || ((a.avg ?? Infinity) - (b.avg ?? Infinity)) || a.name.localeCompare(b.name, 'tr'));
+    }
+    function renderHomeHealth() {
+      const card = $('healthCard'); if (!card) return;
+      const rows = healthRows();
+      if (!rows.length) {
+        card.innerHTML = `<div class="health-top"><span class="health-title">📡 ${esc(t('homeHealthTitle'))}</span><button class="link-btn" id="healthOpenBtn">${esc(t('openReport'))}</button></div><div class="muted">${esc(t('healthUnavailable'))}</div>`;
+        $('healthOpenBtn').onclick = openHealthModal;
+        return;
+      }
+      const totalOk = rows.reduce((s, r) => s + r.ok, 0), best = rows[0];
+      const upd = healthData.updated_at && !Number.isNaN(new Date(healthData.updated_at).getTime()) ? new Date(healthData.updated_at).toLocaleString(locale()) : '?';
+      card.innerHTML = `<div class="health-top"><span class="health-title">📡 ${esc(t('homeHealthTitle'))}</span><span class="health-upd">${esc(t('healthUpdated'))}: ${esc(upd)}</span></div>
+        <div class="health-stats">
+          <div class="hstat"><span class="hstat-val">${rows.length}</span><span class="hstat-lbl">${esc(t('healthSources'))}</span></div>
+          <div class="hstat"><span class="hstat-val">${totalOk.toLocaleString(locale())}</span><span class="hstat-lbl">${esc(t('healthActive'))}</span></div>
+          <div class="hstat"><span class="hstat-val">${best.avg == null ? '—' : Math.round(best.avg) + ' ms'}</span><span class="hstat-lbl">${esc(t('healthBest'))}: ${esc(best.name)}</span></div>
+        </div>
+        <div class="health-foot"><span>${allChannels.length.toLocaleString(locale())} ${esc(t('badgeChannels'))} • ${esc(best.name)}</span><button class="link-btn" id="healthOpenBtn">${esc(t('openReport'))}</button></div>`;
+      $('healthOpenBtn').onclick = openHealthModal;
+    }
+    function renderHomeRecents() {
+      const bar = $('homeRecents'); if (!bar) return;
+      const items = recents.map(k => allChannels.find(c => chKey(c) === k)).filter(Boolean);
+      if (!items.length) { bar.innerHTML = `<span class="muted">${esc(t('noRecents'))}</span>`; return; }
+      bar.innerHTML = items.map(c => `<div class="rec-card" data-rkey="${esc(chKey(c))}"><div class="rec-top">${c.logo ? `<img class="logo" src="${esc(c.logo)}" loading="lazy" onerror="this.style.display='none'">` : ''}<span class="chno">#${esc(c.chno)}</span></div><div class="rec-name">${esc(c.name)}</div><div class="ch-meta">${esc(c.group)}</div></div>`).join('');
+      bar.querySelectorAll('[data-rkey]').forEach(el => el.onclick = () => { const c = allChannels.find(x => chKey(x) === el.dataset.rkey); if (c) playChannel(c); });
+    }
+    async function loadPlaylistCounts() {
+      if (playlistsFetched) return; playlistsFetched = true;
+      await Promise.all(FILES.map(async f => {
+        try {
+          const r = await fetch(`./dist/${f.file}`, { cache: 'no-cache' });
+          if (!r.ok) return;
+          const txt = await r.text();
+          playlistCounts[f.file] = (txt.match(/#EXTINF/g) || []).length;
+        } catch (e) {}
+      }));
+      if (bottomTab === 'home') renderHomePlaylists();
+    }
+    function renderHomePlaylists() {
+      const wrap = $('homePlaylists'); if (!wrap) return;
+      wrap.innerHTML = FILES.map(f => {
+        const n = playlistCounts[f.file];
+        return `<div class="pl-card" data-file="${esc(f.file)}"><span class="pl-ico">${f.ico}</span><span class="pl-name">${esc(t(f.key))}</span><span class="pl-count">dist/${esc(f.file)} • ${n == null ? '…' : n.toLocaleString(locale())} ${esc(t('channelsWord'))}</span></div>`;
+      }).join('');
+      wrap.querySelectorAll('[data-file]').forEach(el => el.onclick = () => {
+        const f = FILES.find(x => x.file === el.dataset.file); if (f) applyPreset(f.preset);
+      });
+      loadPlaylistCounts();
+    }
+    function renderHomeCategories() {
+      const wrap = $('homeCategories'); if (!wrap) return;
+      const groups = topGroups(8);
+      wrap.innerHTML = groups.map(([g, n]) => `<div class="cat-card" data-g="${esc(g)}"><span class="cat-name">${esc(g)}</span><span class="cat-count">${n.toLocaleString(locale())}</span></div>`).join('');
+      wrap.querySelectorAll('[data-g]').forEach(el => el.onclick = () => applyPreset({ group: el.dataset.g }));
+    }
+    function renderHome() { renderHomeHealth(); renderHomeRecents(); renderHomePlaylists(); renderHomeCategories(); }
+    function applyPreset(p) {
+      activeCountry = p.country || 'ALL';
+      activeGroup = p.group || 'ALL';
+      setActiveMode(p.mode || 'all');
+      if (p.search != null) $('searchInput').value = p.search;
+      else if (p.search === '') $('searchInput').value = '';
+      rebuildPills();
+      setTab('channels');
+      renderGrid(true);
+    }
+
+    /* ---------------- Guide view ---------------- */
+    const remKey = (ch, p) => `${ch.chno}_${p.s}`;
+    const dayStartSec = offset => { const d = new Date(); d.setHours(0, 0, 0, 0); return Math.floor(d.getTime() / 1000) + offset * 86400; };
+    function guideChannels() {
+      return allChannels.filter(c => c.tvg_id && Array.isArray(epgData[c.tvg_id]) && epgData[c.tvg_id].length).sort((a, b) => a.chno - b.chno);
+    }
+    function renderGuideDays() {
+      const wrap = $('guideDays'); const now = new Date(); now.setHours(0, 0, 0, 0);
+      let html = '';
+      for (let i = 0; i < 5; i++) {
+        const d = new Date(now.getTime() + i * 86400000);
+        const wd = d.toLocaleDateString(locale(), { weekday: 'short' });
+        const dm = d.toLocaleDateString(locale(), { day: 'numeric', month: 'short' });
+        html += `<button class="day-btn ${guideDayOffset === i ? 'active' : ''}" data-day="${i}"><strong>${esc(wd)}</strong><span>${esc(dm)}</span></button>`;
+      }
+      wrap.innerHTML = html;
+      wrap.querySelectorAll('[data-day]').forEach(b => b.onclick = () => { guideDayOffset = parseInt(b.dataset.day, 10); renderGuide(); });
+    }
+    function renderGuide() {
+      renderGuideDays();
+      const sel = $('guideChannelSelect'), list = guideChannels();
+      if (!list.length) {
+        sel.innerHTML = `<option>${esc(t('guideNoChannels'))}</option>`;
+        $('guideNow').classList.remove('show');
+        $('guideList').innerHTML = `<div class="empty-state">${esc(t('guideNoChannels'))}</div>`;
+        return;
+      }
+      if (!guideChannelKey || !list.some(c => chKey(c) === guideChannelKey)) {
+        const cur = currentChannel && list.find(c => chKey(c) === chKey(currentChannel));
+        guideChannelKey = cur ? chKey(cur) : chKey(list[0]);
+      }
+      const optsList = list.slice(0, 400);
+      if (!optsList.some(c => chKey(c) === guideChannelKey)) { const ex = list.find(c => chKey(c) === guideChannelKey); if (ex) optsList.unshift(ex); }
+      sel.innerHTML = optsList.map(c => `<option value="${esc(chKey(c))}" ${chKey(c) === guideChannelKey ? 'selected' : ''}>#${esc(c.chno)} ${esc(c.name)}</option>`).join('');
+      sel.onchange = () => { guideChannelKey = sel.value; pinnedGuideKey = true; renderGuidePrograms(); };
+      renderGuidePrograms();
+    }
+    function renderGuidePrograms() {
+      const ch = allChannels.find(c => chKey(c) === guideChannelKey), start = dayStartSec(guideDayOffset), end = start + 86400, now = Math.floor(Date.now() / 1000);
+      const progWrap = $('guideNow'), listWrap = $('guideList');
+      if (!ch) { progWrap.classList.remove('show'); listWrap.innerHTML = `<div class="empty-state">${esc(t('guideNoChannels'))}</div>`; return; }
+      const progs = (epgData[ch.tvg_id] || []).filter(p => p.e >= start && p.s <= end).sort((a, b) => a.s - b.s);
+      const live = progs.find(p => p.s <= now && p.e >= now);
+      if (live) {
+        progWrap.classList.add('show');
+        $('guideNowTitle').textContent = `▶ ${live.t}`;
+        $('guideNowTime').textContent = `${fmtTime(live.s)} – ${fmtTime(live.e)}`;
+        const pct = Math.min(100, Math.max(0, Math.round(((now - live.s) / (live.e - live.s)) * 100)));
+        $('guideNowPct').textContent = `%${pct}`;
+        $('guideNowFill').style.width = `${pct}%`;
+      } else { progWrap.classList.remove('show'); }
+      if (!progs.length) { listWrap.innerHTML = `<div class="empty-state">${esc(t('guideNoData'))}</div>`; return; }
+      listWrap.innerHTML = progs.map(p => {
+        const isLive = p.s <= now && p.e >= now, isPast = p.e < now, rk = remKey(ch, p), on = reminders.has(rk);
+        return `<div class="guide-item ${isLive ? 'live' : ''} ${isPast ? 'past' : ''}" data-s="${p.s}">
+          <div class="gi-time">${fmtTime(p.s)}<br>${fmtTime(p.e)}</div>
+          <div class="gi-title">${esc(p.t)}</div>
+          ${isLive ? `<span class="gi-live">${esc(t('guideLive'))}</span>` : ''}
+          <button class="rem-btn ${on ? 'on' : ''}" data-rem="${esc(rk)}" title="${esc(on ? t('guideRemDel') : t('guideRemAdd'))}" aria-label="${esc(on ? t('guideRemDel') : t('guideRemAdd'))}">${on ? '🔔' : '🔕'}</button>
+        </div>`;
+      }).join('');
+      listWrap.querySelectorAll('.guide-item').forEach(el => {
+        el.onclick = e => {
+          if (e.target.closest('.rem-btn')) return;
+          playChannel(ch);
+        };
+        const btn = el.querySelector('.rem-btn');
+        if (btn) btn.onclick = e => {
+          e.stopPropagation();
+          const p = progs.find(x => String(x.s) === el.dataset.s); if (!p) return;
+          const rk = remKey(ch, p);
+          if (reminders.has(rk)) { reminders.delete(rk); statusText.textContent = t('remRemoved'); }
+          else { reminders.add(rk); statusText.textContent = t('remAdded'); }
+          localStorage.setItem('cp_reminders', JSON.stringify([...reminders]));
+          renderGuidePrograms();
+        };
+      });
+    }
+    const notifiedSet = new Set();
+    setInterval(() => {
+      if (!reminders.size) return;
+      const now = Math.floor(Date.now() / 1000);
+      reminders.forEach(rk => {
+        if (notifiedSet.has(rk)) return;
+        const [no, s] = rk.split('_'); const ch = allChannels.find(c => String(c.chno) === no); if (!ch) return;
+        const p = (epgData[ch.tvg_id] || []).find(x => String(x.s) === s); if (!p) return;
+        if (p.s - now <= 60 && p.s - now >= 0) {
+          notifiedSet.add(rk);
+          if ('Notification' in window && Notification.permission === 'granted') {
+            try { new Notification(`${t('remNotify')}: ${ch.name}`, { body: p.t }); } catch (e) {}
+          }
+          statusText.textContent = `⏰ ${t('remNotify')}: ${ch.name} • ${p.t}`;
+        }
+      });
+    }, 30000);
+
+    /* ---------------- Discover view ---------------- */
+    function renderDiscover() {
+      const feat = $('featuredGrid'), cats = $('discoverCats'); if (!feat) return;
+      const re = /spor|sport|haber|news|cnn|bein|sky|trt/i;
+      let items = allChannels.filter(c => hasWebStream(c) && re.test(`${c.name} ${c.group}`));
+      if (items.length < 8) items = items.concat(allChannels.filter(c => hasWebStream(c) && !items.includes(c)));
+      items = items.slice(0, 16);
+      feat.innerHTML = items.map(c => `<div class="feat-card" data-k="${esc(chKey(c))}"><div class="rec-top">${c.logo ? `<img class="logo" src="${esc(c.logo)}" loading="lazy" onerror="this.style.display='none'">` : ''}<span class="chno">#${esc(c.chno)}</span></div><div class="ch-name">${esc(c.name)}</div><div class="ch-meta">${esc(c.group)} • ${getFlag(c.country)} ${esc(c.country)}</div><span class="feat-live">${esc(t('guideLive'))}</span></div>`).join('');
+      feat.querySelectorAll('[data-k]').forEach(el => el.onclick = () => { const c = allChannels.find(x => chKey(x) === el.dataset.k); if (c) playChannel(c); });
+      const groups = topGroups(10);
+      cats.innerHTML = groups.map(([g, n]) => `<div class="cat-card" data-g="${esc(g)}"><span class="cat-name">${esc(g)}</span><span class="cat-count">${n.toLocaleString(locale())}</span></div>`).join('');
+      cats.querySelectorAll('[data-g]').forEach(el => el.onclick = () => applyPreset({ group: el.dataset.g }));
+    }
+
+    /* ---------------- Tabs ---------------- */
+    function renderCurrentView() {
+      if (bottomTab === 'home') renderHome();
+      else if (bottomTab === 'channels') { rebuildPills(); applyViewMode(); renderGrid(true); }
+      else if (bottomTab === 'guide') renderGuide();
+      else if (bottomTab === 'discover') renderDiscover();
+    }
+    function setTab(tab) {
+      bottomTab = tab;
+      document.querySelectorAll('#bottomNav .nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view' + tab.charAt(0).toUpperCase() + tab.slice(1)));
+      if (tab === 'home') { $('totalCount').textContent = allChannels.length; renderHome(); }
+      else if (tab === 'channels') { rebuildPills(); applyViewMode(); renderGrid(true); }
+      else if (tab === 'guide') { renderGuide(); }
+      else if (tab === 'discover') { renderDiscover(); }
+      scrollPane.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    $('bottomNav').onclick = e => { const b = e.target.closest('.nav-btn'); if (b && b.dataset.tab) setTab(b.dataset.tab); };
+    const openSheet = el => el.classList.add('open');
+    const closeSheet = el => el.classList.remove('open');
+    const moreSheet = $('moreSheet'), filterSheet = $('filterSheet'), addModal = $('addModal'), settingsModal = $('settingsModal'), healthModal = $('healthModal');
+    $('moreBtn').onclick = () => { updateMoreTexts(); openSheet(moreSheet); };
+    $('moreCloseBtn').onclick = () => closeSheet(moreSheet);
+    moreSheet.onclick = e => { if (e.target === moreSheet) closeSheet(moreSheet); };
+    $('filterBtn').onclick = () => openSheet(filterSheet);
+    $('filterCloseBtn').onclick = () => closeSheet(filterSheet);
+    filterSheet.onclick = e => { if (e.target === filterSheet) closeSheet(filterSheet); };
+    $('addBtn').onclick = () => { renderUrlHistory(); addModal.classList.add('open'); };
+    $('addCloseBtn').onclick = () => addModal.classList.remove('open');
+    addModal.onclick = e => { if (e.target === addModal) addModal.classList.remove('open'); };
+    $('settingsBtn').onclick = () => { settingsModal.classList.add('open'); };
+    $('settingsCloseBtn').onclick = () => settingsModal.classList.remove('open');
+    settingsModal.onclick = e => { if (e.target === settingsModal) settingsModal.classList.remove('open'); };
+    $('searchBtn').onclick = () => {
+      if (bottomTab !== 'channels') setTab('channels');
+      scrollPane.scrollTo({ top: 0, behavior: 'smooth' });
+      setTimeout(() => $('searchInput').focus(), 60);
+    };
+
+    /* ---------------- Settings actions ---------------- */
+    const udpxyInput = $('udpxyInput'); udpxyInput.value = udpxyBase;
+    $('saveUdpxyBtn').onclick = () => {
+      udpxyBase = udpxyInput.value.trim().replace(/\/$/, '');
+      localStorage.setItem('cp_udpxy', udpxyBase);
+      statusText.textContent = udpxyBase ? t('udpxySaved') : t('udpxyCleared');
+    };
+    const arBtn = $('autoResumeBtn');
+    const updateAutoResumeBtn = () => { arBtn.classList.toggle('active-on', autoResume); arBtn.textContent = autoResume ? t('toggle') : t('toggleOff'); };
+    updateAutoResumeBtn();
+    arBtn.onclick = () => { autoResume = !autoResume; localStorage.setItem('cp_autoresume', autoResume ? '1' : '0'); updateAutoResumeBtn(); };
+    const pinBtn = $('pinLockBtn');
+    const updatePinBtn = () => { pinBtn.textContent = parentalPin ? (pinUnlocked ? t('pinOff') : t('pinOn')) : t('pinNone'); };
+    updatePinBtn();
+    pinBtn.onclick = () => {
+      if (!parentalPin) { const p = prompt(t('pinNew')); if (p && p.trim().length >= 4) { parentalPin = p.trim(); pinUnlocked = false; localStorage.setItem('cp_pin', parentalPin); updatePinBtn(); } }
+      else if (!pinUnlocked) { if (prompt(t('pinAsk')) === parentalPin) { pinUnlocked = true; updatePinBtn(); if (bottomTab === 'channels') renderGrid(true); } else alert(t('pinWrong')); }
+      else { if (confirm(lang === 'tr' ? 'Kilidi kapatmak için Tamam, PIN silmek için İptal basın.' : (lang === 'fi' ? 'Paina OK lukitaksesi, Peruuta poistaaksesi PIN-koodin.' : 'Press OK to lock, Cancel to delete the PIN.'))) pinUnlocked = false; else { parentalPin = ''; localStorage.removeItem('cp_pin'); } updatePinBtn(); if (bottomTab === 'channels') renderGrid(true); }
+    };
+    async function clearCache() {
+      try { localStorage.removeItem('cp_cache_ch'); localStorage.removeItem('cp_cache_epg'); localStorage.removeItem('cp_bg_list'); } catch (e) {}
+      try {
+        const [cr, er] = await Promise.all([fetch('./dist/channels.json', { cache: 'reload' }), fetch('./dist/epg.json', { cache: 'reload' })]);
+        if (!cr.ok) throw new Error(`HTTP ${cr.status}`);
+        const cj = await cr.json(), ej = er.ok ? await er.json() : {};
+        applyDataset(cj, ej);
+        loadHealth();
+        statusText.textContent = t('cacheCleared');
+      } catch (e) { statusText.textContent = t('cacheFailed'); }
+    }
+    $('clearCacheBtn').onclick = clearCache;
+
+    /* ---------------- Health modal ---------------- */
+    const renderHealthModalTable = async (forceFetch) => {
+      const note = $('healthNote'), wrap = $('healthTableWrap');
+      note.textContent = t('loading'); wrap.innerHTML = '';
+      try {
+        if (forceFetch || !healthData) {
+          const r = await fetch('./dist/health.json', { cache: 'no-cache' });
+          if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          healthData = await r.json();
+        }
+        const rows = healthRows();
+        if (!healthData || !rows.length) throw new Error('bad');
+        const upd = healthData.updated_at && !Number.isNaN(new Date(healthData.updated_at).getTime()) ? new Date(healthData.updated_at).toLocaleString(locale()) : '?';
+        note.textContent = `${rows.length} ${t('healthSources')} • ${t('healthUpdated')}: ${upd}`;
+        wrap.innerHTML = `<table class="health-table"><thead><tr><th>${esc(t('tableSource'))}</th><th>${esc(t('tableActive'))}</th><th>${esc(t('tableAvg'))}</th></tr></thead><tbody>${rows.map(row => `<tr><td>${esc(row.name)}</td><td>${esc(row.ok)}</td><td>${row.avg == null ? '—' : esc(Math.round(row.avg)) + ' ms'}</td></tr>`).join('')}</tbody></table>`;
+      } catch (e) {
+        note.textContent = t('healthLoadFail');
+        wrap.innerHTML = `<div class="health-note" style="padding:10px;">dist/health.json</div>`;
+      }
+    };
+    const openHealthModal = () => { healthModal.classList.add('open'); renderHealthModalTable(true); };
+    $('sourcesBtn').onclick = () => { settingsModal.classList.remove('open'); openHealthModal(); };
+    $('healthCloseBtn').onclick = () => healthModal.classList.remove('open');
+    healthModal.onclick = e => { if (e.target === healthModal) healthModal.classList.remove('open'); };
+
+    /* ---------------- Backup ---------------- */
+    $('backupExportBtn').onclick = () => {
+      const backup = { app: 'CastPulse TV', version: 2, exported_at: new Date().toISOString(), favs: [...favs], hidden: [...hiddenSet], recents: [...recents], url_history: [...urlHistory].slice(0, 5), udpxy: udpxyBase };
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' }));
+      a.download = `castpulse_backup_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      statusText.textContent = t('backupSaved');
+    };
+    const cleanStringList = (v, max = 5000) => Array.isArray(v) ? v.filter(x => typeof x === 'string').map(x => x.trim()).filter(x => x && x.length <= 500).slice(0, max) : [];
+    const cleanUrlList = v => Array.isArray(v) ? v.filter(x => typeof x === 'string' && /^https?:\/\//i.test(x.trim())).map(x => x.trim()).slice(0, 5) : [];
+    $('backupFileInput').onchange = e => {
+      const f = e.target.files[0]; if (!f) return; e.target.value = '';
+      if (f.size > 2 * 1024 * 1024) { alert(t('backupTooBig')); return; }
+      const r = new FileReader();
+      r.onload = ev => {
+        try {
+          const b = JSON.parse(String(ev.target.result || ''));
+          if (!b || typeof b !== 'object' || Array.isArray(b)) throw new Error('bad');
+          const nextFavs = cleanStringList(b.favs), nextHidden = cleanStringList(b.hidden), nextRecents = cleanStringList(b.recents, 20), nextHist = cleanUrlList(b.url_history);
+          let nextUdpxy = '';
+          if (typeof b.udpxy === 'string' && b.udpxy.trim()) {
+            const u = new URL(b.udpxy.trim());
+            if (!/^https?:$/.test(u.protocol)) throw new Error('bad');
+            nextUdpxy = b.udpxy.trim().replace(/\/$/, '');
+          } else if (b.udpxy != null && typeof b.udpxy !== 'string') throw new Error('bad');
+          if (!confirm(t('backupConfirm', nextFavs.length, nextHidden.length, nextHist.length))) return;
+          favs.clear(); nextFavs.forEach(x => favs.add(x));
+          hiddenSet.clear(); nextHidden.forEach(x => hiddenSet.add(x));
+          recents = nextRecents; urlHistory = nextHist; udpxyBase = nextUdpxy; udpxyInput.value = udpxyBase;
+          ['cp_favs', 'cp_hidden', 'cp_recents', 'cp_url_hist', 'cp_udpxy'].forEach(() => {});
+          localStorage.setItem('cp_favs', JSON.stringify([...favs]));
+          localStorage.setItem('cp_hidden', JSON.stringify([...hiddenSet]));
+          localStorage.setItem('cp_recents', JSON.stringify(recents));
+          localStorage.setItem('cp_url_hist', JSON.stringify(urlHistory));
+          localStorage.setItem('cp_udpxy', udpxyBase);
+          migrateLegacyKeys(); renderUrlHistory(); renderCurrentView(); updateFavCurrent();
+          statusText.textContent = t('backupImported');
+        } catch (err) { alert(t('backupBad')); }
+      };
+      r.onerror = () => alert(t('backupBad'));
+      r.readAsText(f);
+    };
+
+    /* ---------------- Custom playlists ---------------- */
+    const nextChno = () => allChannels.reduce((m, c) => Math.max(m, +c.chno || 0), 0) + 1;
+    function parseClientM3U(text, label = 'Özel') {
+      const added = []; let meta = null, b = nextChno();
+      text.split(/\r?\n/).forEach(l => {
+        const line = l.trim();
+        if (line.startsWith('#EXTINF:')) {
+          const lg = line.match(/tvg-logo="([^"]*)"/), gr = line.match(/group-title="([^"]*)"/);
+          meta = { chno: b++, name: line.split(',').pop().trim() || 'Custom', country: label, group: gr ? gr[1] : 'Custom', logo: lg ? lg[1] : '', tvg_id: '', direct_web: true, streams: [] };
+        } else if (/^(http|udp|rtp):/i.test(line) && meta) {
+          meta.streams.push({ url: resolveStreamUrl(line), direct_web: true, source: label }); added.push(meta); meta = null;
+        }
+      });
+      afterPlaylistAdd(added);
+    }
+    function parseClientXSPF(xml, label = 'XSPF') {
+      const doc = new DOMParser().parseFromString(xml, 'text/xml'), added = []; let b = nextChno();
+      doc.querySelectorAll('track').forEach(tr => {
+        const loc = tr.querySelector('location')?.textContent?.trim();
+        if (loc) added.push({ chno: b++, name: tr.querySelector('title')?.textContent?.trim() || 'XSPF', country: label, group: 'XSPF', logo: tr.querySelector('image')?.textContent?.trim() || '', tvg_id: '', direct_web: true, streams: [{ url: resolveStreamUrl(loc), direct_web: true, source: label }] });
+      });
+      afterPlaylistAdd(added);
+    }
+    function afterPlaylistAdd(added) {
+      if (!added.length) { statusText.textContent = t('playlistFail'); return; }
+      allChannels = [...added, ...allChannels];
+      rebuildPills(); renderCurrentView();
+      statusText.textContent = t('playlistAdded', added.length);
+      addModal.classList.remove('open');
+    }
+    const renderUrlHistory = () => {
+      const bar = $('urlHistBar'); if (!bar) return;
+      bar.innerHTML = urlHistory.length ? `<span class="field-hint">${esc(t('historyWord'))}</span>` + urlHistory.map(u => `<button class="pill" style="font-size:.66rem;" data-url="${esc(u)}">${esc(u.split('/').pop().slice(0, 20))}</button>`).join('') : '';
+      bar.querySelectorAll('[data-url]').forEach(b => b.onclick = () => loadExternalPlaylist(b.dataset.url));
+    };
+    async function loadExternalPlaylist(url) {
+      if (!url) return;
+      urlHistory = [url, ...urlHistory.filter(x => x !== url)].slice(0, 5);
+      localStorage.setItem('cp_url_hist', JSON.stringify(urlHistory)); renderUrlHistory();
+      try {
+        const r = await fetch(url), b = await r.text();
+        b.trim().startsWith('<') && b.includes('<playlist') ? parseClientXSPF(b, 'XSPF') : parseClientM3U(b, 'URL');
+      } catch (e) { parseClientM3U(`#EXTINF:-1,Stream\n${resolveStreamUrl(url)}`, 'URL'); }
+    }
+    $('loadUrlBtn').onclick = () => loadExternalPlaylist($('customUrlInput').value.trim());
+    $('customFileInput').onchange = e => {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => { const b = ev.target.result; b.trim().startsWith('<') && b.includes('<playlist') ? parseClientXSPF(b, 'File') : parseClientM3U(b, 'File'); };
+      r.readAsText(f);
+    };
+    $('exportM3uBtn').onclick = () => {
+      let out = '#EXTM3U\n';
+      filteredList.forEach(c => { out += `#EXTINF:-1 tvg-chno="${c.chno}" tvg-logo="${c.logo}" group-title="${c.country} | ${c.group}",${c.name}\n${c.streams[0].url}\n`; });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([out], { type: 'audio/x-mpegurl' })); a.download = 'castpulse_custom.m3u8'; a.click();
+    };
+
+    /* ---------------- Legacy key migration & dataset ---------------- */
     function migrateLegacyKeys() {
       const byKey = new Set(allChannels.map(c => chKey(c))), byName = new Map();
       allChannels.forEach(c => { if (!byName.has(c.name)) byName.set(c.name, chKey(c)); });
@@ -683,180 +1437,48 @@
       if (nextRecents.some((v, i) => v !== recents[i])) { recents = nextRecents; localStorage.setItem('cp_recents', JSON.stringify(recents)); }
       if (changed) { localStorage.setItem('cp_favs', JSON.stringify([...favs])); localStorage.setItem('cp_hidden', JSON.stringify([...hiddenSet])); }
     }
-    function applyDataset(chData, epgObj) { allChannels = chData.channels || []; epgData = epgObj || {}; migrateLegacyKeys(); rebuildPills(); renderRecents(); renderGrid(true); if (bottomTab === 'epg') renderEpgView(); const qCh = new URLSearchParams(location.search).get('ch'); if (qCh && !currentChannel) { const f = allChannels.find(c => String(c.chno) === qCh || c.name.toLowerCase() === qCh.toLowerCase()); if (f && (!hiddenSet.has(chKey(f)) || (editMode && (!parentalPin || pinUnlocked)))) playChannel(f); } else if (autoResume && !currentChannel && recents.length) { const l = allChannels.find(c => chKey(c) === recents[0]); if (l) playChannel(l); } }
-    let sleepMinutes = 0, sleepEndAt = 0, sleepTick = null;
-    const sleepBtn = document.getElementById('sleepBtn');
-    const fmtRemaining = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
-    const updateSleepBtn = () => {
-      if (!sleepMinutes) { sleepBtn.textContent = 'Uyku'; sleepBtn.classList.remove('active-on'); return; }
-      sleepBtn.textContent = `Uyku ${fmtRemaining(sleepEndAt - Date.now())}`;
-      sleepBtn.classList.add('active-on');
-    };
-    const stopSleepTimer = (expired = false) => {
-      clearInterval(sleepTick); sleepTick = null; sleepMinutes = 0; sleepEndAt = 0;
-      if (expired) {
-        video.pause();
-        if (hls) hls.stopLoad();
-        if (embedFrame.style.display !== 'none') embedFrame.src = '';
-        statusText.textContent = '⏰ Uyku zamanlayıcısı doldu; oynatıcı duraklatıldı.';
+    function applyDataset(chData, epgObj) {
+      allChannels = chData.channels || []; epgData = epgObj || {};
+      migrateLegacyKeys(); rebuildPills(); renderCurrentView(); updateFavCurrent();
+      const qCh = new URLSearchParams(location.search).get('ch');
+      if (qCh && !currentChannel) {
+        const f = allChannels.find(c => String(c.chno) === qCh) || allChannels.find(c => c.name.toLowerCase() === qCh.toLowerCase());
+        if (f && !hiddenSet.has(chKey(f))) playChannel(f);
+      } else if (autoResume && !currentChannel && recents.length) {
+        const last = allChannels.find(c => chKey(c) === recents[0]);
+        if (last) playChannel(last);
       }
-      updateSleepBtn();
-    };
-    sleepBtn.onclick = () => {
-      const next = sleepMinutes === 0 ? 15 : (sleepMinutes === 15 ? 30 : (sleepMinutes === 30 ? 60 : 0));
-      stopSleepTimer(false);
-      if (!next) { statusText.textContent = '⏰ Uyku zamanlayıcısı kapatıldı.'; return; }
-      sleepMinutes = next; sleepEndAt = Date.now() + next * 60000;
-      updateSleepBtn();
-      statusText.textContent = `⏰ Uyku zamanlayıcısı: ${next} dakika.`;
-      sleepTick = setInterval(() => { if (Date.now() >= sleepEndAt) stopSleepTimer(true); else updateSleepBtn(); }, 1000);
-    };
-    const healthModal = document.getElementById('healthModal');
-    const closeHealthModal = () => healthModal.classList.remove('open');
-    document.getElementById('healthCloseBtn').onclick = closeHealthModal;
-    healthModal.onclick = e => { if (e.target === healthModal) closeHealthModal(); };
-    document.getElementById('sourcesBtn').onclick = async () => {
-      const note = document.getElementById('healthNote'), wrap = document.getElementById('healthTableWrap');
-      healthModal.classList.add('open');
-      note.textContent = 'Yükleniyor...';
-      wrap.innerHTML = '';
-      try {
-        const r = await fetch('./dist/health.json?t=' + Date.now());
-        if (!r.ok) throw new Error(`HTTP ${r.status}`);
-        const data = await r.json();
-        const srcObj = data && typeof data === 'object' && data.sources && typeof data.sources === 'object' && !Array.isArray(data.sources) ? data.sources : null;
-        if (!srcObj) throw new Error('Geçersiz veri');
-        const rows = Object.entries(srcObj).map(([name, v]) => {
-          const ok = Number(v?.ok), avg = v?.avg_latency_ms == null ? null : Number(v.avg_latency_ms);
-          return { name, ok: Number.isFinite(ok) ? ok : 0, avg: avg != null && Number.isFinite(avg) ? avg : null };
-        }).sort((a, b) => (b.ok - a.ok) || ((a.avg ?? Infinity) - (b.avg ?? Infinity)) || a.name.localeCompare(b.name, 'tr'));
-        const upd = data.updated_at && !Number.isNaN(new Date(data.updated_at).getTime()) ? new Date(data.updated_at).toLocaleString('tr-TR') : '?';
-        note.textContent = `${rows.length} kaynak • Güncelleme: ${upd}`;
-        if (!rows.length) { wrap.innerHTML = '<div class="health-note" style="padding:10px;">Kaynak verisi yok.</div>'; return; }
-        wrap.innerHTML = `<table class="health-table"><thead><tr><th>Kaynak</th><th>Aktif Kanal</th><th>Ort. Gecikme</th></tr></thead><tbody>${rows.map(row => `<tr><td>${esc(row.name)}</td><td>${esc(row.ok)}</td><td>${row.avg == null ? '—' : esc(Math.round(row.avg)) + ' ms'}</td></tr>`).join('')}</tbody></table>`;
-      } catch (e) {
-        note.textContent = 'Kaynak sağlık verisi yüklenemedi.';
-        wrap.innerHTML = '<div class="health-note" style="padding:10px;">dist/health.json okunamadı veya geçersiz.</div>';
-      }
-    };
-    const cleanStringList = (v, max = 5000) => Array.isArray(v) ? v.filter(x => typeof x === 'string').map(x => x.trim()).filter(x => x && x.length <= 500).slice(0, max) : [];
-    const cleanUrlList = v => Array.isArray(v) ? v.filter(x => typeof x === 'string' && /^https?:\/\//i.test(x.trim())).map(x => x.trim()).slice(0, 5) : [];
-    document.getElementById('backupExportBtn').onclick = () => {
-      const backup = { app: 'CastPulse TV', version: 1, exported_at: new Date().toISOString(), favs: [...favs], hidden: [...hiddenSet], url_history: [...urlHistory].slice(0, 5), udpxy: udpxyBase };
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' }));
-      a.download = `castpulse_yedek_${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-      statusText.textContent = '💾 Yedek dosyası indirildi.';
-    };
-    const backupFileInput = document.getElementById('backupFileInput');
-    backupFileInput.onchange = e => {
-      const f = e.target.files[0]; if (!f) return;
-      e.target.value = '';
-      if (f.size > 2 * 1024 * 1024) { alert('Yedek dosyası çok büyük.'); return; }
-      const r = new FileReader();
-      r.onload = ev => {
-        try {
-          const b = JSON.parse(String(ev.target.result || ''));
-          if (!b || typeof b !== 'object' || Array.isArray(b)) throw new Error('Geçersiz yedek');
-          const nextFavs = cleanStringList(b.favs), nextHidden = cleanStringList(b.hidden), nextHist = cleanUrlList(b.url_history);
-          let nextUdpxy = '';
-          if (typeof b.udpxy === 'string' && b.udpxy.trim()) {
-            const u = new URL(b.udpxy.trim());
-            if (!/^https?:$/.test(u.protocol)) throw new Error('Geçersiz udpxy adresi');
-            nextUdpxy = b.udpxy.trim().replace(/\/$/, '');
-          } else if (b.udpxy != null && typeof b.udpxy !== 'string') throw new Error('Geçersiz udpxy adresi');
-          if (!confirm(`Yedek yüklenecek:\n${nextFavs.length} favori, ${nextHidden.length} gizli kanal, ${nextHist.length} M3U geçmişi.\nMevcut ayarlar değiştirilecek. Devam edilsin mi?`)) return;
-          favs.clear(); nextFavs.forEach(x => favs.add(x));
-          hiddenSet.clear(); nextHidden.forEach(x => hiddenSet.add(x));
-          urlHistory = nextHist; udpxyBase = nextUdpxy; udpxyInput.value = udpxyBase;
-          localStorage.setItem('cp_favs', JSON.stringify([...favs]));
-          localStorage.setItem('cp_hidden', JSON.stringify([...hiddenSet]));
-          localStorage.setItem('cp_url_hist', JSON.stringify(urlHistory));
-          localStorage.setItem('cp_udpxy', udpxyBase);
-          migrateLegacyKeys();
-          renderUrlHistory(); renderGrid(true);
-          statusText.textContent = '✅ Yedek içe aktarıldı.';
-        } catch (err) {
-          alert('Yedek dosyası geçersiz: ' + (err instanceof Error ? err.message : 'okunamadı'));
-        }
-      };
-      r.onerror = () => alert('Yedek dosyası okunamadı.');
-      r.readAsText(f);
-    };
-    // ---- Modern arayüz: alt sekmeler, çekmece ve paneller ----
-    const bottomNav = document.getElementById('bottomNav');
-    const moreSheet = document.getElementById('moreSheet');
-    const filterSheet = document.getElementById('filterSheet');
-    const settingsDrawer = document.getElementById('settingsDrawer');
-    const epgView = document.getElementById('epgView');
-    const favWrap = document.getElementById('favWrap');
-    const toolbar = document.getElementById('listToolbar');
-    const filterCount = document.getElementById('filterCount');
-    let bottomTab = 'channels';
-    const setActiveMode = m => { activeMode = m; document.querySelectorAll('#modePills .pill').forEach(p => p.classList.toggle('active', p.dataset.mode === activeMode)); };
-    function updateFilterBadge() {
-      if (!filterCount) return;
-      let n = 0;
-      if (activeCountry !== 'ALL') n++;
-      if (activeGroup !== 'ALL') n++;
-      if (activeMode !== 'all' && activeMode !== 'fav') n++;
-      filterCount.textContent = n ? `(${n})` : '';
     }
-    function renderEpgView() {
-      if (!epgView) return;
-      const items = allChannels.filter(c => !hiddenSet.has(chKey(c)) || (editMode && (!parentalPin || pinUnlocked))).map(c => ({ c, epg: getChannelEpg(c.tvg_id) })).filter(x => x.epg).sort((a, b) => a.c.chno - b.c.chno);
-      if (!items.length) { epgView.innerHTML = '<div class="epg-empty">EPG verisi bulunamadı.</div>'; return; }
-      epgView.innerHTML = items.slice(0, 400).map(({ c, epg }) => `<div class="epg-item${currentChannel && chKey(currentChannel) === chKey(c) ? ' active' : ''}" data-key="${esc(chKey(c))}"><div class="epg-ch">#${esc(c.chno)} ${esc(c.name)}</div><div class="epg-prog"><span class="epg-now-t">▶ ${esc(epg.now.t)}</span><span class="epg-time">${fmtTime(epg.now.s)}–${fmtTime(epg.now.e)}</span></div>${epg.next ? `<div class="epg-next-t">Sonraki (${fmtTime(epg.next.s)}): ${esc(epg.next.t)}</div>` : ''}</div>`).join('');
-      epgView.querySelectorAll('[data-key]').forEach(el => { el.onclick = () => { const c = allChannels.find(x => chKey(x) === el.dataset.key); if (c) playChannel(c); }; });
-    }
-    function setTab(tab) {
-      if (tab === 'settings') { settingsDrawer.classList.add('open'); return; }
-      bottomTab = tab;
-      document.querySelectorAll('#bottomNav .nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-      if (tab === 'channels') {
-        if (activeMode === 'fav') setActiveMode('all');
-        toolbar.style.display = ''; favWrap.style.display = 'none'; epgView.style.display = 'none'; gridEl.style.display = '';
-        renderGrid(true);
-      } else if (tab === 'favs') {
-        if (activeMode !== 'fav') setActiveMode('fav');
-        toolbar.style.display = 'none'; favWrap.style.display = 'block'; epgView.style.display = 'none'; gridEl.style.display = '';
-        renderGrid(true);
-      } else if (tab === 'epg') {
-        toolbar.style.display = 'none'; favWrap.style.display = 'none'; gridEl.style.display = 'none'; epgView.style.display = 'flex';
-        renderEpgView();
-      }
-      document.getElementById('scrollPane').scrollTo({ top: 0, behavior: 'smooth' });
-    }
-    bottomNav.onclick = e => { const b = e.target.closest('.nav-btn'); if (b && b.dataset.tab) setTab(b.dataset.tab); };
-    const openSheet = el => el.classList.add('open');
-    const closeSheet = el => el.classList.remove('open');
-    document.getElementById('moreBtn').onclick = () => openSheet(moreSheet);
-    document.getElementById('moreCloseBtn').onclick = () => closeSheet(moreSheet);
-    moreSheet.onclick = e => { if (e.target === moreSheet) closeSheet(moreSheet); };
-    document.getElementById('filterBtn').onclick = () => openSheet(filterSheet);
-    document.getElementById('filterCloseBtn').onclick = () => closeSheet(filterSheet);
-    filterSheet.onclick = e => { if (e.target === filterSheet) closeSheet(filterSheet); };
-    document.getElementById('drawerCloseBtn').onclick = () => settingsDrawer.classList.remove('open');
-    settingsDrawer.onclick = e => { if (e.target === settingsDrawer) settingsDrawer.classList.remove('open'); };
-    document.getElementById('menuBtn').onclick = () => settingsDrawer.classList.add('open');
-    document.getElementById('searchBtn').onclick = () => {
-      if (bottomTab !== 'channels') setTab('channels');
-      document.getElementById('scrollPane').scrollTo({ top: 0, behavior: 'smooth' });
-      setTimeout(() => document.getElementById('searchInput').focus(), 60);
-    };
-    document.getElementById('castBtn').addEventListener('click', () => { closeSheet(moreSheet); document.getElementById('scrollPane').scrollTo({ top: 0, behavior: 'smooth' }); });
-    document.getElementById('numpadOpenBtn').addEventListener('click', () => closeSheet(moreSheet));
-    document.getElementById('extPlayerBtn').addEventListener('click', () => closeSheet(moreSheet));
+
+    /* ---------------- Keyboard ---------------- */
+    let numBuf = '', quickDialTimer = null;
+    document.addEventListener('keydown', e => {
+      if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
+      if (/^[0-9]$/.test(e.key)) {
+        if (numBuf.length >= 4) numBuf = '';
+        numBuf += e.key; showOsd(`<strong>#${esc(numBuf)}</strong>`);
+        clearTimeout(quickDialTimer);
+        quickDialTimer = setTimeout(() => { const f = allChannels.find(c => String(c.chno) === numBuf); numBuf = ''; if (f) playChannel(f); }, 1300);
+      } else if (e.key === 'PageUp') { e.preventDefault(); zapChannel(1); }
+      else if (e.key === 'PageDown') { e.preventDefault(); zapChannel(-1); }
+      else if (e.key.toLowerCase() === 'm') { video.muted = !video.muted; }
+      else if (e.key.toLowerCase() === 'f') { $('fsBtn').click(); }
+      else if (e.key === ' ') { e.preventDefault(); $('playPauseBtn').click(); }
+      else if (e.key === 'Escape') { closeSheet(moreSheet); closeSheet(filterSheet); addModal.classList.remove('open'); settingsModal.classList.remove('open'); healthModal.classList.remove('open'); }
+    });
+
+    /* ---------------- Init ---------------- */
     (async function init() {
       try { localStorage.removeItem('cp_cache_ch'); localStorage.removeItem('cp_cache_epg'); } catch (e) {}
+      applyTheme(); applyI18n(); setTab('home');
+      loadHealth();
+      setInterval(updatePlayerEpg, 30000);
       try {
         const [cr, er] = await Promise.all([fetch('./dist/channels.json', { cache: 'no-cache' }), fetch('./dist/epg.json', { cache: 'no-cache' })]);
         if (!cr.ok) throw new Error(`HTTP ${cr.status}`);
         const cj = await cr.json(), ej = er.ok ? await er.json() : {};
         applyDataset(cj, ej);
-      } catch (e) { statusText.textContent = 'Kanal listesi yüklenemedi.'; }
+      } catch (e) { statusText.textContent = t('loadFail'); }
     })();
   </script>
 </body>
