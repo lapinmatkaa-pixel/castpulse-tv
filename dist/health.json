@@ -1,33 +1,109 @@
 {
-  "updated_at": "2026-12-24T12:52:35.061284+00:00",
+  "updated_at": "2026-12-24T18:44:36.535405+00:00",
   "sources": {
     "IPTV-Org Global": {
-      "ok": 6964,
-      "avg_latency_ms": 784
+      "ok": 7001,
+      "avg_latency_ms": 577
     },
     "IPTV-Org US": {
-      "ok": 1329,
-      "avg_latency_ms": 439
+      "ok": 1332,
+      "avg_latency_ms": 292
+    },
+    "turkiye-iptv-m3u-m3u8/kanallar.m3u": {
+      "ok": 212,
+      "avg_latency_ms": 619
+    },
+    "iptv/Radyo.m3u": {
+      "ok": 174,
+      "avg_latency_ms": 566
+    },
+    "turkiye-iptv-m3u-m3u8/channels.json": {
+      "ok": 173,
+      "avg_latency_ms": 802
+    },
+    "iptv/RadyoSeytan.m3u": {
+      "ok": 144,
+      "avg_latency_ms": 797
+    },
+    "iptv/radyo-01.m3u": {
+      "ok": 88,
+      "avg_latency_ms": 811
+    },
+    "iptv/RusyaFederasyon.m3u": {
+      "ok": 61,
+      "avg_latency_ms": 905
     },
     "IPTV-Org TR": {
-      "ok": 152,
-      "avg_latency_ms": 1409
+      "ok": 47,
+      "avg_latency_ms": 793
+    },
+    "iptv/Azerbaycan.m3u": {
+      "ok": 40,
+      "avg_latency_ms": 1235
+    },
+    "iptv/BDNLTR.m3u": {
+      "ok": 38,
+      "avg_latency_ms": 794
+    },
+    "World_IPTV/BDNLTR.m3u": {
+      "ok": 37,
+      "avg_latency_ms": 527
+    },
+    "iptv/SPORTV.m3u": {
+      "ok": 33,
+      "avg_latency_ms": 618
     },
     "IPTV-Org FI": {
       "ok": 17,
-      "avg_latency_ms": 888
+      "avg_latency_ms": 562
     },
     "Free-TV FI": {
-      "ok": 15,
-      "avg_latency_ms": 913
+      "ok": 16,
+      "avg_latency_ms": 503
+    },
+    "iptv/Turkmenistan.m3u": {
+      "ok": 16,
+      "avg_latency_ms": 825
     },
     "Free-TV US": {
       "ok": 15,
-      "avg_latency_ms": 456
+      "avg_latency_ms": 214
+    },
+    "iptv/Fransa.m3u": {
+      "ok": 3,
+      "avg_latency_ms": 937
+    },
+    "iptv/Romanya.m3u": {
+      "ok": 3,
+      "avg_latency_ms": 735
+    },
+    "iptv/iskandinavya.m3u": {
+      "ok": 3,
+      "avg_latency_ms": 529
     },
     "Free-TV TR": {
-      "ok": 4,
-      "avg_latency_ms": 2114
+      "ok": 2,
+      "avg_latency_ms": 451
+    },
+    "iptv/Arnavutluk.m3u": {
+      "ok": 2,
+      "avg_latency_ms": 345
+    },
+    "iptv/Filistin.m3u": {
+      "ok": 2,
+      "avg_latency_ms": 484
+    },
+    "iptv/Kazakistan.m3u": {
+      "ok": 2,
+      "avg_latency_ms": 921
+    },
+    "iptv/TRDECesitlikanallar.m3u": {
+      "ok": 1,
+      "avg_latency_ms": 781
+    },
+    "World_IPTV/Azerbaycan.m3u": {
+      "ok": 1,
+      "avg_latency_ms": 493
     }
   }
 }
