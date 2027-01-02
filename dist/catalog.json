@@ -1,47 +1,47 @@
 {
-  "updated_at": "2027-01-01T18:44:51.041176+00:00",
+  "updated_at": "2027-01-02T00:53:13.758772+00:00",
   "playlists": [
     {
       "id": "all",
       "title": "Tüm Kanallar (Yedekli)",
       "path": "dist/playlist.m3u8",
-      "count": 8085
+      "count": 8196
     },
     {
       "id": "web",
       "title": "Web / Tarayıcı Uyumlu",
       "path": "dist/web_only.m3u8",
-      "count": 6427
+      "count": 6520
     },
     {
       "id": "tr",
       "title": "🇹🇷 Türkiye Kanalları",
       "path": "dist/tr.m3u8",
-      "count": 996
+      "count": 1017
     },
     {
       "id": "fi",
       "title": "🇫🇮 Finlandiya Kanalları",
       "path": "dist/fi.m3u8",
-      "count": 91
+      "count": 90
     },
     {
       "id": "us",
       "title": "🇺🇸 ABD (USA) Kanalları",
       "path": "dist/us.m3u8",
-      "count": 1151
+      "count": 1162
     },
     {
       "id": "sports",
       "title": "⚽ Spor Kanalları",
       "path": "dist/sports.m3u8",
-      "count": 289
+      "count": 305
     },
     {
       "id": "news",
       "title": "📰 Haber Kanalları",
       "path": "dist/news.m3u8",
-      "count": 846
+      "count": 858
     }
   ]
 }
